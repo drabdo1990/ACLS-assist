@@ -8,6 +8,8 @@ const CODES_SHEET = 'Codes';
 const UNITS_SHEET = 'Units';
 const DASH_SHEET = 'Dashboard';
 const CHECKBOX_ROWS = 5000; // pre-formatted data rows on the Codes sheet
+const GROUP_ROWS = 600; // Dashboard unit/month rows that have formulas; a warning shows when more groups exist
+const UNIT_ROWS = 100; // "Last upload" rows that have formulas
 
 /** Opening the web-app URL in a browser answers "ok" (a quick deployment check). */
 function doGet() {
@@ -194,7 +196,8 @@ function setupAdminSheet() {
   dash.getRange('A5').setFormula(
     '=IFERROR(SORT(UNIQUE(FILTER({' + R('unit') + ',' + R('start_month') + '},' + R('unit') + '<>"",' + pop + ',' + real + '))),"")',
   );
-  const rows = 200;
+  const rows = GROUP_ROWS;
+  dash.getRange('A3').setFormula('=IF(COUNTA($A$5:$A)>' + rows + ',"WARNING: more than ' + rows + ' unit/month groups — the rows past ' + rows + ' have no numbers. Raise GROUP_ROWS in the script and re-run setupAdminSheet.","")');
   const f = [];
   for (let i = 0; i < rows; i++) {
     const r = i + 5;
@@ -230,9 +233,10 @@ function setupAdminSheet() {
   dash.getRange('M4:N4').setValues([['Unit', 'Last upload']]);
   dash.getRange('M5').setFormula('=IFERROR(SORT(UNIQUE(FILTER(' + R('unit') + ',' + R('unit') + '<>""))),"")');
   const lastUp = [];
-  for (let i = 0; i < 50; i++) {
+  for (let i = 0; i < UNIT_ROWS; i++) {
     const r = i + 5;
     lastUp.push(['=IF($M' + r + '="","",IFERROR(INDEX(SORT(FILTER(' + R('last_upload_iso') + ',' + R('unit') + '=$M' + r + '),1,FALSE),1),""))']);
   }
-  dash.getRange(5, 14, 50, 1).setFormulas(lastUp);
+  dash.getRange('M3').setFormula('=IF(COUNTA($M$5:$M)>' + UNIT_ROWS + ',"WARNING: more than ' + UNIT_ROWS + ' units — raise UNIT_ROWS in the script and re-run setupAdminSheet.","")');
+  dash.getRange(5, 14, UNIT_ROWS, 1).setFormulas(lastUp);
 }
