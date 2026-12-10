@@ -7,9 +7,12 @@ import { useCodeStore } from '../features/code';
 import { startService } from '../features/records';
 import { startTabLock } from '../shared/platform/tabLock';
 import { takeEnrollFragment } from '../features/records';
+import { startTheme } from '../features/settings';
 import { applyDocumentLang, getLang } from '../domain/i18n/lang';
 
-// Before the first render, so an Arabic device never flashes a left-to-right layout.
+// Before the first render: apply the stored theme so a saved Light choice does not flash dark,
+// then the document language so an Arabic device never flashes a left-to-right layout.
+startTheme();
 applyDocumentLang(getLang());
 
 // Ensure PWA updates apply immediately when no code is actively running.

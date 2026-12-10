@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Languages, Send, UserRound, X } from 'lucide-react';
+import { Languages, Send, SunMoon, UserRound, X } from 'lucide-react';
 import {
   KEEP_OPTIONS,
   MAX_NAME_LEN,
@@ -15,6 +15,8 @@ import type { SendResult } from '../records';
 import { rejectionMessage, testResultMessage, type Message } from '../records';
 import { useOutboxState, usePrefsState, useServiceVersion } from '../records';
 import { LANGS, setLang } from '../../domain/i18n/lang';
+import { browserKV } from '../../shared/platform/kv';
+import { readThemePref, type ThemePref } from '../../shared/platform/theme';
 import type { MessageKey } from '../../domain/i18n/en';
 import { useT } from '../../shared/ui/useT';
 import { BigButton } from '../../shared/ui/BigButton';
@@ -25,6 +27,7 @@ import { TextField } from '../../shared/ui/TextField';
 import { IdentityGate } from '../records';
 import { EnrollmentLinkMaker } from './EnrollmentLinkMaker';
 import { EnrollmentSummary, destinationTail } from './EnrollmentSummary';
+import { setThemeChoice } from './themeChoice';
 
 const TONE: Record<Message['tone'], string> = { good: 'text-good', warn: 'text-warn', crit: 'text-crit' };
 
@@ -53,6 +56,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
   const [identitySaved, setIdentitySaved] = useState(false);
   const [needIdentity, setNeedIdentity] = useState<{ run: () => void } | null>(null);
   const [retentionDraft, setRetentionDraft] = useState(prefs.retention);
+  const [themePref, setThemePref] = useState<ThemePref>(() => readThemePref(browserKV()));
 
   useEffect(() => {
     if (!open) return;
@@ -155,6 +159,23 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
             ))}
           </div>
           {lang === 'ar' ? <p className="mt-2 text-[11px] text-warn">{t('i18n.draftNotice')}</p> : null}
+        </Panel>
+
+        <Panel title={t('settings.appearance.title')} icon={SunMoon}>
+          <div className="grid grid-cols-3 gap-2">
+            {(['dark', 'light', 'system'] as const).map((p) => (
+              <Chip
+                key={p}
+                selected={themePref === p}
+                onClick={() => {
+                  setThemePref(p);
+                  setThemeChoice(p);
+                }}
+              >
+                {t(`settings.appearance.${p}` as MessageKey)}
+              </Chip>
+            ))}
+          </div>
         </Panel>
 
         <Panel title={t('settings.identity.title')} icon={UserRound} accent={prefs.identity ? 'good' : 'none'}>
