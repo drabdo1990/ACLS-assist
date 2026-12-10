@@ -63,7 +63,7 @@ export function MetronomeCard() {
             aria-hidden
             className={`inline-block h-6 w-6 rounded-full border-2 ${
               running
-                ? 'animate-led border-cyber bg-cyber shadow-[0_0_14px_4px_rgba(6,182,212,0.75)]'
+                ? 'animate-led border-cyber bg-cyber shadow-lg shadow-cyber'
                 : 'border-line bg-panel2'
             }`}
             style={running ? { animationDuration: `${60 / metronome.bpm}s` } : undefined}
