@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { EN } from '../../i18n/en';
-import { AR } from '../../i18n/ar';
+import { EN } from '../../domain/i18n/en';
+import { AR } from '../../domain/i18n/ar';
 import { appTitleKey, epiFlushKey, roscBannerSubKey } from './populationText';
 
 const here = dirname(fileURLToPath(import.meta.url));

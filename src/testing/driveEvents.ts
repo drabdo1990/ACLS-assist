@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import { useCodeStore } from '../store';
+import { useCodeStore } from '../engine/store';
 
 /**
  * Drives every store action that logs an event (plus the two component-logged ones, passed in),

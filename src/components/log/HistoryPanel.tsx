@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Download, History as HistoryIcon, Trash2 } from 'lucide-react';
 import { computeAggregates } from '../../engine/history';
 import { aggregateRows, recordFlags, recordTitle, uploadStatusLabel } from '../../engine/historyFormat';
-import { translate } from '../../i18n/translate';
+import { translate } from '../../domain/i18n/translate';
 import { csvFilename, recordsToCsv } from '../../engine/csv';
 import { clearAllHistory } from '../../engine/service';
 import { useHistoryRecords, usePrefsState } from '../../hooks/useService';
@@ -12,7 +12,7 @@ import { HoldButton } from '../ui/HoldButton';
 import { Panel } from '../ui/Panel';
 import { IdentityGate } from '../ui/IdentityGate';
 import { RecordDetail } from './RecordDetail';
-import { downloadText } from './download';
+import { downloadText } from '../../shared/platform/download';
 import { useT } from '../../i18n/useT';
 
 const PAGE = 20;

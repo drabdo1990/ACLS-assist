@@ -1,7 +1,7 @@
 import { Minus, Plus, Scale } from 'lucide-react';
 import { useState } from 'react';
 import { useCodeStore } from '../../engine/store';
-import { AGE_CHIPS, estimateWeightFromAgeMonths } from '../../content/profiles/pediatric';
+import { AGE_CHIPS, estimateWeightFromAgeMonths } from '../../domain/content/profiles/pediatric';
 import { Chip } from '../ui/Chip';
 import { useT, type TFn } from '../../i18n/useT';
 import { stepKg, stepperValue } from './weightStepper';

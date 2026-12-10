@@ -16,20 +16,20 @@ import type {
   ShockEvent,
 } from './types';
 import { formatClock, formatDuration, formatWallClock, masterElapsedMs } from './timing';
-import { CAUSES } from '../content/causes';
-import { POCUS_ITEMS } from '../content/pocus';
-import { waveformFor } from '../content/calc';
-import { profileFor, type Population, type WeightSource } from '../content/profiles';
+import { CAUSES } from './content/causes';
+import { POCUS_ITEMS } from './content/pocus';
+import { waveformFor } from './content/calc';
+import { profileFor, type Population, type WeightSource } from './content/profiles';
 import { isChecklistItemOn } from './checklist';
 import { MAGNESIUM_PREFIX, POST_ROSC_PREFIX, RHYTHM_CHECK_PREFIX } from './eventQueries';
 import type { CodeStats } from './stats';
 import { statsRows, statsTimeNote } from './statsFormat';
-import type { Identity } from './prefs';
-import type { Lang } from '../i18n/lang';
-import { formatDateTime, ltr } from '../i18n/format';
-import { translate, hasKey } from '../i18n/translate';
-import type { MessageKey } from '../i18n/en';
-import { eventText } from '../i18n/eventText';
+import type { Identity } from './types';
+import type { Lang } from './i18n/lang';
+import { formatDateTime, ltr } from './i18n/format';
+import { translate, hasKey } from './i18n/translate';
+import type { MessageKey } from './i18n/en';
+import { eventText } from './i18n/eventText';
 
 export interface SbarInput {
   status: SessionStatus;

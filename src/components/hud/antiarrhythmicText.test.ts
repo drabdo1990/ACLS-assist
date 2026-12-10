@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { profileFor } from '../../content/profiles';
-import { translate } from '../../i18n/translate';
+import { profileFor } from '../../domain/content/profiles';
+import { translate } from '../../domain/i18n/translate';
 import { antiarrhythmicText } from './antiarrhythmicText';
 
 const t = ((key, params) => translate('en', key, params)) as Parameters<typeof antiarrhythmicText>[0]['t'];

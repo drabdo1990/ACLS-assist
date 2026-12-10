@@ -1,5 +1,5 @@
 import type { CodeRecord } from '../../engine/history';
-import { statsRows, statsTimeNote } from '../../engine/statsFormat';
+import { statsRows, statsTimeNote } from '../../domain/statsFormat';
 import { editRecordFlags } from '../../engine/service';
 import { Chip } from '../ui/Chip';
 import { HoldButton } from '../ui/HoldButton';

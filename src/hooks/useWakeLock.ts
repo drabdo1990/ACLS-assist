@@ -6,7 +6,7 @@ import {
   releaseWakeLock,
   requestWakeLock,
   subscribeWakeLock,
-} from '../engine/wakeLock';
+} from '../shared/platform/wakeLock';
 
 /**
  * Holds a screen Wake Lock for the entire duration of an active or paused code,

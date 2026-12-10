@@ -1,7 +1,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
-import { getLang, subscribeLang, type Lang } from './lang';
-import { translate, type Params } from './translate';
-import type { MessageKey } from './en';
+import { getLang, subscribeLang, type Lang } from '../domain/i18n/lang';
+import { translate, type Params } from '../domain/i18n/translate';
+import type { MessageKey } from '../domain/i18n/en';
 
 export function useLang(): Lang {
   return useSyncExternalStore(subscribeLang, getLang, getLang);

@@ -1,5 +1,5 @@
-import type { Population } from '../../content/profiles';
-import type { MessageKey } from '../../i18n/en';
+import type { Population } from '../../domain/content/profiles';
+import type { MessageKey } from '../../domain/i18n/en';
 
 /**
  * Population-specific message keys for HUD text that used to be adult-only.

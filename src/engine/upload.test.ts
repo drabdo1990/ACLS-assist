@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { fakeFetch, html, json } from './testing/fakeFetch';
-import { DEVICE, T0, mkRecord } from './testing/fixtures';
+import { fakeFetch, html, json } from '../testing/fakeFetch';
+import { DEVICE, T0, mkRecord } from '../testing/fixtures';
 import { MAX_SBAR_CHARS, buildPayload, buildTestPayload, sendPayload } from './upload';
 
 const URL_OK = 'https://script.google.com/macros/s/AKfycbxAbC/exec';

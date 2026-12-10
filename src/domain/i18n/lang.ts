@@ -2,7 +2,7 @@
  * Language choice — stored in `resuscode.lang`, separate from the session, so switching
  * language never touches the code store (no `rev` bump, no session write).
  */
-import { browserKV, type KV } from '../engine/kv';
+import { browserKV, type KV } from '../../shared/platform/kv';
 
 export type Lang = 'en' | 'ar';
 export const LANGS: readonly Lang[] = ['en', 'ar'];

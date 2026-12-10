@@ -2,8 +2,8 @@
  * The amiodarone / lidocaine button's text and warning state, pure so it is testable in Node
  * (the grid component itself needs a DOM). Adult wording is unchanged; pediatric is weight-based.
  */
-import type { ProtocolProfile } from '../../content/profiles';
-import type { DoseEvent } from '../../engine/types';
+import type { ProtocolProfile } from '../../domain/content/profiles';
+import type { DoseEvent } from '../../domain/types';
 import type { useT } from '../../i18n/useT';
 
 type T = ReturnType<typeof useT>['t'];

@@ -2,11 +2,11 @@
  * Upload outbox — one coalesced payload per record, with backoff. Exists ONLY while the device is
  * enrolled: nothing is queued, stored or sent before enrollment. Spec §5.2.
  */
-import type { KV } from './kv';
+import type { KV } from '../shared/platform/kv';
 import { loadPrefs, savePrefs, type Enrollment, type Retention } from './prefs';
 import { loadHistory, pruneHistory, updateRecord, updateRecords, type CodeRecord, type UploadStatus } from './history';
 import { buildPayload, isRejectError, sendPayload, type RejectError, type SendDeps, type UploadPayload } from './upload';
-import { canWriteSession } from './tabLock';
+import { canWriteSession } from '../shared/platform/tabLock';
 
 export const OUTBOX_KEY = 'resuscode.outbox.v1';
 const MAX_BACKOFF_MS = 300_000;

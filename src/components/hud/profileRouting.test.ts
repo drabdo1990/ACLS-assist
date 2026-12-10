@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { profileFor } from '../../content/profiles';
-import { EN, type MessageKey } from '../../i18n/en';
+import { profileFor } from '../../domain/content/profiles';
+import { EN, type MessageKey } from '../../domain/i18n/en';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (name: string) => readFileSync(join(here, name), 'utf8');

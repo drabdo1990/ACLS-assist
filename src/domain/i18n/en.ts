@@ -7,7 +7,7 @@
 import { CAUSES } from '../content/causes';
 import { POCUS_ITEMS } from '../content/pocus';
 import { POST_ROSC_BUNDLE, type PostRoscId } from '../content/protocols';
-import type { CauseId, PocusId } from '../engine/types';
+import type { CauseId, PocusId } from '../types';
 import { EPINEPHRINE, MAGNESIUM } from '../content/calc';
 import {
   AIRWAY_EVENT_PREFIX,
@@ -18,7 +18,7 @@ import {
   RHYTHM_CHECK_PREFIX,
   ROSC_LABEL,
   SGA_LABEL,
-} from '../engine/eventQueries';
+} from '../eventQueries';
 
 const UI = {
   'lang.label': 'Language',

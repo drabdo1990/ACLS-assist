@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { memoryKV } from './testing/memoryKV';
-import { DEVICE, T0, endedSession, mkRecord, mkStats } from './testing/fixtures';
+import { memoryKV } from '../testing/memoryKV';
+import { DEVICE, T0, endedSession, mkRecord, mkStats } from '../testing/fixtures';
 import { emptySession } from './persistence';
 import {
   HISTORY_CAP,

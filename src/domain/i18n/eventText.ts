@@ -1,4 +1,4 @@
-import type { CodeEvent } from '../engine/types';
+import type { CodeEvent } from '../types';
 import type { Lang } from './lang';
 import type { MessageKey } from './en';
 import { canTranslate, translate } from './translate';

@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
 import { ClipboardCopy, Download, Eye, RotateCcw, Check } from 'lucide-react';
 import { canResetSession, useCodeStore } from '../../engine/store';
-import { buildSbar, sbarFilename } from '../../engine/sbar';
-import { computeCodeStats } from '../../engine/stats';
+import { buildSbar, sbarFilename } from '../../domain/sbar';
+import { computeCodeStats } from '../../domain/stats';
 import { BigButton } from '../ui/BigButton';
 import { HoldButton } from '../ui/HoldButton';
 import { Panel } from '../ui/Panel';
 import { IdentityGate } from '../ui/IdentityGate';
 import { usePrefsState } from '../../hooks/useService';
 import { needsIdentity, type Identity } from '../../engine/prefs';
-import { downloadText } from './download';
+import { downloadText } from '../../shared/platform/download';
 import { useT } from '../../i18n/useT';
-import { browserKV } from '../../engine/kv';
-import type { Lang } from '../../i18n/lang';
+import { browserKV } from '../../shared/platform/kv';
+import type { Lang } from '../../domain/i18n/lang';
 
 const SBAR_LANG_KEY = 'resuscode.sbarLang';
 

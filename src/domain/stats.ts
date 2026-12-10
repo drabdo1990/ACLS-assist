@@ -4,7 +4,7 @@
  * Missing data is null, never a fake 0. Spec: docs/superpowers/specs/2026-10-16-stats-admin-i18n-design.md §4.2.
  */
 import type { AirwayType, CauseId, PersistedSession, PocusId, RhythmBranch } from './types';
-import type { Population, WeightSource } from '../content/profiles';
+import type { Population, WeightSource } from './content/profiles';
 import { masterElapsedMs } from './timing';
 import { isChecklistItemOn } from './checklist';
 import {
@@ -17,9 +17,9 @@ import {
   airwayTypeFromLabel,
   branchFromEvents,
 } from './eventQueries';
-import { CAUSES } from '../content/causes';
-import { POCUS_ITEMS } from '../content/pocus';
-import { profileFor } from '../content/profiles';
+import { CAUSES } from './content/causes';
+import { POCUS_ITEMS } from './content/pocus';
+import { profileFor } from './content/profiles';
 
 export const STATS_VERSION = 2;
 /** Upper bound of the guideline epinephrine interval ("every 3–5 min"). */

@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { browserKV } from '../engine/kv';
+import { browserKV } from '../shared/platform/kv';
 import { CORRUPT_STORAGE_KEY } from '../engine/persistence';
 import { HISTORY_CORRUPT_KEY } from '../engine/history';
 import { useT } from '../i18n/useT';
-import { downloadText } from './log/download';
+import { downloadText } from '../shared/platform/download';
 
 /**
  * Corrupt session/history payloads are parked instead of destroyed. Show them instead of

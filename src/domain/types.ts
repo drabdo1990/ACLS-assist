@@ -5,7 +5,13 @@
  * not linked to any identifier.
  */
 
-import type { Population, WeightSource } from '../content/profiles';
+import type { Population, WeightSource } from './content/profiles';
+
+/** Clinician identification — local-only, printed on exports, never uploaded automatically. */
+export interface Identity {
+  name: string;
+  role: string;
+}
 
 export type SessionStatus = 'idle' | 'active' | 'paused' | 'rosc' | 'terminated';
 

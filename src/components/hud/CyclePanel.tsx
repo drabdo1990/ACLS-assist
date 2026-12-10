@@ -10,10 +10,10 @@ import {
   cycleProgress,
   cycleRemainingMs,
   formatCountdown,
-} from '../../engine/timing';
-import { playKlaxon, playWarningChimes } from '../../engine/audio';
-import { haptic } from '../../engine/haptics';
-import type { RhythmLoop } from '../../engine/types';
+} from '../../domain/timing';
+import { playKlaxon, playWarningChimes } from '../../shared/platform/audio';
+import { haptic } from '../../shared/platform/haptics';
+import type { RhythmLoop } from '../../domain/types';
 import { useT } from '../../i18n/useT';
 
 const R = 108;

@@ -16,10 +16,10 @@ import type {
   Settings,
   ShockEvent,
   WaveformType,
-} from './types';
-import { masterElapsedMs } from './timing';
-import { clockNow } from './clock';
-import { browserKV } from './kv';
+} from '../domain/types';
+import { masterElapsedMs } from '../domain/timing';
+import { clockNow } from '../shared/platform/clock';
+import { browserKV } from '../shared/platform/kv';
 import { readStoredPopulation } from './prefs';
 import {
   clearPersisted,
@@ -35,19 +35,19 @@ import {
   RHYTHM_CHECK_PREFIX,
   airwayFromEvents,
   branchFromEvents,
-} from './eventQueries';
-import { playChime, playClose, playConfirm } from './audio';
-import { haptic } from './haptics';
-import { CAUSES } from '../content/causes';
-import { POCUS_ITEMS } from '../content/pocus';
-import { waveformFor } from '../content/calc';
-import { amioEvent, epiEvent, lidoEvent, magEvent } from './doseEvents';
-import { keyed } from '../i18n/enText';
-import type { KeyedEvent } from '../i18n/enText';
-import type { MessageKey } from '../i18n/en';
-import { profileFor } from '../content/profiles';
-import type { Population, WeightSource } from '../content/profiles';
-import { canWriteSession } from './tabLock';
+} from '../domain/eventQueries';
+import { playChime, playClose, playConfirm } from '../shared/platform/audio';
+import { haptic } from '../shared/platform/haptics';
+import { CAUSES } from '../domain/content/causes';
+import { POCUS_ITEMS } from '../domain/content/pocus';
+import { waveformFor } from '../domain/content/calc';
+import { amioEvent, epiEvent, lidoEvent, magEvent } from '../domain/doseEvents';
+import { keyed } from '../domain/i18n/enText';
+import type { KeyedEvent } from '../domain/i18n/enText';
+import type { MessageKey } from '../domain/i18n/en';
+import { profileFor } from '../domain/content/profiles';
+import type { Population, WeightSource } from '../domain/content/profiles';
+import { canWriteSession } from '../shared/platform/tabLock';
 
 let idCounter = 0;
 function uid(): string {

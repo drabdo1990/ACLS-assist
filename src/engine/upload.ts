@@ -3,7 +3,7 @@
  * Pure over an injected `fetch` / `isOnline`, so every branch is unit-tested.
  */
 import { isoWithOffset, type CodeRecord } from './history';
-import { EPI_INTERVAL_FLAG_MS, STATS_VERSION, type CodeStats } from './stats';
+import { EPI_INTERVAL_FLAG_MS, STATS_VERSION, type CodeStats } from '../domain/stats';
 
 export const PAYLOAD_VERSION = 1;
 export const MAX_SBAR_CHARS = 60_000;

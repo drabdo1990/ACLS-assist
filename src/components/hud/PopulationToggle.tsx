@@ -1,8 +1,8 @@
 import { Baby, TriangleAlert, User } from 'lucide-react';
 import { useCodeStore } from '../../engine/store';
-import { browserKV } from '../../engine/kv';
+import { browserKV } from '../../shared/platform/kv';
 import { savePopulation, type StoredPopulation } from '../../engine/prefs';
-import { PEDIATRIC_CLINICAL_REVIEWED } from '../../content/profiles';
+import { PEDIATRIC_CLINICAL_REVIEWED } from '../../domain/content/profiles';
 import { useT } from '../../i18n/useT';
 
 /**

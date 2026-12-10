@@ -14,12 +14,12 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useCodeStore } from '../../engine/store';
-import { formatClock, formatWallClock } from '../../engine/timing';
-import type { EventCategory } from '../../engine/types';
+import { formatClock, formatWallClock } from '../../domain/timing';
+import type { EventCategory } from '../../domain/types';
 
-import { eventText } from '../../i18n/eventText';
+import { eventText } from '../../domain/i18n/eventText';
 import { useT } from '../../i18n/useT';
-import type { MessageKey } from '../../i18n/en';
+import type { MessageKey } from '../../domain/i18n/en';
 
 const CATEGORY: Record<EventCategory, { icon: LucideIcon; className: string }> = {
   system: { icon: Siren, className: 'text-mute border-line' },

@@ -4,7 +4,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { useCodeStore } from './engine/store';
 import { useNow, useTicker } from './hooks/useNow';
 import { useWakeLock } from './hooks/useWakeLock';
-import { cycleRemainingMs } from './engine/timing';
+import { cycleRemainingMs } from './domain/timing';
 import { HudScreen } from './screens/HudScreen';
 import { appTitleKey } from './components/hud/populationText';
 import { CausesScreen } from './screens/CausesScreen';
@@ -17,8 +17,8 @@ import { RecoveryNotice } from './components/RecoveryNotice';
 import { SettingsSheet } from './components/SettingsSheet';
 import type { EnrollFragment } from './engine/enrollLink';
 import { useT } from './i18n/useT';
-import { AR_CLINICAL_REVIEWED } from './i18n/review';
-import { isTabBlocked, subscribeTabBlocked } from './engine/tabLock';
+import { AR_CLINICAL_REVIEWED } from './domain/i18n/review';
+import { isTabBlocked, subscribeTabBlocked } from './shared/platform/tabLock';
 
 type Tab = 'hud' | 'causes' | 'log';
 

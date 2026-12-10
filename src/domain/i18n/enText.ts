@@ -5,8 +5,8 @@
  */
 import { EN, type MessageKey } from './en';
 import { interpolate, type Params } from './interpolate';
-import { formatDuration } from '../engine/timing';
-import type { EventI18n, EventParams } from '../engine/types';
+import { formatDuration } from '../timing';
+import type { EventI18n, EventParams } from '../types';
 
 const has = (k: string): k is MessageKey => Object.prototype.hasOwnProperty.call(EN, k);
 

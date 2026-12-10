@@ -7,7 +7,7 @@
  * It is advisory only and never gates an intervention.
  */
 
-import type { RhythmBranch } from '../engine/types';
+import type { RhythmBranch } from '../types';
 
 export type StepFocus = 'shock' | 'epi' | 'antiarrhythmic' | 'causes' | 'cpr';
 

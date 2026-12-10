@@ -1,10 +1,10 @@
 import { isoWithOffset, type Aggregates, type CodeRecord, type Median, type UploadStatus } from './history';
-import { outcomeLabel, type StatRow } from './statsFormat';
-import { formatClock } from './timing';
-import type { Lang } from '../i18n/lang';
-import { translate } from '../i18n/translate';
-import type { MessageKey } from '../i18n/en';
-import { ltr } from '../i18n/format';
+import { outcomeLabel, type StatRow } from '../domain/statsFormat';
+import { formatClock } from '../domain/timing';
+import type { Lang } from '../domain/i18n/lang';
+import { translate } from '../domain/i18n/translate';
+import type { MessageKey } from '../domain/i18n/en';
+import { ltr } from '../domain/i18n/format';
 
 export const UPLOAD_STATUS_LABEL: Record<UploadStatus, string> = {
   local: 'On this device only',

@@ -1,6 +1,6 @@
 import type { RejectError, SendResult } from './upload';
-import type { Lang } from '../i18n/lang';
-import { translate } from '../i18n/translate';
+import type { Lang } from '../domain/i18n/lang';
+import { translate } from '../domain/i18n/translate';
 
 export interface Message {
   tone: 'good' | 'warn' | 'crit';
