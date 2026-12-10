@@ -37,3 +37,22 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  # The pandas rules must match the sheet Dashboard's (see analytics/metrics.py), so they are gated too.
+  analytics:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Install test dependencies
+        # streamlit is the UI only; no test imports it
+        run: pip install pandas gspread pytest
+
+      - name: Analytics tests
+        run: python -m pytest analytics -q

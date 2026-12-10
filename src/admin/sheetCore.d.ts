@@ -38,4 +38,7 @@ export function neutralise<T>(v: T): T | string;
 export function validatePayload(p: unknown): 'version' | 'schema' | null;
 export function findActiveUnit(units: UnitRow[], key: string): { name: string } | null;
 export function flattenPayload(p: Record<string, any>, unitName: string, nowIso: string): Record<string, unknown>;
+export type CheckedUpload = { ok: true; payload: Record<string, any>; unit: { name: string } } | { ok: false; error: RejectCode };
+export function checkUpload(body: string, sheet: SheetAdapter): CheckedUpload;
+export function applyUpload(payload: Record<string, any>, unit: { name: string }, sheet: SheetAdapter, nowMs: number): UploadResult;
 export function handleUpload(body: string, sheet: SheetAdapter, nowMs: number): UploadResult;
