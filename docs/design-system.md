@@ -1,7 +1,7 @@
 # Design system
 
 New visual language for ResusCode, applied as tokens in `src/shared/ui/tokens.ts` and
-`src/index.css`. Produced with the `ui-ux-pro-max` guidance for a clinical emergency PWA
+`src/index.css`. Hand-authored against the `ui-ux-pro-max` rules (its search generator is not available in this install) for a clinical emergency PWA
 (high-stress, gloved hands, offline): semantic tokens per theme, AA contrast in both, 4/8
 spacing rhythm, 150–300 ms motion, tabular numerals, lucide-only icons.
 
