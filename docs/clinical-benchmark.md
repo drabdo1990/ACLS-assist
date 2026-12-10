@@ -2,7 +2,7 @@
 
 Every clinical value in ResusCode, mapped to its Saudi Heart Association (SHA) reference:
 - **Adult mode (`adult`):** **SHA ACLS Provider Manual 2024** (aligned with AHA 2020/2023 & ERC 2021).
-- **Pediatric mode (`pediatric`):** **SHA Pediatric Advanced Life Support Provider Course (“SHA PALS provider course”)** — see [docs/sha-pals-provider-course.md](sha-pals-provider-course.md) for the complete course reference.
+- **Pediatric mode (`pediatric`):** **SHA Pediatric Advanced Life Support Provider Course (“SHA PALS provider course”)** — see [docs/sha-pals-provider-course.md](sha-pals-provider-course.md) for the course citation. The course text is not reproduced in this repository.
 
 Where the SHA text is silent, the AHA 2020/2023 / ERC 2021 / APLS figure is kept and marked as such. Code locations are given so each value can be audited.
 
@@ -80,8 +80,8 @@ Benchmarked to the **SHA Pediatric Advanced Life Support Provider Course (“SHA
 | 1st shock: 2 J/kg | Module 4, Ch. 4 (p. 96) | `content/profiles/pediatric.ts` (`shockEnergy`) |
 | 2nd shock: 4 J/kg | Module 4, Ch. 4 (p. 96) | `content/profiles/pediatric.ts` (`shockEnergy`) |
 | 3rd & subsequent shocks: 4 J/kg default, escalate chip ≤ 10 J/kg, capped at adult dose (200 J biphasic) | Module 4, Ch. 4 (p. 96): "Shocks that follow: 4–10 J/kg maximum, or adult dosage" | `content/profiles/pediatric.ts` (`shockEnergy`), `hud/shockChips.ts` |
-| Pad size & placement: infant pads < 10 kg (< 1 y), adult pads > 10 kg (≥ 1 y); anteroposterior in infants/young children | Module 4, Ch. 7 (p. 107, Fig. 4.7.2) | Documented in [docs/sha-pals-provider-course.md](sha-pals-provider-course.md) |
-| Synchronized cardioversion (unstable SVT / VT with pulse): 0.5–1 J/kg initial, 2 J/kg subsequent | Module 4, Ch. 7 (p. 108) | Documented for Phase 4c in [docs/sha-pals-provider-course.md](sha-pals-provider-course.md) |
+| Pad size & placement: infant pads < 10 kg (< 1 y), adult pads > 10 kg (≥ 1 y); anteroposterior in infants/young children | Module 4, Ch. 7 (p. 107, Fig. 4.7.2) | Course reference only; see [citation](sha-pals-provider-course.md) |
+| Synchronized cardioversion (unstable SVT / VT with pulse): 0.5–1 J/kg initial, 2 J/kg subsequent | Module 4, Ch. 7 (p. 108) | Course reference only (planned Phase 4c); see [citation](sha-pals-provider-course.md) |
 
 ## Pediatric resuscitation drugs & weight estimation
 

@@ -198,7 +198,7 @@ tabs cannot drift.
   management (Module 3), pediatric cardiac arrest CPR parameters (Module 4, Ch. 4, Table 4.4.3),
   weight-based defibrillation (2 → 4 → 4–10 J/kg) and resuscitation drugs (Module 4, Table 4.2.2, Ch. 4–5),
   reversible H's & T's (Table 4.4.1 & Table 4.4.5), and post–cardiac arrest care (Module 4, Ch. 6, Tables 4.6.1 & 4.6.3).
-  Full reference text: [docs/sha-pals-provider-course.md](docs/sha-pals-provider-course.md).
+  Course citation: [docs/sha-pals-provider-course.md](docs/sha-pals-provider-course.md) (the course text itself is not reproduced here).
 
 See [docs/clinical-benchmark.md](docs/clinical-benchmark.md) for the value-by-value mapping.
 
