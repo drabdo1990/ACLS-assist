@@ -551,6 +551,66 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'lab.debrief.actionMissed': '- فائت: {label}', // draft — clinician review required
   'lab.debrief.points': 'نقاط المناقشة', // draft — clinician review required
   'lab.debrief.point': '- {point}', // draft — clinician review required
+  'lab.title': 'مختبر المهارات', // draft — clinician review required
+  'lab.intro': 'تدريب بإشراف مدرّب. لا تُدخل أي معرّفات مرضى، ولا يؤثر هذا المختبر على نداء حقيقي.', // draft — clinician review required
+  'lab.newCase': 'حالة جديدة', // draft — clinician review required
+  'lab.newHint': 'اختر المسار ثم املأ المراحل', // draft — clinician review required
+  'lab.import': 'استيراد ‎.json', // draft — clinician review required
+  'lab.empty': 'لا توجد حالات بعد.', // draft — clinician review required
+  'lab.run': 'تشغيل', // draft — clinician review required
+  'lab.runSoon': 'غير متاح بعد', // draft — clinician review required
+  'lab.edit': 'تعديل', // draft — clinician review required
+  'lab.duplicate': 'نسخ', // draft — clinician review required
+  'lab.export': 'تصدير', // draft — clinician review required
+  'lab.delete': 'حذف', // draft — clinician review required
+  'lab.deleteHold': 'استمر بالضغط للحذف', // draft — clinician review required
+  'lab.stagesCount': 'المراحل: {n}', // draft — clinician review required
+  'lab.saveFailed': 'لم يتم الحفظ — ذاكرة الجهاز ممتلئة. بقيت القائمة السابقة كما هي.', // draft — clinician review required
+  'lab.importErrors.too_big': 'الملف كبير جدًا.', // draft — clinician review required
+  'lab.importErrors.not_json': 'الملف ليس JSON صالحًا.', // draft — clinician review required
+  'lab.importErrors.wrong_format': 'الملف ليس حالة مختبر من ResusCode.', // draft — clinician review required
+  'lab.importErrors.invalid': 'الحالة غير صالحة.', // draft — clinician review required
+  'lab.course.BLS': 'دعم الحياة الأساسي', // draft — clinician review required
+  'lab.course.ACLS': 'دعم الحياة المتقدم', // draft — clinician review required
+  'lab.course.PALS': 'دعم حياة الأطفال', // draft — clinician review required
+  'lab.rhythm.VF': 'رجفان بطيني', // draft — clinician review required
+  'lab.rhythm.pVT': 'تسرع بطيني', // draft — clinician review required
+  'lab.rhythm.PEA': 'نشاط كهربائي بلا نبض', // draft — clinician review required
+  'lab.rhythm.Asystole': 'توقف قلبي', // draft — clinician review required
+  'lab.rhythm.Sinus': 'نظم جيبي', // draft — clinician review required
+  'lab.rhythm.Other': 'أخرى', // draft — clinician review required
+  'lab.rhythm.none': 'غير محدد', // draft — clinician review required
+  'lab.editor.newTitle': 'حالة جديدة', // draft — clinician review required
+  'lab.editor.titleLabel': 'عنوان الحالة', // draft — clinician review required
+  'lab.editor.course': 'المسار', // draft — clinician review required
+  'lab.editor.stem': 'السياق', // draft — clinician review required
+  'lab.editor.weight': 'الوزن (كغ)', // draft — clinician review required
+  'lab.editor.weightHint': 'لمسار PALS فقط؛ اتركه فارغًا لعدم تعيين وزن افتراضي.', // draft — clinician review required
+  'lab.editor.noIdentifiers': 'لا تُدخل أي معرّفات مرضى.', // draft — clinician review required
+  'lab.editor.stages': 'المراحل', // draft — clinician review required
+  'lab.editor.stageN': 'المرحلة {n}', // draft — clinician review required
+  'lab.editor.cue': 'المثير', // draft — clinician review required
+  'lab.editor.rhythm': 'النظم', // draft — clinician review required
+  'lab.editor.rhythmText': 'وصف النظم', // draft — clinician review required
+  'lab.editor.hr': 'النبض', // draft — clinician review required
+  'lab.editor.bp': 'ضغط الدم', // draft — clinician review required
+  'lab.editor.spo2': 'التشبع', // draft — clinician review required
+  'lab.editor.vitalOther': 'أخرى', // draft — clinician review required
+  'lab.editor.actions': 'الإجراءات المتوقعة', // draft — clinician review required
+  'lab.editor.actionLabel': 'الإجراء', // draft — clinician review required
+  'lab.editor.critical': 'حرج', // draft — clinician review required
+  'lab.editor.target': 'الهدف (ث)', // draft — clinician review required
+  'lab.editor.debrief': 'نقاط المناقشة', // draft — clinician review required
+  'lab.editor.pointN': 'نقطة {n}', // draft — clinician review required
+  'lab.editor.addStage': 'إضافة مرحلة', // draft — clinician review required
+  'lab.editor.addAction': 'إضافة إجراء', // draft — clinician review required
+  'lab.editor.addPoint': 'إضافة نقطة', // draft — clinician review required
+  'lab.editor.up': 'أعلى', // draft — clinician review required
+  'lab.editor.down': 'أسفل', // draft — clinician review required
+  'lab.editor.remove': 'إزالة', // draft — clinician review required
+  'lab.editor.save': 'حفظ الحالة', // draft — clinician review required
+  'lab.editor.cancel': 'إلغاء', // draft — clinician review required
+  'lab.editor.invalid': 'لم يتم الحفظ — تحقق من حدود الحالة والأرقام.', // draft — clinician review required
 
   // ---- Settings sheet ----
   'settings.title': 'الإعدادات',
