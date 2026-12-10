@@ -48,7 +48,7 @@ export function Sheet({ open, title, onClose, children, closeLabel }: SheetProps
             type="button"
             aria-label={closeLabel}
             onClick={onClose}
-            className="touch-hit ms-auto flex h-10 w-10 items-center justify-center rounded-full border border-line text-mute hover:border-line-bright hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-bright focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            className="touch-hit ms-auto flex h-12 w-12 items-center justify-center rounded-full border border-line text-mute hover:border-line-bright hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-bright focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             <X className="h-5 w-5" aria-hidden />
           </button>
