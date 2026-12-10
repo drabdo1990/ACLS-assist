@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { EPI_INTERVAL_FLAG_MS, computeCodeStats, type StatsInput } from './stats';
-import { emptySession } from '../engine/persistence';
+import { emptySession } from '../features/code/persistence';
 import type { CodeEvent } from './types';
 
 const T0 = 1_700_000_000_000;
@@ -148,7 +148,7 @@ describe('epinephrine intervals across ROSC (review fix)', () => {
   });
 
   it('works on a v1-migrated session (spec §4.2)', async () => {
-    const { migrateV1 } = await import('../engine/persistence');
+    const { migrateV1 } = await import('../features/code/persistence');
     const m = migrateV1({
       version: 1, status: 'active', startedAt: T0, pausedAt: null, pausedAccumMs: 0, cycleStartedAt: T0,
       cyclePausedAccumMs: 0, cycleIndex: 1,

@@ -14,7 +14,7 @@ const read = (rel: string) => readFileSync(join(here, '..', '..', rel), 'utf8');
  * nodes only) cannot see. Guard them at source level and pin the English wording.
  */
 describe('header wake-lock chip is translated', () => {
-  const app = read('App.tsx');
+  const app = read('app/App.tsx');
 
   for (const literal of [
     "'AWAKE'",
@@ -52,7 +52,7 @@ describe('header wake-lock chip is translated', () => {
 });
 
 describe('cycle-panel rhythm buttons are translated', () => {
-  const panel = read('components/hud/CyclePanel.tsx');
+  const panel = read('features/code/CyclePanel.tsx');
 
   // Only the two English-only buttons are translated. VF / pVT / PEA stay as the short universal
   // abbreviations: their long Arabic strings wrap badly in the grid-cols-5 row on a time-critical control.

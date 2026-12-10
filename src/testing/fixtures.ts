@@ -1,6 +1,6 @@
-import { emptySession } from '../engine/persistence';
+import { emptySession } from '../features/code/persistence';
 import { EPI_INTERVAL_FLAG_MS, STATS_VERSION, type CodeStats } from '../domain/stats';
-import type { CodeRecord } from '../engine/history';
+import type { CodeRecord } from '../features/records/history';
 import type { PersistedSession } from '../domain/types';
 
 export const T0 = 1_700_000_000_000;

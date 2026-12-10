@@ -10,7 +10,7 @@ import { enText } from './enText';
 import { formatDateTime, formatDurationFor, ltr } from './format';
 import { applyDocumentLang, detectLang, getLang, LANG_KEY, readLang, setLang, subscribeLang } from './lang';
 import { memoryKV } from '../../testing/memoryKV';
-import { useCodeStore } from '../../engine/store';
+import { useCodeStore } from '../../features/code/store';
 
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
