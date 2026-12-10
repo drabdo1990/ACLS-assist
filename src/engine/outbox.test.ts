@@ -294,6 +294,16 @@ describe('backfill and enrollment', () => {
     expect(loadPrefs(kv).enrollment?.url).toBe(URL_B);
   });
 
+  it('re-enrolling to the same URL makes rejected records sendable again, and leaves the others alone', () => {
+    const kv = enrolledKV();
+    upsertRecord(kv, mkRecord(1, { uploadStatus: 'rejected' }));
+    upsertRecord(kv, mkRecord(2, { uploadStatus: 'sent' }));
+    upsertRecord(kv, mkRecord(3, { uploadStatus: 'failed' }));
+    enroll(kv, { url: URL_A, key: 'unit-icu-9999', unit: 'ICU' });
+    expect([1, 2, 3].map((n) => statusOf(kv, n))).toEqual(['local', 'sent', 'failed']);
+    expect(backfillCandidates(kv).map((r) => r.startedAt)).toEqual([mkRecord(1).startedAt]);
+  });
+
   it('enrolling clears a previous rejection', async () => {
     const kv = enrolledKV();
     queued(kv, 1);
