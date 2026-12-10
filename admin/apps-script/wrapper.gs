@@ -164,6 +164,9 @@ function setupAdminSheet() {
   // --- Units ---
   if (units.getLastColumn() === 0) units.getRange(1, 1, 1, 3).setValues([['enrollment_key', 'unit_name', 'active']]);
   units.setFrozenRows(1);
+  // Text, not number: Sheets turns a key like 00123456 or 12345e67 into a number that no longer matches the link's key.
+  // Set before the admin types keys; re-running setup does not repair a key already converted (retype it).
+  units.getRange(2, 1, 200, 1).setNumberFormat('@');
   units.getRange(2, 3, 200, 1).insertCheckboxes();
 
   // --- Dashboard (formulas; verify in Sheets after the first real upload) ---

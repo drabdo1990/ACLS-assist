@@ -241,8 +241,11 @@ export function enroll(kv: KV, enrollment: Enrollment): void {
   state.lastRejection = null;
   if (newDestination) state.entries = {}; // payloads built for the old sheet must not leak into the new one
   saveOutbox(kv, state);
-  if (newDestination) {
-    for (const r of loadHistory(kv)) if (r.uploadStatus !== 'local') updateRecord(kv, r.id, { uploadStatus: 'local' }, prefs.retention);
+  // A rejected record has left the outbox for good; re-enrolling (e.g. with a corrected key) must make it sendable again.
+  for (const r of loadHistory(kv)) {
+    if (newDestination ? r.uploadStatus !== 'local' : r.uploadStatus === 'rejected') {
+      updateRecord(kv, r.id, { uploadStatus: 'local' }, prefs.retention);
+    }
   }
 }
 
