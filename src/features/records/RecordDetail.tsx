@@ -32,7 +32,7 @@ export function RecordDetail({ record }: { record: CodeRecord }) {
           </Chip>
         ) : (
           <HoldButton
-            variant="outline"
+            variant="ghost"
             label={t('stats.voidLabel')}
             sub={t('stats.voidSubPast')}
             durationMs={2000}

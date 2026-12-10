@@ -1,6 +1,6 @@
 import { ClipboardList, FlaskConical, Pause, Play, Radio, RotateCcw, ShieldAlert, Siren } from 'lucide-react';
 import { useCodeStore } from './store';
-import { BigButton } from '../../shared/ui/BigButton';
+import { Button } from '../../shared/ui/Button';
 import { HoldButton } from '../../shared/ui/HoldButton';
 import { PopulationToggle } from './PopulationToggle';
 import { WeightCard } from './WeightCard';
@@ -29,17 +29,16 @@ export function Controls({ onEnd }: { onEnd: () => void }) {
       <div className="flex flex-col gap-2">
         <PopulationToggle />
         {population === 'pediatric' ? <WeightCard /> : null}
-        <BigButton
+        <Button
           variant="crit"
-          size="xl"
           icon={Siren}
           label={t('hud.ctrl.startCode')}
           sub={t('hud.ctrl.startCodeSub')}
           onClick={startCode}
           className="animate-ping-crit"
         />
-        <BigButton
-          variant="outline"
+        <Button
+          variant="ghost"
           icon={FlaskConical}
           label={t('hud.ctrl.startSim')}
           sub={t('hud.ctrl.startSimSub')}
@@ -52,16 +51,15 @@ export function Controls({ onEnd }: { onEnd: () => void }) {
   if (status === 'terminated') {
     return (
       <div className="grid grid-cols-2 gap-2">
-        <BigButton
+        <Button
           variant="cyber"
-          size="lg"
           icon={ClipboardList}
           label={t('hud.ctrl.reviewCode')}
           sub={t('hud.ctrl.reviewCodeSub')}
           onClick={onEnd}
         />
         <HoldButton
-          variant="outline"
+          variant="ghost"
           size="lg"
           icon={RotateCcw}
           label={t('hud.ctrl.newCode')}
@@ -76,17 +74,15 @@ export function Controls({ onEnd }: { onEnd: () => void }) {
   if (status === 'rosc') {
     return (
       <div className="grid grid-cols-2 gap-2">
-        <BigButton
+        <Button
           variant="crit"
-          size="lg"
           icon={Siren}
           label={t('hud.ctrl.rearrest')}
           sub={t('hud.ctrl.rearrestSub')}
           onClick={reArrest}
         />
-        <BigButton
+        <Button
           variant="cyber"
-          size="lg"
           icon={ClipboardList}
           label={t('hud.ctrl.reviewCode')}
           sub={t('hud.ctrl.reviewCodeSub')}
@@ -100,9 +96,9 @@ export function Controls({ onEnd }: { onEnd: () => void }) {
   return (
     <div className="grid grid-cols-2 gap-2">
       {status === 'active' ? (
-        <BigButton variant="warn" size="lg" icon={Pause} label={t('hud.ctrl.pause')} onClick={pauseCode} />
+        <Button variant="warn" icon={Pause} label={t('hud.ctrl.pause')} onClick={pauseCode} />
       ) : (
-        <BigButton variant="cyber" size="lg" icon={Play} label={t('hud.ctrl.resume')} onClick={resumeCode} />
+        <Button variant="cyber" icon={Play} label={t('hud.ctrl.resume')} onClick={resumeCode} />
       )}
       <HoldButton
         variant="good"
@@ -113,7 +109,7 @@ export function Controls({ onEnd }: { onEnd: () => void }) {
         onComplete={declareRosc}
       />
       <HoldButton
-        variant="outline"
+        variant="ghost"
         size="lg"
         icon={ShieldAlert}
         label={t('hud.ctrl.end')}

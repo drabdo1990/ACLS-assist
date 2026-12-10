@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Languages, Send, UserRound, X } from 'lucide-react';
+import { Languages, Send, SunMoon, UserRound } from 'lucide-react';
 import {
   KEEP_OPTIONS,
   MAX_NAME_LEN,
@@ -15,9 +15,12 @@ import type { SendResult } from '../records';
 import { rejectionMessage, testResultMessage, type Message } from '../records';
 import { useOutboxState, usePrefsState, useServiceVersion } from '../records';
 import { LANGS, setLang } from '../../domain/i18n/lang';
+import { browserKV } from '../../shared/platform/kv';
+import { readThemePref, type ThemePref } from '../../shared/platform/theme';
 import type { MessageKey } from '../../domain/i18n/en';
 import { useT } from '../../shared/ui/useT';
-import { BigButton } from '../../shared/ui/BigButton';
+import { Button } from '../../shared/ui/Button';
+import { Sheet } from '../../shared/ui/Sheet';
 import { Chip } from '../../shared/ui/Chip';
 import { HoldButton } from '../../shared/ui/HoldButton';
 import { Panel } from '../../shared/ui/Panel';
@@ -25,6 +28,7 @@ import { TextField } from '../../shared/ui/TextField';
 import { IdentityGate } from '../records';
 import { EnrollmentLinkMaker } from './EnrollmentLinkMaker';
 import { EnrollmentSummary, destinationTail } from './EnrollmentSummary';
+import { setThemeChoice } from './themeChoice';
 
 const TONE: Record<Message['tone'], string> = { good: 'text-good', warn: 'text-warn', crit: 'text-crit' };
 
@@ -53,6 +57,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
   const [identitySaved, setIdentitySaved] = useState(false);
   const [needIdentity, setNeedIdentity] = useState<{ run: () => void } | null>(null);
   const [retentionDraft, setRetentionDraft] = useState(prefs.retention);
+  const [themePref, setThemePref] = useState<ThemePref>(() => readThemePref(browserKV()));
 
   useEffect(() => {
     if (!open) return;
@@ -130,21 +135,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
   };
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={t('settings.title')} className="fixed inset-0 z-40 overflow-y-auto bg-bg">
-      <div className="safe-top sticky top-0 z-10 border-b border-line bg-bg/95 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl items-center gap-2 px-3 py-2">
-          <h2 className="text-base font-bold text-ink">{t('settings.title')}</h2>
-          <button
-            type="button"
-            aria-label={t('settings.close')}
-            onClick={onClose}
-            className="touch-hit ms-auto flex h-10 w-10 items-center justify-center rounded-full border border-line text-mute"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-      </div>
-
+    <Sheet open={open} title={t('settings.title')} onClose={onClose} closeLabel={t('settings.close')}>
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 px-3 pt-3 pb-appbar">
         <Panel title={t('lang.label')} icon={Languages}>
           <div className="grid grid-cols-2 gap-2">
@@ -155,6 +146,23 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
             ))}
           </div>
           {lang === 'ar' ? <p className="mt-2 text-[11px] text-warn">{t('i18n.draftNotice')}</p> : null}
+        </Panel>
+
+        <Panel title={t('settings.appearance.title')} icon={SunMoon}>
+          <div className="grid grid-cols-3 gap-2">
+            {(['dark', 'light', 'system'] as const).map((p) => (
+              <Chip
+                key={p}
+                selected={themePref === p}
+                onClick={() => {
+                  setThemePref(p);
+                  setThemeChoice(p);
+                }}
+              >
+                {t(`settings.appearance.${p}` as MessageKey)}
+              </Chip>
+            ))}
+          </div>
         </Panel>
 
         <Panel title={t('settings.identity.title')} icon={UserRound} accent={prefs.identity ? 'good' : 'none'}>
@@ -184,13 +192,13 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
             />
           </div>
           <div className="mt-2 grid grid-cols-2 gap-2">
-            <BigButton
+            <Button
               variant={identitySaved ? 'good' : 'neutral'}
               label={identitySaved ? t('identity.saved') : t('settings.identity.save')}
               onClick={saveIdentity}
             />
-            <BigButton
-              variant="outline"
+            <Button
+              variant="ghost"
               label={t('settings.identity.clear')}
               disabled={!prefs.identity}
               onClick={clearIdentity}
@@ -233,7 +241,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
                 </p>
               ) : null}
               <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <BigButton
+                <Button
                   variant="neutral"
                   icon={Send}
                   label={testing ? t('settings.upload.sending') : t('settings.upload.sendTest')}
@@ -241,7 +249,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
                   onClick={() => requireIdentity(() => void runTest())}
                 />
                 <HoldButton
-                  variant="outline"
+                  variant="ghost"
                   label={t('settings.upload.stop')}
                   sub={t('settings.upload.stopSub')}
                   durationMs={2000}
@@ -263,8 +271,8 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
           <Panel title={t('settings.backfill.title')} accent="cyber">
             <p className="text-sm text-ink">{t('settings.backfill.ask', { n: toBackfill })}</p>
             <div className="mt-2 grid grid-cols-2 gap-2">
-              <BigButton variant="cyber" label={t('settings.backfill.send')} onClick={() => requireIdentity(() => sendBackfill())} />
-              <BigButton variant="outline" label={t('settings.backfill.notNow')} onClick={() => setBackfillDismissed(true)} />
+              <Button variant="cyber" label={t('settings.backfill.send')} onClick={() => requireIdentity(() => sendBackfill())} />
+              <Button variant="ghost" label={t('settings.backfill.notNow')} onClick={() => setBackfillDismissed(true)} />
             </div>
           </Panel>
         ) : null}
@@ -287,13 +295,13 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
             <div className="mt-2 rounded-xl border border-cyber/60 bg-cyber/10 p-3">
               <EnrollmentSummary enrollment={pending} replacing={enrolled != null} />
               <div className="mt-2 grid grid-cols-2 gap-2">
-                <BigButton variant="cyber" label={t('enroll.enroll')} onClick={() => requireIdentity(confirmEnroll)} />
-                <BigButton variant="outline" label={t('enroll.cancel')} onClick={() => setPending(null)} />
+                <Button variant="cyber" label={t('enroll.enroll')} onClick={() => requireIdentity(confirmEnroll)} />
+                <Button variant="ghost" label={t('enroll.cancel')} onClick={() => setPending(null)} />
               </div>
             </div>
           ) : (
             <div className="mt-2">
-              <BigButton variant="neutral" label={t('settings.enroll.check')} disabled={!code.trim()} onClick={checkCode} />
+              <Button variant="neutral" label={t('settings.enroll.check')} disabled={!code.trim()} onClick={checkCode} />
             </div>
           )}
         </Panel>
@@ -327,7 +335,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
           ) : null}
           <div className="mt-2">
             <HoldButton
-              variant="outline"
+              variant="ghost"
               label={t('settings.retention.apply')}
               sub={t('settings.retention.applySub')}
               durationMs={2000}
@@ -357,6 +365,6 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
           <p className="mt-2 text-[11px] leading-snug text-mute">{t('app.disclaimer')}</p>
         </Panel>
       </div>
-    </div>
+    </Sheet>
   );
 }

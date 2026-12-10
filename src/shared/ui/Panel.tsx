@@ -12,10 +12,10 @@ export interface PanelProps {
 
 const ACCENT_BORDER: Record<NonNullable<PanelProps['accent']>, string> = {
   none: 'border-line/90',
-  crit: 'border-crit/55 shadow-[0_0_18px_rgba(239,68,68,0.12)]',
-  warn: 'border-warn/55 shadow-[0_0_18px_rgba(245,158,11,0.12)]',
-  cyber: 'border-cyber/55 shadow-[0_0_18px_rgba(6,182,212,0.12)]',
-  good: 'border-good/55 shadow-[0_0_18px_rgba(16,185,129,0.12)]',
+  crit: 'border-crit/55 shadow-lg',
+  warn: 'border-warn/55 shadow-lg',
+  cyber: 'border-cyber/55 shadow-lg',
+  good: 'border-good/55 shadow-lg',
 };
 
 /** Card container used across every workspace. */

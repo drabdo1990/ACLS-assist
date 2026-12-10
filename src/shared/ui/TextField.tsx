@@ -25,7 +25,7 @@ export function TextField({ label, value, onChange, placeholder, mono, error, di
         autoCapitalize="off"
         autoCorrect="off"
         spellCheck={false}
-        className={`min-h-[56px] w-full rounded-xl border bg-panel2 px-3 text-base text-ink outline-none placeholder:text-mute focus:border-cyber ${
+        className={`min-h-[56px] w-full rounded-xl border bg-panel2 px-3 text-base text-ink placeholder:text-mute focus:border-cyber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-bright focus-visible:ring-offset-2 focus-visible:ring-offset-bg ${
           error ? 'border-crit' : 'border-line'
         } ${mono ? 'font-mono text-sm' : ''}`}
       />

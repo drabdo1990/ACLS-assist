@@ -4,7 +4,7 @@ import { enrollDevice, getPrefs } from '../records';
 import { usePrefsState } from '../records';
 import { needsIdentity } from '../records';
 import { useT } from '../../shared/ui/useT';
-import { BigButton } from '../../shared/ui/BigButton';
+import { Button } from '../../shared/ui/Button';
 import { IdentityGate } from '../records';
 import { EnrollmentSummary } from './EnrollmentSummary';
 
@@ -38,12 +38,12 @@ export function EnrollConfirm({ fragment, onEnrolled }: { fragment: EnrollFragme
       <p className="mb-1 text-sm font-bold text-cyber">{t('enroll.confirmTitle')}</p>
       <EnrollmentSummary enrollment={e} replacing={getPrefs().enrollment != null} verify />
       <div className="mt-2 grid grid-cols-2 gap-2">
-        <BigButton
+        <Button
           variant="cyber"
           label={t('enroll.enroll')}
           onClick={() => (needsIdentity(prefs.identity) ? setAskIdentity(true) : doEnroll())}
         />
-        <BigButton variant="outline" label={t('enroll.cancel')} onClick={() => setDone(true)} />
+        <Button variant="ghost" label={t('enroll.cancel')} onClick={() => setDone(true)} />
       </div>
       {askIdentity ? (
         <IdentityGate
