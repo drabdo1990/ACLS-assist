@@ -227,7 +227,7 @@ tabs cannot drift.
 
 See [docs/clinical-benchmark.md](docs/clinical-benchmark.md) for the value-by-value mapping.
 
-All figures live in `src/content/` and are unit-tested — review and adjust them to match
+All figures live in `src/domain/content/` and are unit-tested — review and adjust them to match
 your institution's protocol.
 
 ## Arrest clock
