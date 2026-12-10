@@ -16,6 +16,15 @@ export function catchUpNext(next: number, currentTime: number): number {
 }
 
 /**
+ * Silent fallback when there is no AudioContext (unsupported browser, constructor blocked): the visual beacon and
+ * haptic tick still run, on a plain timer. Returns a disposer.
+ */
+export function startSilentTicker(bpm: number, onBeat: () => void): () => void {
+  const handle = setInterval(onBeat, 60_000 / bpm);
+  return () => clearInterval(handle);
+}
+
+/**
  * CPR metronome. Uses a lookahead scheduler on a single shared AudioContext so
  * the cadence is rock-steady at 110 bpm (naive setInterval drifts audibly).
  * Returns a beat counter so the visual indicator can pulse in lock-step.
@@ -40,13 +49,19 @@ export function useMetronome(): { beat: number; running: boolean } {
   useEffect(() => {
     if (!running) return;
     const ac = ensureAudio();
+    if (!ac) {
+      return startSilentTicker(bpm, () => {
+        setBeat((b) => b + 1);
+        if (hapticRef.current) haptic.tick();
+      });
+    }
     const interval = 60 / bpm;
     let stopped = false;
-    let next = ac ? ac.currentTime + 0.08 : 0;
+    let next = ac.currentTime + 0.08;
     let count = 0;
 
     const schedule = () => {
-      if (!ac || stopped) return;
+      if (stopped) return;
       next = catchUpNext(next, ac.currentTime);
       while (next < ac.currentTime + LOOKAHEAD_S) {
         const accent = count % ACCENT_EVERY === 0;

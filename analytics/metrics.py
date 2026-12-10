@@ -18,6 +18,8 @@ TEXT = [
 # Fewer finished codes than this and a rate or median says little: the app flags it instead of presenting it as fact.
 # shortcut: a plain count, not a confidence interval — upgrade if units compare small samples against each other.
 MIN_CODES = 10
+# Every column normalise() reads. The sheet reader fetches only these, so SBAR and debrief text never leave Google.
+WANTED = TEXT + NUMERIC + FLAGS
 ROSC_OUTCOMES = ["rosc", "rosc_then_terminated"]
 NOT_CALCULATED = ["epi_not_calculated", "amiodarone_not_calculated", "lidocaine_not_calculated", "magnesium_not_calculated"]
 
@@ -38,8 +40,8 @@ def normalise(raw: pd.DataFrame) -> pd.DataFrame:
     df["population"] = df.population.where(df.population.eq("pediatric"), "adult")
     df["start_month"] = df.start_month.where(df.start_month.ne(""), df.start_iso.str[:7])
     df["any_rosc"] = df.outcome.isin(ROSC_OUTCOMES)
-    # Data minimisation: drop everything else (SBAR and debrief text, device ids, exact start times) right here,
-    # so it is not held in memory or cached after loading. start_iso has done its only job above.
+    # Data minimisation: drop everything else (device ids, exact start times) right here, so it is not cached after
+    # loading. The sheet reader never fetches SBAR or debrief text (source.read_columns); start_iso has done its only job above.
     return df[[c for c in TEXT if c != "start_iso"] + NUMERIC + FLAGS + ["any_rosc"]]
 
 

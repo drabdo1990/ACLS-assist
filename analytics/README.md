@@ -8,8 +8,8 @@ time to first epinephrine / first shock, a monthly trend, a unit-by-month table,
 (epinephrine interval over the threshold, pediatric codes with no weight or a dose not calculated, ROSC
 codes with the post-ROSC bundle incomplete), debrief issues by action status, and the last upload per unit.
 It applies the same rules as the sheet's `Dashboard` tab (training, void, `exclude`, `duplicate_of` and
-incomplete codes left out), so the two should agree. It never shows individual rows or the SBAR text, and drops the columns it does not use (SBAR, debrief notes,
-device ids, exact start times) as soon as the data is loaded.
+incomplete codes left out), so the two should agree. It never shows individual rows or the SBAR text. When it reads the sheet it does not even download the SBAR or debrief
+columns; the device ids and exact start times it does download are dropped as soon as the data is loaded.
 A selection with fewer than 10 finished codes gets a warning, and months with fewer than 10 are not plotted:
 small samples swing wildly.
 
