@@ -1,4 +1,4 @@
-import { ClipboardList, FlaskConical, Pause, Play, Radio, RotateCcw, ShieldAlert, Siren } from 'lucide-react';
+import { ClipboardList, FlaskConical, GraduationCap, Pause, Play, Radio, RotateCcw, ShieldAlert, Siren } from 'lucide-react';
 import { useCodeStore } from './store';
 import { Button } from '../../shared/ui/Button';
 import { HoldButton } from '../../shared/ui/HoldButton';
@@ -11,7 +11,7 @@ import { useT } from '../../shared/ui/useT';
  * transitions that are unsafe to trigger by accident (ROSC, end code, new session)
  * are press-and-hold.
  */
-export function Controls({ onEnd }: { onEnd: () => void }) {
+export function Controls({ onEnd, onOpenLab }: { onEnd: () => void; onOpenLab?: () => void }) {
   const { t } = useT();
   const status = useCodeStore((s) => s.status);
   const population = useCodeStore((s) => s.population);
@@ -44,6 +44,7 @@ export function Controls({ onEnd }: { onEnd: () => void }) {
           sub={t('hud.ctrl.startSimSub')}
           onClick={startSimulation}
         />
+        {onOpenLab ? <Button variant="ghost" icon={GraduationCap} label={t('lab.title')} onClick={onOpenLab} /> : null}
       </div>
     );
   }

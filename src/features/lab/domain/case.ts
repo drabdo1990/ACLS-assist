@@ -66,7 +66,8 @@ export type MakeId = () => string;
 
 /** Storage/import ids: URL- and filename-safe, capped length. */
 const ID_RE = /^[A-Za-z0-9_-]{1,40}$/;
-const RHYTHMS: readonly LabRhythm[] = ['VF', 'pVT', 'PEA', 'Asystole', 'Sinus', 'Other'];
+export const COURSES: readonly Course[] = ['BLS', 'ACLS', 'PALS'];
+export const LAB_RHYTHMS: readonly LabRhythm[] = ['VF', 'pVT', 'PEA', 'Asystole', 'Sinus', 'Other'];
 
 /** 12 hex chars; used for new cases/stages/actions when the UI does not inject a test id. */
 export const randomId: MakeId = () => {
@@ -142,7 +143,7 @@ function sanitizeStage(x: unknown): LabStage | null {
 
   let rhythm: LabRhythm | null;
   if (x.rhythm === null) rhythm = null;
-  else if (typeof x.rhythm === 'string' && (RHYTHMS as readonly string[]).includes(x.rhythm)) rhythm = x.rhythm as LabRhythm;
+  else if (typeof x.rhythm === 'string' && (LAB_RHYTHMS as readonly string[]).includes(x.rhythm)) rhythm = x.rhythm as LabRhythm;
   else return null;
 
   if (!Array.isArray(x.actions) || x.actions.length > LIMITS.actions) return null;

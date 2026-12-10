@@ -15,6 +15,7 @@ import { EnrollConfirm } from '../features/settings';
 import { ErrorBoundary } from './ErrorBoundary';
 import { RecoveryNotice } from '../features/records';
 import { SettingsSheet } from '../features/settings';
+import { LabSheet } from '../features/lab';
 import type { EnrollFragment } from '../features/records';
 import { useT } from '../shared/ui/useT';
 import { AR_CLINICAL_REVIEWED } from '../domain/i18n/review';
@@ -77,6 +78,7 @@ export default function App({ pendingEnroll }: { pendingEnroll: EnrollFragment }
   const online = useOnline();
   const [tab, setTab] = useState<Tab>('hud');
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [labOpen, setLabOpen] = useState(false);
   const status = useCodeStore((s) => s.status);
   const training = useCodeStore((s) => s.training);
   const population = useCodeStore((s) => s.population);
@@ -216,7 +218,7 @@ export default function App({ pendingEnroll }: { pendingEnroll: EnrollFragment }
         {tab !== 'hud' ? <RhythmCheckBanner onOpenHud={() => setTab('hud')} /> : null}
 
         <div className={tab === 'hud' ? 'block' : 'hidden'}>
-          <HudScreen onEnd={() => setTab('log')} onOpenCauses={() => setTab('causes')} />
+          <HudScreen onEnd={() => setTab('log')} onOpenCauses={() => setTab('causes')} onOpenLab={() => setLabOpen(true)} />
         </div>
         {/* Own boundaries: a bad record in Log/Causes must not blank the HUD mid-code. */}
         <div className={tab === 'causes' ? 'block' : 'hidden'}>
@@ -270,6 +272,7 @@ export default function App({ pendingEnroll }: { pendingEnroll: EnrollFragment }
       </nav>
 
       <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <LabSheet open={labOpen} onClose={() => setLabOpen(false)} />
     </div>
   );
 }

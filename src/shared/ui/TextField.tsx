@@ -6,7 +6,7 @@ export interface TextFieldProps {
   mono?: boolean;
   error?: string | null;
   /** Direction of the typed text only (e.g. 'ltr' for codes and links); the label follows the page. */
-  dir?: 'ltr' | 'rtl';
+  dir?: 'ltr' | 'rtl' | 'auto';
   maxLength?: number;
 }
 
