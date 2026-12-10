@@ -543,6 +543,10 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   // ---- Settings sheet ----
   'settings.title': 'الإعدادات',
   'settings.close': 'إغلاق الإعدادات',
+  'settings.appearance.title': 'المظهر',
+  'settings.appearance.dark': 'داكن',
+  'settings.appearance.light': 'فاتح',
+  'settings.appearance.system': 'النظام',
   'settings.identity.title': 'تحديد هوية الممارس',
   'settings.identity.save': 'حفظ الهوية',
   'identity.title': 'التعرّف على المستخدم',
