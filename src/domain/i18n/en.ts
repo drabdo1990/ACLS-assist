@@ -548,6 +548,18 @@ const UI = {
   'timeline.empty': 'No events recorded yet.',
   'log.title': 'Event log · {count} events',
 
+  // ---- Skills lab ----
+  'lab.debrief.summary': '{course} · {time}',
+  'lab.debrief.counts': 'Done {done} · Late {late} · Missed {missed}',
+  'lab.debrief.missedCritical': 'Missed critical',
+  'lab.debrief.criticalLine': '- Stage {stage}: {label}',
+  'lab.debrief.stage': 'Stage {n} — {cue}',
+  'lab.debrief.actionDone': '- done {time}: {label}',
+  'lab.debrief.actionLate': '- late {time} (target {target}): {label}',
+  'lab.debrief.actionMissed': '- missed: {label}',
+  'lab.debrief.points': 'Debrief points',
+  'lab.debrief.point': '- {point}',
+
   // ---- Settings sheet ----
   'settings.title': 'Settings',
   'settings.close': 'Close settings',

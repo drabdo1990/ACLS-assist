@@ -540,6 +540,18 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'timeline.empty': 'لم يتم تسجيل أي أحداث بعد.', // draft — clinician review required
   'log.title': 'سجل الأحداث · {count} حدث', // draft — clinician review required
 
+  // ---- Skills lab ----
+  'lab.debrief.summary': '{course} · {time}', // draft — clinician review required
+  'lab.debrief.counts': 'منجز {done} · متأخر {late} · فائت {missed}', // draft — clinician review required
+  'lab.debrief.missedCritical': 'إجراءات حرجة فائتة', // draft — clinician review required
+  'lab.debrief.criticalLine': '- المرحلة {stage}: {label}', // draft — clinician review required
+  'lab.debrief.stage': 'المرحلة {n} — {cue}', // draft — clinician review required
+  'lab.debrief.actionDone': '- منجز {time}: {label}', // draft — clinician review required
+  'lab.debrief.actionLate': '- متأخر {time} (الهدف {target}): {label}', // draft — clinician review required
+  'lab.debrief.actionMissed': '- فائت: {label}', // draft — clinician review required
+  'lab.debrief.points': 'نقاط المناقشة', // draft — clinician review required
+  'lab.debrief.point': '- {point}', // draft — clinician review required
+
   // ---- Settings sheet ----
   'settings.title': 'الإعدادات',
   'settings.close': 'إغلاق الإعدادات',
