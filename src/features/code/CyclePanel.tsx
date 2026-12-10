@@ -20,9 +20,9 @@ const R = 108;
 const C = 2 * Math.PI * R;
 
 const PHASE_COLOR: Record<string, string> = {
-  cruise: '#06b6d4',
-  warn: '#f59e0b',
-  crit: '#ef4444',
+  cruise: 'var(--color-cyber)',
+  warn: 'var(--color-warn)',
+  crit: 'var(--color-crit)',
 };
 
 const RHYTHMS: RhythmLoop[] = ['VF', 'pVT', 'PEA', 'Asystole', 'Pulse'];
@@ -89,11 +89,11 @@ export function CyclePanel() {
     <div
       className={`surface-card rounded-2xl border p-3.5 backdrop-blur-sm ${
         expired
-          ? 'border-crit shadow-[0_0_20px_rgba(239,68,68,0.2)]'
+          ? 'border-crit shadow-lg shadow-crit/25'
           : phase === 'crit' && active
-            ? 'border-crit/70 shadow-[0_0_16px_rgba(239,68,68,0.14)]'
+            ? 'border-crit/70 shadow-lg shadow-crit/15'
             : phase === 'warn'
-              ? 'border-warn/55 shadow-[0_0_16px_rgba(245,158,11,0.12)]'
+              ? 'border-warn/55 shadow-lg shadow-warn/15'
               : 'border-line/90'
       }`}
     >
@@ -107,27 +107,27 @@ export function CyclePanel() {
       </div>
 
       {expired ? (
-        <div className="animate-flash-bg mb-2 rounded-2xl border-2 border-crit px-3 py-4 text-center text-white shadow-[0_0_20px_rgba(239,68,68,0.35)]">
+        <div className="animate-flash-bg mb-2 rounded-2xl border-2 border-crit px-3 py-4 text-center text-white shadow-lg shadow-crit/30">
           <p className="text-2xl font-black leading-tight tracking-tight sm:text-3xl">{t('hud.cycle.rhythmCheck')}</p>
           <p className="text-xl font-black leading-tight tracking-tight sm:text-2xl">{t('hud.cycle.switchCompressors')}</p>
         </div>
       ) : null}
 
-      <div className="relative mx-auto my-1 flex h-[236px] w-[236px] items-center justify-center rounded-full bg-gradient-to-b from-[#070c18] to-[#040710] shadow-[0_2px_12px_rgba(0,0,0,0.5)_inset]">
+      <div className="relative mx-auto my-1 flex h-[236px] w-[236px] items-center justify-center rounded-full bg-gradient-to-b from-panel to-bg shadow-inner">
         <svg viewBox="0 0 260 260" className="absolute inset-0 h-full w-full -rotate-90">
-          <circle cx="130" cy="130" r={R} fill="none" stroke="#111a2c" strokeWidth="18" />
+          <circle cx="130" cy="130" r={R} fill="none" strokeWidth="18" className="stroke-line" />
           <circle
             cx="130"
             cy="130"
             r={R}
             fill="none"
-            stroke={color}
             strokeWidth="18"
             strokeLinecap="round"
             strokeDasharray={`${arcLen} ${C}`}
             style={{
+              stroke: color,
               transition: 'stroke 300ms linear',
-              filter: active ? `drop-shadow(0 0 8px ${color}55)` : undefined,
+              filter: active ? `drop-shadow(0 0 8px color-mix(in srgb, ${color} 35%, transparent))` : undefined,
             }}
           />
         </svg>
@@ -161,7 +161,7 @@ export function CyclePanel() {
                 key={r}
                 type="button"
                 onClick={() => resetCycle(r)}
-                className="touch-hit min-h-[64px] rounded-xl border border-crit/60 bg-crit/12 text-sm font-bold text-ink shadow-[0_1px_0_0_rgba(255,255,255,0.06)_inset] active:scale-[0.96]"
+                className="touch-hit min-h-[64px] rounded-xl border border-crit/60 bg-crit/12 text-sm font-bold text-ink shadow-sm active:scale-[0.96]"
               >
                 {r === 'Asystole' || r === 'Pulse' ? t(`rhythm.${r}`) : r}
               </button>
@@ -177,8 +177,8 @@ export function CyclePanel() {
         className={[
           'touch-hit tnum mt-1 flex min-h-[72px] w-full items-center justify-center gap-2 rounded-2xl border text-lg font-bold transition-[transform,background-color] duration-100 active:scale-[0.98]',
           phase === 'crit' && active
-            ? 'animate-flash-bg border-crit text-white shadow-[0_0_16px_rgba(239,68,68,0.3)]'
-            : 'border-cyber/70 bg-gradient-to-b from-cyber/25 to-cyber/12 text-cyber shadow-[0_0_14px_rgba(6,182,212,0.16)_inset]',
+            ? 'animate-flash-bg border-crit text-white shadow-lg shadow-crit/30'
+            : 'border-cyber/70 bg-gradient-to-b from-cyber/25 to-cyber/12 text-cyber shadow-inner shadow-cyber/20',
           active ? '' : 'pointer-events-none opacity-40',
         ].join(' ')}
       >

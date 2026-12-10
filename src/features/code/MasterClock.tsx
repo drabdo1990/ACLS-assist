@@ -10,17 +10,17 @@ import { WeightCard } from './WeightCard';
 
 const STATUS_CLASS: Record<SessionStatus, string> = {
   idle: 'text-mute border-line/90 bg-panel2/60',
-  active: 'text-crit border-crit/80 bg-crit/12 shadow-[0_0_12px_rgba(239,68,68,0.2)_inset] animate-pulse',
-  paused: 'text-warn border-warn/80 bg-warn/12 shadow-[0_0_12px_rgba(245,158,11,0.18)_inset]',
-  rosc: 'text-good border-good/80 bg-good/12 shadow-[0_0_12px_rgba(16,185,129,0.2)_inset]',
+  active: 'text-crit border-crit/80 bg-crit/12 shadow-inner shadow-crit/20 animate-pulse',
+  paused: 'text-warn border-warn/80 bg-warn/12 shadow-inner shadow-warn/20',
+  rosc: 'text-good border-good/80 bg-good/12 shadow-inner shadow-good/20',
   terminated: 'text-mute border-line/90 bg-panel2/60',
 };
 
 const STATUS_DOT: Record<SessionStatus, string> = {
   idle: 'bg-mute/60',
-  active: 'bg-crit shadow-[0_0_6px_#ef4444]',
-  paused: 'bg-warn shadow-[0_0_6px_#f59e0b]',
-  rosc: 'bg-good shadow-[0_0_6px_#10b981]',
+  active: 'bg-crit shadow-md shadow-crit',
+  paused: 'bg-warn shadow-md shadow-warn',
+  rosc: 'bg-good shadow-md shadow-good',
   terminated: 'bg-mute/50',
 };
 
@@ -57,7 +57,7 @@ export function MasterClock() {
     weightKg == null ? 'peds.badge.noWeight' : weightSource === 'estimated' ? 'peds.badge.estimated' : 'peds.badge.measured';
 
   return (
-    <div className="flex flex-col items-center gap-1.5 rounded-2xl border border-line/70 bg-gradient-to-b from-[#070c18] to-[#040710] px-3 py-3 shadow-[0_2px_10px_rgba(0,0,0,0.45)_inset]">
+    <div className="flex flex-col items-center gap-1.5 rounded-2xl border border-line/70 bg-gradient-to-b from-panel to-bg px-3 py-3 shadow-inner">
       <span className="text-[11px] font-bold uppercase tracking-[0.28em] text-mute">
         {t('hud.clock.elapsed')}
       </span>
@@ -65,12 +65,12 @@ export function MasterClock() {
         className={[
           'tnum font-mono text-[76px] font-bold leading-none tracking-tight sm:text-[96px]',
           status === 'rosc'
-            ? 'text-good drop-shadow-[0_0_16px_rgba(16,185,129,0.28)]'
+            ? 'text-good drop-shadow-lg drop-shadow-good/30'
             : status === 'terminated'
               ? 'text-mute'
               : startedAt == null
                 ? 'text-mute/55'
-                : 'text-ink drop-shadow-[0_0_14px_rgba(240,244,253,0.14)]',
+                : 'text-ink drop-shadow-md drop-shadow-ink/20',
         ].join(' ')}
         aria-live="off"
         aria-label={`${t('hud.clock.elapsed')} ${formatClock(elapsed)}`}
@@ -88,7 +88,7 @@ export function MasterClock() {
             type="button"
             aria-expanded={editingWeight}
             onClick={() => setEditingWeight((v) => !v)}
-            className="mt-0.5 rounded-full border border-peds/80 bg-peds/12 px-3.5 py-0.5 text-xs font-bold tracking-widest text-peds shadow-[0_0_10px_rgba(139,92,246,0.18)_inset] active:scale-[0.98]"
+            className="mt-0.5 rounded-full border border-peds/80 bg-peds/12 px-3.5 py-0.5 text-xs font-bold tracking-widest text-peds shadow-inner shadow-peds/20 active:scale-[0.98]"
           >
             {t(badgeKey, weightKg != null ? { kg: weightKg } : undefined)}
           </button>

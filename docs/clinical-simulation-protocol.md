@@ -31,6 +31,11 @@ Use one synchronized observer timer, starting at code activation. Optional video
 
 Select **Start simulation** on the idle HUD so the code begins already marked training, then confirm the persistent **SIMULATION — NOT A REAL PATIENT** banner before the first cue. If a run was not started this way, restart it or mark **Log/SBAR → Code statistics → Training / simulation** before any action. Keep upload disabled even when the run is marked training. At the end, export the SBAR and attach it to the coded run record.
 
+The app's Skills lab can act as the facilitator console for instructor-written cases: enter the
+cues and expected actions before the session, run the case, and export the debrief. It stores its
+cases and runs separately from the code session and keeps the same training-only safeguards. It
+does not replace the approved script or the observer timer — score from those records.
+
 ## Measure definitions
 
 | Measure | Definition | Source |
