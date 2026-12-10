@@ -2,16 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, Pill, Syringe, Undo2, Wind, Zap } from 'lucide-react';
 import { isUndoable, useCodeStore } from '../../engine/store';
 import { useNow } from '../../hooks/useNow';
-import { epiLockoutLabel } from '../../engine/timing';
-import { playConfirm } from '../../engine/audio';
-import { haptic } from '../../engine/haptics';
+import { epiLockoutLabel } from '../../domain/timing';
+import { playConfirm } from '../../shared/platform/audio';
+import { haptic } from '../../shared/platform/haptics';
 import {
   SHOCK_ENERGIES,
   waveformFor,
-} from '../../content/calc';
-import type { StepFocus } from '../../content/algorithm';
-import type { WaveformType } from '../../engine/types';
-import { profileFor } from '../../content/profiles';
+} from '../../domain/content/calc';
+import type { StepFocus } from '../../domain/content/algorithm';
+import type { WaveformType } from '../../domain/types';
+import { profileFor } from '../../domain/content/profiles';
 import { BigButton } from '../ui/BigButton';
 import { Chip } from '../ui/Chip';
 import { Panel } from '../ui/Panel';
@@ -20,7 +20,7 @@ import { WeightCard } from './WeightCard';
 import { antiarrhythmicText } from './antiarrhythmicText';
 import { epiFlushKey } from './populationText';
 import { appliedPerKg, chosenShock, defaultShockChip, pediatricShockChips } from './shockChips';
-import { keyed } from '../../i18n/enText';
+import { keyed } from '../../domain/i18n/enText';
 import { useT } from '../../i18n/useT';
 
 /** Ring that marks the button the algorithm expects next. */

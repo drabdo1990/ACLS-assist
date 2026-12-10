@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { profileFor } from '../../content/profiles';
+import { profileFor } from '../../domain/content/profiles';
 import { appliedPerKg, chosenShock, defaultShockChip, pediatricShockChips } from './shockChips';
 
 const peds = profileFor('pediatric');

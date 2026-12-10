@@ -4,7 +4,7 @@
  * Engine modules stay pure; this file is the only place that touches `window`, `fetch` and the store.
  */
 import { useCodeStore } from './store';
-import { browserKV, type KV } from './kv';
+import { browserKV, type KV } from '../shared/platform/kv';
 import { clearHistory, pruneHistory } from './history';
 import { editRecordFlagsCore } from './flagEdit';
 import { installHistoryCapture } from './historyCapture';
@@ -24,7 +24,7 @@ import {
   type FlushOptions,
 } from './outbox';
 import { buildPayload, buildTestPayload, sendPayload, type SendResult } from './upload';
-import { canWriteSession } from './tabLock';
+import { canWriteSession } from '../shared/platform/tabLock';
 
 export const kv: KV | null = browserKV();
 

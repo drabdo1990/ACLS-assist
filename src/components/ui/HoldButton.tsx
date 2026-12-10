@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
-import { haptic } from '../../engine/haptics';
+import { haptic } from '../../shared/platform/haptics';
 import type { ButtonVariant } from './BigButton';
 import { useT } from '../../i18n/useT';
 import {

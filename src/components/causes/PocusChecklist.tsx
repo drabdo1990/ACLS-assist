@@ -1,6 +1,6 @@
 import { Check, ScanLine } from 'lucide-react';
 import { canDocumentCode, useCodeStore } from '../../engine/store';
-import { POCUS_ITEMS } from '../../content/pocus';
+import { POCUS_ITEMS } from '../../domain/content/pocus';
 import { Panel } from '../ui/Panel';
 import { useT } from '../../i18n/useT';
 

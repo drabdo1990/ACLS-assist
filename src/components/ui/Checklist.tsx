@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useCodeStore } from '../../engine/store';
-import type { EventCategory } from '../../engine/types';
+import type { EventCategory } from '../../domain/types';
 import {
   checklistOffLabel,
   checklistOnLabel,
@@ -9,10 +9,10 @@ import {
   isChecklistItemOn,
   POST_ROSC_CHECKLIST_I18N,
   type ChecklistI18nConfig,
-} from '../../engine/checklist';
-import { POST_ROSC_PREFIX } from '../../engine/eventQueries';
+} from '../../domain/checklist';
+import { POST_ROSC_PREFIX } from '../../domain/eventQueries';
 import { useT } from '../../i18n/useT';
-import type { MessageKey } from '../../i18n/en';
+import type { MessageKey } from '../../domain/i18n/en';
 
 export interface ChecklistItemLike {
   id: string;

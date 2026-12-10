@@ -14,8 +14,8 @@ import { backfillCount, enrollDevice, sendBackfill, sendTestRecord, setIdentity,
 import type { SendResult } from '../engine/upload';
 import { rejectionMessage, testResultMessage, type Message } from '../engine/uploadLabels';
 import { useOutboxState, usePrefsState, useServiceVersion } from '../hooks/useService';
-import { LANGS, setLang } from '../i18n/lang';
-import type { MessageKey } from '../i18n/en';
+import { LANGS, setLang } from '../domain/i18n/lang';
+import type { MessageKey } from '../domain/i18n/en';
 import { useT } from '../i18n/useT';
 import { BigButton } from './ui/BigButton';
 import { Chip } from './ui/Chip';

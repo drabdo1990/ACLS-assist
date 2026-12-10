@@ -8,7 +8,7 @@
  * Every dose/energy function takes `weightKg: number | null` and returns `null` when the
  * weight is missing or invalid — the UI then shows "Set weight". Functions never return NaN.
  */
-import type { WaveformType } from '../../engine/types';
+import type { WaveformType } from '../../types';
 import type { ChecklistItem } from '../protocols';
 import type { AlgorithmInput, AlgorithmView } from '../algorithm';
 import type { MessageKey } from '../../i18n/en';

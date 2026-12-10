@@ -6,7 +6,7 @@ import { EN } from './en';
 import { AR } from './ar';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const read = (rel: string) => readFileSync(join(here, '..', rel), 'utf8');
+const read = (rel: string) => readFileSync(join(here, '..', '..', rel), 'utf8');
 
 /**
  * The header wake-lock chip and the cycle-panel rhythm buttons were English-only in Arabic mode:

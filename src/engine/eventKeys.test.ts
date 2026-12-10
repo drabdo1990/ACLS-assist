@@ -1,21 +1,21 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-vi.mock('./audio', () => ({ playChime: vi.fn(), playClose: vi.fn(), playConfirm: vi.fn() }));
-vi.mock('./clock', () => ({ clockNow: () => Date.now(), resyncClock: () => {} }));
+vi.mock('../shared/platform/audio', () => ({ playChime: vi.fn(), playClose: vi.fn(), playConfirm: vi.fn() }));
+vi.mock('../shared/platform/clock', () => ({ clockNow: () => Date.now(), resyncClock: () => {} }));
 
 import { useCodeStore } from './store';
-import { driveEveryEvent } from './testing/driveEvents';
-import golden from './testing/goldenEvents.json';
-import { checklistOnLabel, checklistToggle, isChecklistItemOn, POST_ROSC_CHECKLIST_I18N } from './checklist';
-import { POST_ROSC_PREFIX } from './eventQueries';
-import { POST_ROSC_BUNDLE } from '../content/protocols';
-import { keyed, enText } from '../i18n/enText';
-import { eventText } from '../i18n/eventText';
-import { setLang } from '../i18n/lang';
-import { memoryKV } from './testing/memoryKV';
+import { driveEveryEvent } from '../testing/driveEvents';
+import golden from '../testing/goldenEvents.json';
+import { checklistOnLabel, checklistToggle, isChecklistItemOn, POST_ROSC_CHECKLIST_I18N } from '../domain/checklist';
+import { POST_ROSC_PREFIX } from '../domain/eventQueries';
+import { POST_ROSC_BUNDLE } from '../domain/content/protocols';
+import { keyed, enText } from '../domain/i18n/enText';
+import { eventText } from '../domain/i18n/eventText';
+import { setLang } from '../domain/i18n/lang';
+import { memoryKV } from '../testing/memoryKV';
 import { sanitizeSession, emptySession } from './persistence';
-import type { CodeEvent } from './types';
-import type { MessageKey } from '../i18n/en';
+import type { CodeEvent } from '../domain/types';
+import type { MessageKey } from '../domain/i18n/en';
 
 const s = () => useCodeStore.getState();
 const ecg = POST_ROSC_BUNDLE.find((i) => i.id === 'ecg')!;

@@ -1,9 +1,9 @@
 import { HeartPulse } from 'lucide-react';
 import { useCodeStore } from '../../engine/store';
-import { profileFor } from '../../content/profiles';
+import { profileFor } from '../../domain/content/profiles';
 import { Checklist } from '../ui/Checklist';
 import { Panel } from '../ui/Panel';
-import { POST_ROSC_PREFIX } from '../../engine/eventQueries';
+import { POST_ROSC_PREFIX } from '../../domain/eventQueries';
 import { useT } from '../../i18n/useT';
 
 /** Post-ROSC care bundle — opens automatically when ROSC is declared. Pediatric codes get the pediatric bundle. */

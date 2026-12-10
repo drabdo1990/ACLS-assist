@@ -1,4 +1,4 @@
-import type { PocusId } from '../engine/types';
+import type { PocusId } from '../types';
 
 export interface PocusItem {
   id: PocusId;

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { csvCell, csvFilename, recordsToCsv } from './csv';
-import { mkRecord } from './testing/fixtures';
+import { mkRecord } from '../testing/fixtures';
 
 describe('csvCell', () => {
   it('quotes commas, quotes, CR and LF per RFC 4180', () => {

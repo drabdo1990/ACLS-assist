@@ -14,9 +14,10 @@ import type {
   PersistedSession,
   SessionStatus,
   Settings,
-} from './types';
-import { CODE_ENDED_LABEL, REARREST_LABEL } from './eventQueries';
-import { canWriteSession } from './tabLock';
+} from '../domain/types';
+import { CODE_ENDED_LABEL, REARREST_LABEL } from '../domain/eventQueries';
+import { canWriteSession } from '../shared/platform/tabLock';
+import { getSaveOk, reportSaveStatus, setSaveOk, subscribeSaveStatus } from '../shared/platform/saveStatus';
 
 export const STORAGE_KEY = 'resuscode.session.v2';
 /** Where an unreadable payload is parked so it is never silently destroyed. */
@@ -429,28 +430,8 @@ export function loadPersisted(): PersistedSession | null {
   }
 }
 
-// --- Save status -------------------------------------------------------------
-// The in-memory session keeps working when storage fails, so the UI must be able to say
-// "not saved" instead of letting the clinician assume the latest state is durable.
-let saveOk = true;
-const saveListeners = new Set<() => void>();
-export const getSaveOk = (): boolean => saveOk;
-export function subscribeSaveStatus(fn: () => void): () => void {
-  saveListeners.add(fn);
-  return () => {
-    saveListeners.delete(fn);
-  };
-}
-function setSaveOk(ok: boolean): void {
-  if (ok === saveOk) return;
-  saveOk = ok;
-  saveListeners.forEach((fn) => fn());
-}
-
-/** Lets other storage writers (history) surface a failure through the same NOT SAVED chip. */
-export function reportSaveStatus(ok: boolean): void {
-  setSaveOk(ok);
-}
+// Save status lives in the platform layer; re-exported here for existing importers.
+export { getSaveOk, reportSaveStatus, subscribeSaveStatus };
 
 /** Returns whether the write succeeded (quota / blocked storage -> false). */
 export function writePersisted(session: PersistedSession): boolean {

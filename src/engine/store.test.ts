@@ -1,17 +1,17 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
-vi.mock('./audio', () => ({
+vi.mock('../shared/platform/audio', () => ({
   playChime: vi.fn(),
   playClose: vi.fn(),
   playConfirm: vi.fn(),
 }));
 
 // Pin the hybrid clock to the (faked) wall clock so elapsed times are exact.
-vi.mock('./clock', () => ({ clockNow: () => Date.now(), resyncClock: () => {} }));
+vi.mock('../shared/platform/clock', () => ({ clockNow: () => Date.now(), resyncClock: () => {} }));
 
 import { canDocumentCode, canResetSession, useCodeStore } from './store';
-import { masterElapsedMs } from './timing';
-import { computeCodeStats } from './stats';
+import { masterElapsedMs } from '../domain/timing';
+import { computeCodeStats } from '../domain/stats';
 import { emptySession, sanitizeSession } from './persistence';
 
 const T0 = 1_700_000_000_000;

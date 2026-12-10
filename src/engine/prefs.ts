@@ -3,8 +3,9 @@
  * (and `Settings` lives inside it). Holds the random device id, the optional upload enrollment
  * and the history retention choice. The enrollment (script URL + key) is never in the repository.
  */
-import type { KV } from './kv';
-import { canWriteSession } from './tabLock';
+import type { KV } from '../shared/platform/kv';
+import { canWriteSession } from '../shared/platform/tabLock';
+import type { Identity } from '../domain/types';
 
 export const PREFS_KEY = 'resuscode.prefs.v1';
 
@@ -20,10 +21,8 @@ export interface Enrollment {
   unit: string | null;
 }
 /** Clinician identification — local-only, printed on exports, never uploaded automatically. */
-export interface Identity {
-  name: string;
-  role: string;
-}
+export type { Identity };
+
 export interface Prefs {
   deviceId: string;
   enrollment: Enrollment | null;

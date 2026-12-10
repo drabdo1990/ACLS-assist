@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { useCodeStore } from '../../engine/store';
 import { useNow } from '../../hooks/useNow';
-import { formatClock, masterElapsedMs } from '../../engine/timing';
-import type { SessionStatus } from '../../engine/types';
+import { formatClock, masterElapsedMs } from '../../domain/timing';
+import type { SessionStatus } from '../../domain/types';
 import { useT } from '../../i18n/useT';
-import type { MessageKey } from '../../i18n/en';
-import { PEDIATRIC_CLINICAL_REVIEWED } from '../../content/profiles';
+import type { MessageKey } from '../../domain/i18n/en';
+import { PEDIATRIC_CLINICAL_REVIEWED } from '../../domain/content/profiles';
 import { WeightCard } from './WeightCard';
 
 const STATUS_CLASS: Record<SessionStatus, string> = {

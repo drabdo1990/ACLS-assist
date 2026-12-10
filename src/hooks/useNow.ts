@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useCodeStore } from '../engine/store';
-import { clockNow, resyncClock } from '../engine/clock';
+import { clockNow, resyncClock } from '../shared/platform/clock';
 
 /**
  * Single app-wide render ticker. Updates `now` in the store so every clock

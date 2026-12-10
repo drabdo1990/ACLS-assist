@@ -7,7 +7,7 @@
  * decision SUPPORT figures — the clinician verifies every dose against local protocol.
  */
 
-import type { WaveformType } from '../engine/types';
+import type { WaveformType } from '../types';
 
 /** Epinephrine ACLS dose reference. */
 export const EPINEPHRINE = {

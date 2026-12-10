@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { TriangleAlert, VolumeX } from 'lucide-react';
-import { ensureAudio, isAudioReady, isAudioSupported, subscribeAudioState } from '../../engine/audio';
+import { ensureAudio, isAudioReady, isAudioSupported, subscribeAudioState } from '../../shared/platform/audio';
 import { getSaveOk, subscribeSaveStatus } from '../../engine/persistence';
 import { useCodeStore } from '../../engine/store';
 import { useT } from '../../i18n/useT';

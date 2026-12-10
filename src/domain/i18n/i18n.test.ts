@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-vi.mock('../engine/audio', () => ({ playChime: vi.fn(), playClose: vi.fn(), playConfirm: vi.fn() }));
-vi.mock('../engine/clock', () => ({ clockNow: () => Date.now(), resyncClock: () => {} }));
+vi.mock('../../shared/platform/audio', () => ({ playChime: vi.fn(), playClose: vi.fn(), playConfirm: vi.fn() }));
+vi.mock('../../shared/platform/clock', () => ({ clockNow: () => Date.now(), resyncClock: () => {} }));
 
 import { EN, type MessageKey } from './en';
 import { AR } from './ar';
@@ -9,8 +9,8 @@ import { translate, hasKey } from './translate';
 import { enText } from './enText';
 import { formatDateTime, formatDurationFor, ltr } from './format';
 import { applyDocumentLang, detectLang, getLang, LANG_KEY, readLang, setLang, subscribeLang } from './lang';
-import { memoryKV } from '../engine/testing/memoryKV';
-import { useCodeStore } from '../engine/store';
+import { memoryKV } from '../../testing/memoryKV';
+import { useCodeStore } from '../../engine/store';
 
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 

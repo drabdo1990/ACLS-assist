@@ -1,11 +1,11 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-vi.mock('./audio', () => ({ playChime: vi.fn(), playClose: vi.fn(), playConfirm: vi.fn() }));
-vi.mock('./clock', () => ({ clockNow: () => Date.now(), resyncClock: () => {} }));
+vi.mock('../shared/platform/audio', () => ({ playChime: vi.fn(), playClose: vi.fn(), playConfirm: vi.fn() }));
+vi.mock('../shared/platform/clock', () => ({ clockNow: () => Date.now(), resyncClock: () => {} }));
 
 import { useCodeStore } from './store';
 import { emptySession, sanitizeSession } from './persistence';
-import type { PersistedSession } from './types';
+import type { PersistedSession } from '../domain/types';
 
 const T0 = 1_700_000_000_000;
 const at = (ms: number) => vi.setSystemTime(T0 + ms);

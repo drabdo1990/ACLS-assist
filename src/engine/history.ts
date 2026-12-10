@@ -2,12 +2,12 @@
  * Device history — a compact record of each finished code (statistics only, no event log), kept in
  * localStorage under `resuscode.history.v1`. Pure over an injected KV. Spec §5.1.
  */
-import type { PersistedSession } from './types';
-import { computeCodeStats, type CodeStats } from './stats';
-import type { KV } from './kv';
+import type { PersistedSession } from '../domain/types';
+import { computeCodeStats, type CodeStats } from '../domain/stats';
+import type { KV } from '../shared/platform/kv';
 import { DEFAULT_RETENTION, type Retention } from './prefs';
 import { reportSaveStatus } from './persistence';
-import { canWriteSession } from './tabLock';
+import { canWriteSession } from '../shared/platform/tabLock';
 
 export const HISTORY_KEY = 'resuscode.history.v1';
 /** Where an unparseable history is parked so it is never silently destroyed. */

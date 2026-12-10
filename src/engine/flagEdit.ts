@@ -6,7 +6,7 @@
  * and would overwrite the edit and re-upload the original. So an edit to the live session's record is
  * mirrored onto the live session too: every later capture of it then carries the edited flags.
  */
-import type { KV } from './kv';
+import type { KV } from '../shared/platform/kv';
 import { updateRecord, type CodeRecord } from './history';
 import { loadPrefs } from './prefs';
 

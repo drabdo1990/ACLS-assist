@@ -1,5 +1,5 @@
-import type { ProtocolProfile, ShockEnergyResult } from '../../content/profiles';
-import type { MessageKey } from '../../i18n/en';
+import type { ProtocolProfile, ShockEnergyResult } from '../../domain/content/profiles';
+import type { MessageKey } from '../../domain/i18n/en';
 
 /** One selectable pediatric defibrillation energy (2 J/kg, 4 J/kg, escalated ≤ 10 J/kg). */
 export interface ShockChip {

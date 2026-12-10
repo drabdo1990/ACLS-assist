@@ -1,4 +1,4 @@
-import type { CauseId } from '../engine/types';
+import type { CauseId } from '../types';
 
 export interface Cause {
   id: CauseId;

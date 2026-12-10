@@ -1,11 +1,11 @@
 import { Activity, ArrowRight, Check, Zap } from 'lucide-react';
 import { useShallow } from 'zustand/react/shallow';
 import { useCodeStore } from '../../engine/store';
-import { profileFor } from '../../content/profiles';
-import type { RhythmBranch as Branch } from '../../engine/types';
+import { profileFor } from '../../domain/content/profiles';
+import type { RhythmBranch as Branch } from '../../domain/types';
 import { Panel } from '../ui/Panel';
 import { useT } from '../../i18n/useT';
-import type { MessageKey } from '../../i18n/en';
+import type { MessageKey } from '../../domain/i18n/en';
 
 const BRANCHES: Array<{ id: Branch; titleKey: MessageKey; subKey: MessageKey; on: string }> = [
   { id: 'shockable', titleKey: 'hud.branch.shockable.title', subKey: 'hud.branch.shockable.sub', on: 'border-crit bg-crit/20 text-crit' },

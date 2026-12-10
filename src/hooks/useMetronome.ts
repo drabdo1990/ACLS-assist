@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useCodeStore } from '../engine/store';
-import { ensureAudio, scheduleClick } from '../engine/audio';
-import { haptic } from '../engine/haptics';
+import { ensureAudio, scheduleClick } from '../shared/platform/audio';
+import { haptic } from '../shared/platform/haptics';
 
 const LOOKAHEAD_S = 0.1; // schedule audio this far ahead
 const SCHEDULER_MS = 25; // how often the scheduler wakes

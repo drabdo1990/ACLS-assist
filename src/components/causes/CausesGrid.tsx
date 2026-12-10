@@ -1,6 +1,6 @@
 import { Check, Search } from 'lucide-react';
 import { canDocumentCode, useCodeStore } from '../../engine/store';
-import { CAUSES } from '../../content/causes';
+import { CAUSES } from '../../domain/content/causes';
 import { Panel } from '../ui/Panel';
 import { useT } from '../../i18n/useT';
 

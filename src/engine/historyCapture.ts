@@ -3,11 +3,11 @@
  * It must never throw out of a store `set()` (reset() especially) and never block a running code.
  * Spec §5.1.
  */
-import type { PersistedSession } from './types';
-import type { KV } from './kv';
+import type { PersistedSession } from '../domain/types';
+import type { KV } from '../shared/platform/kv';
 import { buildRecord, upsertRecord, type CodeRecord } from './history';
 import { loadPrefs } from './prefs';
-import { buildSbar } from './sbar';
+import { buildSbar } from '../domain/sbar';
 
 export type CaptureState = PersistedSession & { rev: number };
 

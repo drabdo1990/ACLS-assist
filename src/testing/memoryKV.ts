@@ -1,4 +1,4 @@
-import type { KV } from '../kv';
+import type { KV } from '../shared/platform/kv';
 
 export interface MemoryKV extends KV {
   data: Map<string, string>;

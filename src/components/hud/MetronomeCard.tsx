@@ -1,9 +1,9 @@
 import { Activity, Minus, Plus, Vibrate, Volume2, VolumeX } from 'lucide-react';
 import { useCodeStore } from '../../engine/store';
 import { useMetronome } from '../../hooks/useMetronome';
-import { ensureAudio, playClick } from '../../engine/audio';
-import { hapticsSupported } from '../../engine/haptics';
-import { profileFor } from '../../content/profiles';
+import { ensureAudio, playClick } from '../../shared/platform/audio';
+import { hapticsSupported } from '../../shared/platform/haptics';
+import { profileFor } from '../../domain/content/profiles';
 import { Panel } from '../ui/Panel';
 import { useT } from '../../i18n/useT';
 

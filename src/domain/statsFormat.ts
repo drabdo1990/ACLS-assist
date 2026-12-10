@@ -1,13 +1,13 @@
 /** Single source of truth for how statistics read — used by the UI panel AND the SBAR so they never disagree. */
 import type { CodeStats, Outcome } from './stats';
 import { formatClock } from './timing';
-import { CAUSES } from '../content/causes';
-import { POCUS_ITEMS } from '../content/pocus';
+import { CAUSES } from './content/causes';
+import { POCUS_ITEMS } from './content/pocus';
 
-import type { Lang } from '../i18n/lang';
-import { translate, hasKey } from '../i18n/translate';
-import type { MessageKey } from '../i18n/en';
-import { ltr } from '../i18n/format';
+import type { Lang } from './i18n/lang';
+import { translate, hasKey } from './i18n/translate';
+import type { MessageKey } from './i18n/en';
+import { ltr } from './i18n/format';
 
 export interface StatRow {
   label: string;

@@ -2,10 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { buildSbar, sbarFilename, type SbarInput } from './sbar';
 import type { CodeEvent } from './types';
 import { formatWallClock } from './timing';
-import { POST_ROSC_BUNDLE } from '../content/protocols';
+import { POST_ROSC_BUNDLE } from './content/protocols';
 import { statsRows } from './statsFormat';
 import { computeCodeStats } from './stats';
-import { mkStats } from './testing/fixtures';
+import { mkStats } from '../testing/fixtures';
 
 const T0 = 1_700_000_000_000;
 
@@ -254,7 +254,7 @@ describe('golden English SBAR comparison & Arabic SBAR', () => {
     const fs = await import('fs');
     const path = await import('path');
     // Normalise CRLF (Windows checkouts) — the golden content itself is LF.
-    const golden = fs.readFileSync(path.resolve('src/engine/testing/goldenSbar.txt'), 'utf8').replace(/\r\n/g, '\n');
+    const golden = fs.readFileSync(path.resolve('src/testing/goldenSbar.txt'), 'utf8').replace(/\r\n/g, '\n');
 
     const actual = buildSbar(fullSession, T0 + 500_000, { lang: 'en' });
     const actualWithoutGenerated = actual

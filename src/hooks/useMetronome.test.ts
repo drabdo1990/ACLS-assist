@@ -1,13 +1,13 @@
 import { describe, it, expect, vi } from 'vitest';
 
-vi.mock('../engine/audio', () => ({
+vi.mock('../shared/platform/audio', () => ({
   playChime: vi.fn(),
   playClose: vi.fn(),
   playConfirm: vi.fn(),
   ensureAudio: vi.fn(),
   scheduleClick: vi.fn(),
 }));
-vi.mock('../engine/clock', () => ({ clockNow: () => Date.now(), resyncClock: () => {} }));
+vi.mock('../shared/platform/clock', () => ({ clockNow: () => Date.now(), resyncClock: () => {} }));
 
 import { catchUpNext, startSilentTicker } from './useMetronome';
 

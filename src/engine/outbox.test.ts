@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { memoryKV, type MemoryKV } from './testing/memoryKV';
-import { fakeFetch, html, json } from './testing/fakeFetch';
-import { T0, mkRecord } from './testing/fixtures';
+import { memoryKV, type MemoryKV } from '../testing/memoryKV';
+import { fakeFetch, html, json } from '../testing/fakeFetch';
+import { T0, mkRecord } from '../testing/fixtures';
 import { loadPrefs, savePrefs } from './prefs';
 import { loadHistory, upsertRecord } from './history';
 import { buildPayload } from './upload';

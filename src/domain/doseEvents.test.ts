@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { amioEvent, epiEvent, lidoEvent, magEvent } from './doseEvents';
-import { profileFor } from '../content/profiles';
+import { profileFor } from './content/profiles';
 
 const adult = profileFor('adult');
 const peds = profileFor('pediatric');

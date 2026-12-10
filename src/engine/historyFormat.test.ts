@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { computeAggregates } from './history';
 import { aggregateRows, medianLabel, recordFlags, recordTitle, UPLOAD_STATUS_LABEL, uploadStatusLabel } from './historyFormat';
-import { mkRecord } from './testing/fixtures';
+import { mkRecord } from '../testing/fixtures';
 
 describe('recordTitle / recordFlags', () => {
   it('shows local date-time, outcome and arrest time', () => {

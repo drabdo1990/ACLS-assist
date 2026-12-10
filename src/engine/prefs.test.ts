@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { memoryKV, throwingKV } from './testing/memoryKV';
+import { memoryKV, throwingKV } from '../testing/memoryKV';
 import {
   DEFAULT_RETENTION,
   POPULATION_KEY,

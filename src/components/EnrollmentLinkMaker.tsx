@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link2 } from 'lucide-react';
 import { MAX_UNIT_LEN, makeEnrollmentLink } from '../engine/prefs';
-import type { MessageKey } from '../i18n/en';
+import type { MessageKey } from '../domain/i18n/en';
 import { useT } from '../i18n/useT';
 import { BigButton } from './ui/BigButton';
 import { Panel } from './ui/Panel';

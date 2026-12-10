@@ -7,13 +7,13 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { parse } from '@babel/parser';
 
-/** First matching src-relative prefix wins. Phase 1: today's folders. Task 2.2 replaces this table. */
+/** First matching src-relative prefix wins. Phase 2 step 1: platform, domain and test moved. Task 2.2 finishes. */
 export const LAYERS: Array<[string, string]> = [
-  ['engine/testing/', 'test'],
+  ['testing/', 'test'],
+  ['shared/platform/', 'platform'],
+  ['domain/', 'domain'],
   ['i18n/useT.ts', 'view'],
   ['engine/', 'core'],
-  ['content/', 'core'],
-  ['i18n/', 'core'],
   ['admin/', 'admin'],
   ['hooks/', 'view'],
   ['components/', 'view'],
@@ -23,14 +23,16 @@ export const LAYERS: Array<[string, string]> = [
   ['vite-env.d.ts', 'app'],
 ];
 export const MAY_IMPORT: Record<string, string[]> = {
-  core: [],
+  platform: [],
+  domain: ['platform'],
+  core: ['platform', 'domain'],
   admin: [],
-  view: ['core'],
-  app: ['core', 'view'],
-  test: ['core', 'view', 'app', 'admin'],
+  view: ['core', 'platform', 'domain'],
+  app: ['core', 'view', 'platform', 'domain'],
+  test: ['core', 'view', 'app', 'admin', 'platform', 'domain'],
 };
 /** Layers that must not import React or React-only packages. */
-export const REACT_FREE = ['core', 'admin'];
+export const REACT_FREE = ['platform', 'domain', 'admin'];
 const REACT_PKGS = ['react', 'react-dom', 'react-dom/client', 'lucide-react', 'zustand/react/shallow'];
 
 const SRC = path.resolve(__dirname);
@@ -101,11 +103,11 @@ describe('architecture checker', () => {
   it('flags an upward import and React in a React-free layer', () => {
     expect(
       violations([
-        { rel: 'engine/a.ts', code: "import x from '../components/B';" },
-        { rel: 'engine/b.ts', code: "import { useState } from 'react';" },
-        { rel: 'components/B.tsx', code: "import { a } from '../engine/a';" },
+        { rel: 'domain/a.ts', code: "import x from '../components/B';" },
+        { rel: 'domain/b.ts', code: "import { useState } from 'react';" },
+        { rel: 'components/B.tsx', code: "import { a } from '../domain/a';" },
       ]),
-    ).toEqual(["engine/a.ts: core may not import components/B (view)", "engine/b.ts: core may not import 'react'"]);
+    ).toEqual(["domain/a.ts: domain may not import components/B (view)", "domain/b.ts: domain may not import 'react'"]);
   });
 });
 

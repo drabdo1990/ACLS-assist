@@ -3,15 +3,15 @@
  * so the adult/pediatric choice lives here once. Keys and params are exactly the ones the store
  * used inline before, so persisted labels, goldens and Arabic rendering are unchanged.
  */
-import type { MessageKey } from '../i18n/en';
-import { keyed, type KeyedEvent } from '../i18n/enText';
+import type { MessageKey } from './i18n/en';
+import { keyed, type KeyedEvent } from './i18n/enText';
 import type {
   AmiodaroneResult,
   EpinephrineResult,
   LidocaineResult,
   MagnesiumResult,
   Population,
-} from '../content/profiles';
+} from './content/profiles';
 
 /** A keyed event plus the logged mg (null when the dose could not be calculated: pediatric, no weight). */
 export type DoseLog = KeyedEvent & { mg: number | null };

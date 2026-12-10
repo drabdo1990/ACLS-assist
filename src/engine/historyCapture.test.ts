@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { memoryKV, throwingKV } from './testing/memoryKV';
-import { T0, endedSession } from './testing/fixtures';
+import { memoryKV, throwingKV } from '../testing/memoryKV';
+import { T0, endedSession } from '../testing/fixtures';
 import { emptySession, getSaveOk, reportSaveStatus } from './persistence';
 import { loadHistory } from './history';
 import { loadPrefs, savePrefs } from './prefs';
@@ -272,7 +272,7 @@ describe('enrollment-aware output', () => {
   });
 
   it('the upload SBAR is English while the app is in Arabic', async () => {
-    const { setLang } = await import('../i18n/lang');
+    const { setLang } = await import('../domain/i18n/lang');
     const kv = memoryKV();
     setLang('ar', kv);
     enroll(kv);

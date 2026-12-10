@@ -1,4 +1,4 @@
-import { formatClock, formatDuration } from '../engine/timing';
+import { formatClock, formatDuration } from '../timing';
 import type { Lang } from './lang';
 
 /** Durations: "6m 45s" in English; clock format in Arabic (avoids Arabic plural forms). */
