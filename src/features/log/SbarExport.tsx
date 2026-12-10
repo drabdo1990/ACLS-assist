@@ -184,7 +184,7 @@ export function SbarExport() {
       {preview ? (
         <pre
           dir={sbarLang === 'ar' ? 'rtl' : 'ltr'}
-          className="selectable mt-2 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl border border-line bg-black/40 p-3 font-mono text-[11px] leading-snug text-ink"
+          className="selectable mt-2 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl border border-line bg-panel2 p-3 font-mono text-[11px] leading-snug text-ink"
         >
           {preview}
         </pre>

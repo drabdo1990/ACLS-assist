@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import * as fs from 'fs';
 import * as path from 'path';
 
-/** Task 5.1 scope; Task 5.2 widens this to every feature. */
-const INCLUDE = ['src/features/code', 'src/app'];
+/** Every feature and the app shell: tokens only, no raw colours. */
+const INCLUDE = ['src/features', 'src/app'];
 const RAW = /#[0-9a-fA-F]{6}\b|rgba?\(/;
 
 function tsxFiles(dir: string): string[] {

@@ -61,7 +61,7 @@ function RhythmCheckBanner({ onOpenHud }: { onOpenHud: () => void }) {
       <button
         type="button"
         onClick={onOpenHud}
-        className="touch-hit flex shrink-0 items-center gap-1 rounded-xl border border-white bg-white/20 px-3 py-2 text-xs font-bold active:scale-95"
+        className="touch-hit flex shrink-0 items-center gap-1 rounded-xl border border-white/50 bg-critdeep/85 px-3 py-2 text-xs font-bold active:scale-95"
       >
         <Siren className="h-4 w-4" />
         {t('tab.hud')}

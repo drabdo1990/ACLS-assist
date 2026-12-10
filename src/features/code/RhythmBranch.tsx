@@ -59,7 +59,7 @@ export function RhythmBranch() {
         })}
       </div>
 
-      <div className="mt-2 rounded-xl border border-line bg-black/20 p-2.5">
+      <div className="mt-2 rounded-xl border border-line bg-panel2/70 p-2.5">
         <p className="mb-1.5 text-xs font-bold uppercase tracking-widest text-mute">{t(view.titleKey as MessageKey)}</p>
         {view.steps.length ? (
           <ol className="space-y-1">
