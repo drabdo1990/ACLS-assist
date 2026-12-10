@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { haptic } from '../platform/haptics';
-import type { ButtonVariant } from './BigButton';
+import type { ButtonVariant } from './buttonStyles';
 import { useT } from './useT';
 import {
   HOLD_DEFAULT_MS,
@@ -17,32 +17,32 @@ import {
 
 const VARIANT_SKIN: Record<ButtonVariant, { base: string; fill: string }> = {
   neutral: {
-    base: 'bg-panel2/80 border-line/95 text-ink shadow-[0_1px_0_0_rgba(255,255,255,0.05)_inset]',
-    fill: 'bg-white/15',
+    base: 'bg-panel2/80 border-line/95 text-ink',
+    fill: 'bg-ink/15',
   },
   primary: {
-    base: 'bg-cyber/10 border-cyber/70 text-cyber shadow-[0_0_12px_rgba(6,182,212,0.12)_inset]',
+    base: 'bg-cyber/10 border-cyber/70 text-cyber',
     fill: 'bg-cyber/35',
   },
   cyber: {
-    base: 'bg-cyber/10 border-cyber/70 text-cyber shadow-[0_0_12px_rgba(6,182,212,0.12)_inset]',
+    base: 'bg-cyber/10 border-cyber/70 text-cyber',
     fill: 'bg-cyber/35',
   },
   crit: {
-    base: 'bg-crit/12 border-crit/80 text-crit shadow-[0_0_12px_rgba(239,68,68,0.14)_inset]',
+    base: 'bg-crit/12 border-crit/80 text-crit',
     fill: 'bg-crit/45',
   },
   warn: {
-    base: 'bg-warn/12 border-warn/75 text-warn shadow-[0_0_12px_rgba(245,158,11,0.14)_inset]',
+    base: 'bg-warn/12 border-warn/75 text-warn',
     fill: 'bg-warn/45',
   },
   good: {
-    base: 'bg-gradient-to-b from-good/20 to-good/10 border-good/75 text-good shadow-[0_0_14px_rgba(16,185,129,0.16)_inset]',
+    base: 'bg-good/15 border-good/75 text-good',
     fill: 'bg-good/45',
   },
-  outline: {
-    base: 'bg-panel/60 border-line/90 text-ink shadow-[0_1px_0_0_rgba(255,255,255,0.04)_inset]',
-    fill: 'bg-white/12',
+  ghost: {
+    base: 'bg-panel/60 border-line/90 text-ink',
+    fill: 'bg-ink/12',
   },
 };
 
@@ -204,6 +204,7 @@ export function HoldButton({
       className={[
         'touch-hit relative flex w-full items-center gap-3 overflow-hidden rounded-2xl border px-4 text-start',
         'transition-[transform] duration-100 active:scale-[0.98]',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-line-bright focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
         height,
         skin.base,
         disabled ? 'pointer-events-none opacity-40' : '',

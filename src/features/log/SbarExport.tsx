@@ -3,7 +3,7 @@ import { ClipboardCopy, Download, Eye, RotateCcw, Check } from 'lucide-react';
 import { canResetSession, useCodeStore } from '../code';
 import { buildSbar, sbarFilename } from '../../domain/sbar';
 import { computeCodeStats } from '../../domain/stats';
-import { BigButton } from '../../shared/ui/BigButton';
+import { Button } from '../../shared/ui/Button';
 import { HoldButton } from '../../shared/ui/HoldButton';
 import { Panel } from '../../shared/ui/Panel';
 import { IdentityGate } from '../records';
@@ -156,9 +156,8 @@ export function SbarExport() {
         </div>
       ) : null}
 
-      <BigButton
+      <Button
         variant={copied ? 'good' : 'cyber'}
-        size="xl"
         icon={copied ? Check : ClipboardCopy}
         label={copied ? t('sbar.copied') : t('sbar.copyBtn')}
         sub={t('sbar.copySub')}
@@ -166,15 +165,15 @@ export function SbarExport() {
         onClick={() => runExport('copy')}
       />
       <div className="mt-2 grid grid-cols-2 gap-2">
-        <BigButton
+        <Button
           variant="neutral"
           icon={Download}
           label={t('sbar.downloadBtn')}
           disabled={eventCount === 0}
           onClick={() => runExport('download')}
         />
-        <BigButton
-          variant="outline"
+        <Button
+          variant="ghost"
           icon={Eye}
           label={preview ? t('sbar.hidePreview') : t('sbar.previewBtn')}
           disabled={eventCount === 0}
@@ -194,7 +193,7 @@ export function SbarExport() {
       {canResetSession(status) ? (
         <div className="mt-3 border-t border-line pt-3">
           <HoldButton
-            variant="outline"
+            variant="ghost"
             size="lg"
             icon={RotateCcw}
             label={t('sbar.resetBtn')}

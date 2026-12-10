@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { MAX_NAME_LEN, MAX_ROLE_LEN, validateIdentity, type Identity } from './prefs';
 import { setIdentity } from './service';
 import { useT } from '../../shared/ui/useT';
-import { BigButton } from '../../shared/ui/BigButton';
+import { Button } from '../../shared/ui/Button';
 import { TextField } from '../../shared/ui/TextField';
 
 /** Inline identification prompt shown only when an export or upload needs a name. */
@@ -53,8 +53,8 @@ export function IdentityGate({
         />
       </div>
       <div className="mt-2 grid grid-cols-2 gap-2">
-        <BigButton variant="cyber" label={t('identity.continue')} onClick={save} />
-        {onCancel ? <BigButton variant="outline" label={t('identity.cancel')} onClick={onCancel} /> : null}
+        <Button variant="cyber" label={t('identity.continue')} onClick={save} />
+        {onCancel ? <Button variant="ghost" label={t('identity.cancel')} onClick={onCancel} /> : null}
       </div>
     </div>
   );

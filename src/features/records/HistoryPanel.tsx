@@ -7,7 +7,7 @@ import { csvFilename, recordsToCsv } from './csv';
 import { clearAllHistory } from './service';
 import { useHistoryRecords, usePrefsState } from './useService';
 import { needsIdentity } from './prefs';
-import { BigButton } from '../../shared/ui/BigButton';
+import { Button } from '../../shared/ui/Button';
 import { HoldButton } from '../../shared/ui/HoldButton';
 import { Panel } from '../../shared/ui/Panel';
 import { IdentityGate } from './IdentityGate';
@@ -105,14 +105,14 @@ export function HistoryPanel() {
             />
           ) : null}
           <div className="mt-3 grid grid-cols-2 gap-2">
-            <BigButton
+            <Button
               variant="neutral"
               icon={Download}
               label={t('history.exportCsv')}
               onClick={() => (needsIdentity(prefs.identity) ? setAskIdentity(true) : exportCsv())}
             />
             <HoldButton
-              variant="outline"
+              variant="ghost"
               icon={Trash2}
               label={t('history.clearHistory')}
               sub={t('history.clearHistorySub')}

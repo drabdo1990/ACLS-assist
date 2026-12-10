@@ -76,7 +76,7 @@ export function CodeStatsPanel() {
           </Chip>
         ) : (
           <HoldButton
-            variant="outline"
+            variant="ghost"
             label={t('stats.markTraining')}
             sub={t('stats.trainingHold')}
             durationMs={2000}
@@ -89,7 +89,7 @@ export function CodeStatsPanel() {
           </Chip>
         ) : (
           <HoldButton
-            variant="outline"
+            variant="ghost"
             label={t('stats.voidLabel')}
             sub={t('stats.voidSub')}
             durationMs={2000}
