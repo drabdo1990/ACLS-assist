@@ -1,34 +1,72 @@
 @import 'tailwindcss';
 
 /* ---------------------------------------------------------------------------
-   ResusCode design tokens.
-   Night-mode base (#06080e) with high-visibility acuity colors:
-   Code Red #ef4444 · Warning Amber #f59e0b · Pulse Cyan #06b6d4 · ROSC Emerald #10b981.
-   Monospace is a system stack — nothing loads from the network (offline-safe).
+   ResusCode design tokens. Values live in src/shared/ui/tokens.ts and are
+   mirrored here as --rc-* per theme; @theme maps them to Tailwind colours so
+   every existing bg-panel / text-crit / border-line class keeps working.
+
+   Clinical meanings are fixed in both themes: crit = arrest/shock/danger,
+   warn = warning, cyber = CPR/info, good = ROSC/OK, peds = pediatric badge.
+   Data tables and clocks use --font-mono (system stack, offline-safe).
 --------------------------------------------------------------------------- */
 @theme {
-  --color-bg: #050811;
-  --color-panel: #0a1120;
-  --color-panel2: #101a2e;
-  --color-panel3: #16243f;
-  --color-line: #1e2e4a;
-  --color-line-bright: #2d4268;
-  --color-ink: #f0f4fd;
-  --color-mute: #8d9fb8;
+  --color-bg: var(--rc-bg);
+  --color-panel: var(--rc-panel);
+  --color-panel2: var(--rc-panel2);
+  --color-panel3: var(--rc-panel3);
+  --color-line: var(--rc-line);
+  --color-line-bright: var(--rc-line-bright);
+  --color-ink: var(--rc-ink);
+  --color-mute: var(--rc-mute);
 
-  --color-crit: #ef4444;
-  --color-critdeep: #7f1d1d;
-  --color-warn: #f59e0b;
-  --color-cyber: #06b6d4;
-  --color-good: #10b981;
-  /* Pediatric — reserved exclusively for the pediatric header badge and idle toggle (phase 4a). */
-  --color-peds: #8b5cf6;
+  /* Clinical meanings — fixed; never use these decoratively. */
+  --color-crit: var(--rc-crit);
+  --color-critdeep: var(--rc-critdeep);
+  --color-warn: var(--rc-warn);
+  --color-cyber: var(--rc-cyber);
+  --color-good: var(--rc-good);
+  --color-peds: var(--rc-peds);
 
   --font-mono:
     ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
   --font-sans:
     system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Default is dark, so a device that never picked a theme still gets the night HUD. */
+:root, :root.dark {
+  --rc-bg: #070b14;
+  --rc-panel: #0d1524;
+  --rc-panel2: #131f33;
+  --rc-panel3: #1a2942;
+  --rc-line: #24374f;
+  --rc-line-bright: #38547a;
+  --rc-ink: #eff4fd;
+  --rc-mute: #9aabc5;
+  --rc-crit: #f05252;
+  --rc-critdeep: #7f1d1d;
+  --rc-warn: #fbbf24;
+  --rc-cyber: #22d3ee;
+  --rc-good: #34d399;
+  --rc-peds: #a78bfa;
+}
+
+:root.light {
+  --rc-bg: #f6f8fc;
+  --rc-panel: #ffffff;
+  --rc-panel2: #edf1f7;
+  --rc-panel3: #e2e8f1;
+  --rc-line: #cdd7e5;
+  --rc-line-bright: #93a6bf;
+  --rc-ink: #0e1729;
+  --rc-mute: #4a5a72;
+  --rc-crit: #c0272d;
+  --rc-critdeep: #7f1d1d;
+  --rc-warn: #9a5b00;
+  --rc-cyber: #0b6f88;
+  --rc-good: #067a5b;
+  --rc-peds: #6b21a8;
 }
 
 @layer base {
@@ -52,7 +90,11 @@
   body {
     margin: 0;
     background-color: var(--color-bg);
-    background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 32, 64, 0.55), transparent 70%);
+    background-image: radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      color-mix(in srgb, var(--color-panel3) 70%, transparent),
+      transparent 70%
+    );
     background-attachment: fixed;
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -87,21 +129,33 @@
   }
 
   .surface-card {
-    background: linear-gradient(180deg, rgba(16, 26, 46, 0.78) 0%, rgba(10, 17, 32, 0.88) 100%);
-    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset, 0 6px 16px 0 rgba(0, 0, 0, 0.38);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-panel2) 82%, transparent) 0%,
+      color-mix(in srgb, var(--color-panel) 92%, transparent) 100%
+    );
+    box-shadow:
+      0 1px 0 0 color-mix(in srgb, var(--color-ink) 6%, transparent) inset,
+      0 6px 16px 0 rgb(0 0 0 / 0.3);
   }
 
   .surface-elevated {
-    background: linear-gradient(180deg, rgba(22, 36, 63, 0.82) 0%, rgba(14, 23, 42, 0.92) 100%);
-    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.08) inset, 0 8px 20px 0 rgba(0, 0, 0, 0.45);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-panel3) 82%, transparent) 0%,
+      color-mix(in srgb, var(--color-panel2) 92%, transparent) 100%
+    );
+    box-shadow:
+      0 1px 0 0 color-mix(in srgb, var(--color-ink) 8%, transparent) inset,
+      0 8px 20px 0 rgb(0 0 0 / 0.38);
   }
 
   .glow-cyan {
-    filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.25));
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-cyber) 35%, transparent));
   }
 
   .glow-red {
-    filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.28));
+    filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-crit) 38%, transparent));
   }
 
   .safe-top {
@@ -184,10 +238,10 @@
 
 @keyframes rc-ping {
   0% {
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-crit) 60%, transparent);
   }
   100% {
-    box-shadow: 0 0 0 22px rgba(239, 68, 68, 0);
+    box-shadow: 0 0 0 22px color-mix(in srgb, var(--color-crit) 0%, transparent);
   }
 }
 .animate-ping-crit {
