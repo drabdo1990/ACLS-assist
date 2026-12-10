@@ -14,18 +14,18 @@ Where the SHA text is silent, the AHA 2020/2023 / ERC 2021 / APLS figure is kept
 
 | Value in app | SHA ACLS 2024 | Code |
 |---|---|---|
-| Compressions 100–120/min, depth 5–6 cm, full recoil | Ch. 2 | `engine/store.ts` (start event) |
+| Compressions 100–120/min, depth 5–6 cm, full recoil | Ch. 2 | `features/code/store/lifecycle.ts` (start event) |
 | 30 : 2 without advanced airway | Ch. 2, Ch. 4 | `hud/InterventionGrid.tsx` banner |
 | Advanced airway: continuous compressions + 1 breath every 6 s | Ch. 4 | `hud/InterventionGrid.tsx` banner |
 | Switch compressors every 2 min (5 cycles) | Ch. 2, Ch. 8 | `hud/CyclePanel.tsx` |
 | Metronome 110 bpm (adjustable 100–120) | Ch. 2 (100–120/min) | `hud/MetronomeCard.tsx` |
-| Airway confirmation with waveform capnography | Ch. 4 | `content/causes.ts` (Hypoxia) |
+| Airway confirmation with waveform capnography | Ch. 4 | `domain/content/causes.ts` (Hypoxia) |
 
 ## Electrical therapy
 
 | Value in app | SHA ACLS 2024 | Code |
 |---|---|---|
-| Biphasic 120 / 150 / 200 J, monophasic 360 J | Ch. 5: "follow the defibrillator manufacturer for initial and subsequent doses" — energies are AHA defaults | `content/calc.ts` `SHOCK_ENERGIES` |
+| Biphasic 120 / 150 / 200 J, monophasic 360 J | Ch. 5: "follow the defibrillator manufacturer for initial and subsequent doses" — energies are AHA defaults | `domain/content/calc.ts` `SHOCK_ENERGIES` |
 
 ## Drugs (Table 7.1)
 
@@ -39,7 +39,7 @@ Where the SHA text is silent, the AHA 2020/2023 / ERC 2021 / APLS figure is kept
 
 ## Reversible causes (Table 3.4)
 
-SHA lists **six H's** — Hypoxia, Hypovolaemia, Hypothermia, Hydrogen ion, Hyperkalaemia and **Hypoglycaemia** — and the T's Thrombosis (pulmonary), Thrombosis (coronary), Tamponade and Toxins. Tension pneumothorax is retained from AHA/ERC. Clues and countermeasures in `content/causes.ts` follow the table's risk factors and management columns (e.g. hyperkalaemia: calcium chloride, glucose + insulin, sodium bicarbonate, nebulised albuterol, diuretics, dialysis; PE: empirical thrombolysis when suspected, embolectomy, eCPR — Ch. 10 Special circumstances).
+SHA lists **six H's** — Hypoxia, Hypovolaemia, Hypothermia, Hydrogen ion, Hyperkalaemia and **Hypoglycaemia** — and the T's Thrombosis (pulmonary), Thrombosis (coronary), Tamponade and Toxins. Tension pneumothorax is retained from AHA/ERC. Clues and countermeasures in `domain/content/causes.ts` follow the table's risk factors and management columns (e.g. hyperkalaemia: calcium chloride, glucose + insulin, sodium bicarbonate, nebulised albuterol, diuretics, dialysis; PE: empirical thrombolysis when suspected, embolectomy, eCPR — Ch. 10 Special circumstances).
 
 ## Care following resuscitation (Ch. 11)
 
@@ -54,7 +54,7 @@ SHA lists **six H's** — Hypoxia, Hypovolaemia, Hypothermia, Hydrogen ion, Hype
 
 ## Not covered by the adult manual text
 
-The cardiac-arrest algorithm (Algorithm 10.3) and post-resuscitation algorithm (Algorithm 11.1) are figures, so the step sequence in `content/algorithm.ts` follows the manual's narrative (Ch. 10 "Cardiac Arrest Management": immediate defibrillation for VF/pVT with treatment based on the number of shocks; CPR plus medication for asystole/PEA) and the AHA algorithm it is aligned with. POCUS findings follow AHA/ERC.
+The cardiac-arrest algorithm (Algorithm 10.3) and post-resuscitation algorithm (Algorithm 11.1) are figures, so the step sequence in `domain/content/algorithm.ts` follows the manual's narrative (Ch. 10 "Cardiac Arrest Management": immediate defibrillation for VF/pVT with treatment based on the number of shocks; CPR plus medication for asystole/PEA) and the AHA algorithm it is aligned with. POCUS findings follow AHA/ERC.
 
 ---
 
@@ -66,20 +66,20 @@ Benchmarked to the **SHA Pediatric Advanced Life Support Provider Course (“SHA
 
 | Value in app | SHA PALS Provider Course | Code |
 |---|---|---|
-| Compression rate 100–120/min (infant, child, adolescent) | Module 4, Ch. 4, Table 4.4.3 (p. 95) | `content/profiles/pediatric.ts`, `i18n/en.ts` (`p.cpr.rate`) |
-| Compression depth: ≈ ⅓ AP chest diameter (≈ 4 cm / 1½ in infant, ≈ 5 cm / 2 in child, ≥ 2 in adolescent) | Module 4, Ch. 4, Table 4.4.3 (p. 95) | `content/profiles/pediatric.ts`, `i18n/en.ts` (`p.cpr.depth`) |
-| 15 : 2 (2 rescuers) / 30 : 2 (1 rescuer) without advanced airway | Module 4, Ch. 4 (p. 95) | `content/profiles/pediatric.ts`, `i18n/en.ts` (`p.cpr.ratio`) |
-| Continuous compressions with advanced airway; 1 breath every 2–3 s (20–30/min) | Module 2 (p. 45: 1 breath every 2–3 s for BMV / AHA 2020–2023 PALS); note Module 4 Ch. 4 (p. 95) also cites the 2015 figure of 1 breath every 6–8 s (8–10/min) | `content/profiles/pediatric.ts`, `i18n/en.ts` (`p.cpr.airway`) |
+| Compression rate 100–120/min (infant, child, adolescent) | Module 4, Ch. 4, Table 4.4.3 (p. 95) | `domain/content/profiles/pediatric.ts`, `domain/i18n/en.ts` (`p.cpr.rate`) |
+| Compression depth: ≈ ⅓ AP chest diameter (≈ 4 cm / 1½ in infant, ≈ 5 cm / 2 in child, ≥ 2 in adolescent) | Module 4, Ch. 4, Table 4.4.3 (p. 95) | `domain/content/profiles/pediatric.ts`, `domain/i18n/en.ts` (`p.cpr.depth`) |
+| 15 : 2 (2 rescuers) / 30 : 2 (1 rescuer) without advanced airway | Module 4, Ch. 4 (p. 95) | `domain/content/profiles/pediatric.ts`, `domain/i18n/en.ts` (`p.cpr.ratio`) |
+| Continuous compressions with advanced airway; 1 breath every 2–3 s (20–30/min) | Module 2 (p. 45: 1 breath every 2–3 s for BMV / AHA 2020–2023 PALS); note Module 4 Ch. 4 (p. 95) also cites the 2015 figure of 1 breath every 6–8 s (8–10/min) | `domain/content/profiles/pediatric.ts`, `domain/i18n/en.ts` (`p.cpr.airway`) |
 | Switch compressors every 2 min; full chest recoil; target ETCO₂ 15–20 mmHg | Module 4, Ch. 4 (pp. 94–95) | `hud/CyclePanel.tsx` |
-| Airway confirmation with bilateral breath sounds + capnography / colorimetric CO₂ (after 6 breaths) + CXR; DOPE troubleshooting | Module 2 (pp. 46–48, Table 2.4) & Module 4, Ch. 6 (pp. 102–103) | `content/causes.ts`, `content/profiles/pediatric.ts` |
+| Airway confirmation with bilateral breath sounds + capnography / colorimetric CO₂ (after 6 breaths) + CXR; DOPE troubleshooting | Module 2 (pp. 46–48, Table 2.4) & Module 4, Ch. 6 (pp. 102–103) | `domain/content/causes.ts`, `domain/content/profiles/pediatric.ts` |
 
 ## Pediatric electrical therapy
 
 | Value in app | SHA PALS Provider Course | Code |
 |---|---|---|
-| 1st shock: 2 J/kg | Module 4, Ch. 4 (p. 96) | `content/profiles/pediatric.ts` (`shockEnergy`) |
-| 2nd shock: 4 J/kg | Module 4, Ch. 4 (p. 96) | `content/profiles/pediatric.ts` (`shockEnergy`) |
-| 3rd & subsequent shocks: 4 J/kg default, escalate chip ≤ 10 J/kg, capped at adult dose (200 J biphasic) | Module 4, Ch. 4 (p. 96): "Shocks that follow: 4–10 J/kg maximum, or adult dosage" | `content/profiles/pediatric.ts` (`shockEnergy`), `hud/shockChips.ts` |
+| 1st shock: 2 J/kg | Module 4, Ch. 4 (p. 96) | `domain/content/profiles/pediatric.ts` (`shockEnergy`) |
+| 2nd shock: 4 J/kg | Module 4, Ch. 4 (p. 96) | `domain/content/profiles/pediatric.ts` (`shockEnergy`) |
+| 3rd & subsequent shocks: 4 J/kg default, escalate chip ≤ 10 J/kg, capped at adult dose (200 J biphasic) | Module 4, Ch. 4 (p. 96): "Shocks that follow: 4–10 J/kg maximum, or adult dosage" | `domain/content/profiles/pediatric.ts` (`shockEnergy`), `features/code/shockChips.ts` |
 | Pad size & placement: infant pads < 10 kg (< 1 y), adult pads > 10 kg (≥ 1 y); anteroposterior in infants/young children | Module 4, Ch. 7 (p. 107, Fig. 4.7.2) | Course reference only; see [citation](sha-pals-provider-course.md) |
 | Synchronized cardioversion (unstable SVT / VT with pulse): 0.5–1 J/kg initial, 2 J/kg subsequent | Module 4, Ch. 7 (p. 108) | Course reference only (planned Phase 4c); see [citation](sha-pals-provider-course.md) |
 
@@ -87,19 +87,19 @@ Benchmarked to the **SHA Pediatric Advanced Life Support Provider Course (“SHA
 
 | Item | SHA PALS Provider Course | Code |
 |---|---|---|
-| Epinephrine IV/IO: 0.01 mg/kg (0.1 mL/kg of 1:10,000 / 0.1 mg/mL) every 3–5 min, max 1 mg | Module 4, Ch. 2, Table 4.2.2 (p. 75) & Ch. 5 (p. 99) | `content/profiles/pediatric.ts` (`epinephrine`) |
-| IV/IO drug administration: rapid IV/IO push during compressions + 5–10 mL NS flush | Module 4, Ch. 4 (p. 96) | `i18n/en.ts` (`peds.grid.epi.flush`) |
-| Amiodarone IV/IO: 5 mg/kg per dose (VF/pVT), capped at 300 mg/dose, cumulative > 15 mg/kg flagged | Module 4, Ch. 4 (p. 96) & Ch. 5 (p. 99) (ceilings per AHA/SHA PALS) | `content/profiles/pediatric.ts` (`amiodarone`) |
-| Lidocaine IV/IO: 1 mg/kg loading dose (VF/pVT), capped at 100 mg | Module 4, Ch. 4 (p. 96) & Ch. 5 (p. 99) | `content/profiles/pediatric.ts` (`lidocaine`) |
-| Magnesium sulfate IV/IO: 25–50 mg/kg (max 2 g) for Torsades de pointes | Module 4, Ch. 4 (p. 96): "magnesium sulfate (torsades de pointes only)" | `content/profiles/pediatric.ts` (`magnesium`) |
-| Weight estimation when unknown | Module 4, Ch. 4 (pp. 90, 96) recommends measured weight or length-based tape; app provides measured kg + APLS age-based estimate (`0.5×m+4` < 1 y, `2×y+8` 1–5 y, `3×y+7` 6–12 y) labelled "estimated" | `content/profiles/pediatric.ts` (`estimateWeightFromAgeMonths`) |
+| Epinephrine IV/IO: 0.01 mg/kg (0.1 mL/kg of 1:10,000 / 0.1 mg/mL) every 3–5 min, max 1 mg | Module 4, Ch. 2, Table 4.2.2 (p. 75) & Ch. 5 (p. 99) | `domain/content/profiles/pediatric.ts` (`epinephrine`) |
+| IV/IO drug administration: rapid IV/IO push during compressions + 5–10 mL NS flush | Module 4, Ch. 4 (p. 96) | `domain/i18n/en.ts` (`peds.grid.epi.flush`) |
+| Amiodarone IV/IO: 5 mg/kg per dose (VF/pVT), capped at 300 mg/dose, cumulative > 15 mg/kg flagged | Module 4, Ch. 4 (p. 96) & Ch. 5 (p. 99) (ceilings per AHA/SHA PALS) | `domain/content/profiles/pediatric.ts` (`amiodarone`) |
+| Lidocaine IV/IO: 1 mg/kg loading dose (VF/pVT), capped at 100 mg | Module 4, Ch. 4 (p. 96) & Ch. 5 (p. 99) | `domain/content/profiles/pediatric.ts` (`lidocaine`) |
+| Magnesium sulfate IV/IO: 25–50 mg/kg (max 2 g) for Torsades de pointes | Module 4, Ch. 4 (p. 96): "magnesium sulfate (torsades de pointes only)" | `domain/content/profiles/pediatric.ts` (`magnesium`) |
+| Weight estimation when unknown | Module 4, Ch. 4 (pp. 90, 96) recommends measured weight or length-based tape; app provides measured kg + APLS age-based estimate (`0.5×m+4` < 1 y, `2×y+8` 1–5 y, `3×y+7` 6–12 y) labelled "estimated" | `domain/content/profiles/pediatric.ts` (`estimateWeightFromAgeMonths`) |
 
 ## Pediatric cardiac arrest algorithm (Module 4, Ch. 5, pp. 99–101, Fig. 4.5.1)
 
 | Branch | SHA PALS Provider Course (pp. 99–101) | Code |
 |---|---|---|
-| **Shockable (VF / pVT)** | 1. Shock 2 J/kg → 2. CPR 2 min + IV/IO access → 3. Shock 4 J/kg → 4. After 2 shocks: CPR 2 min + Epinephrine 0.01 mg/kg q3–5 min + consider advanced airway → 5. Shock ≥ 4 J/kg (4–10 J/kg) → 6. After 3 shocks: CPR 2 min + Amiodarone 5 mg/kg or Lidocaine 1 mg/kg + treat H's & T's | `content/profiles/pediatric.ts` (`SHOCKABLE`) |
-| **Non-shockable (Asystole / PEA)** | 1. Continuous high-quality CPR + Epinephrine 0.01 mg/kg q3–5 min ASAP → 2. IV/IO + advanced airway + capnography → 3. Identify & treat reversible causes (H's & T's); recheck rhythm every 2 min | `content/profiles/pediatric.ts` (`NONSHOCKABLE`) |
+| **Shockable (VF / pVT)** | 1. Shock 2 J/kg → 2. CPR 2 min + IV/IO access → 3. Shock 4 J/kg → 4. After 2 shocks: CPR 2 min + Epinephrine 0.01 mg/kg q3–5 min + consider advanced airway → 5. Shock ≥ 4 J/kg (4–10 J/kg) → 6. After 3 shocks: CPR 2 min + Amiodarone 5 mg/kg or Lidocaine 1 mg/kg + treat H's & T's | `domain/content/profiles/pediatric.ts` (`SHOCKABLE`) |
+| **Non-shockable (Asystole / PEA)** | 1. Continuous high-quality CPR + Epinephrine 0.01 mg/kg q3–5 min ASAP → 2. IV/IO + advanced airway + capnography → 3. Identify & treat reversible causes (H's & T's); recheck rhythm every 2 min | `domain/content/profiles/pediatric.ts` (`NONSHOCKABLE`) |
 
 ## Pediatric reversible causes — H's and T's (Module 4, Table 4.4.1 pp. 88–89 & Table 4.4.5 p. 97)
 

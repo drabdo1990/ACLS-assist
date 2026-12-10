@@ -22,10 +22,12 @@ Blue teams, Emergency Departments, ICUs, and rapid-response resuscitation leader
 - **Zero navigation latency.** Three workspaces, one bottom tab bar, no router. Settings is a full-screen sheet; there are no other modals.
   Every intervention is **one tap**. Only lifecycle transitions that are unsafe to trigger
   by accident (ROSC, End code, New session) are press-and-hold.
-- **Gloved-hand targets.** Action buttons are 64–84 px tall, high contrast, with an
+- **Gloved-hand targets.** Action buttons are at least 64 px tall, high contrast, with an
   unmistakable pressed state.
-- **Night-mode palette.** Background `#06080e`, Code Red `#ef4444`, Warning Amber `#f59e0b`,
-  Pulse Cyan `#06b6d4`, ROSC Emerald `#10b981`. All timers use monospace tabular figures.
+- **Dark and light themes.** Dark is the default; **Settings → Appearance** switches
+  Dark / Light / System (System follows the OS and changes live). Clinical colour meanings are
+  the same in both themes. Palette, contrast ratios and motion rules:
+  [docs/design-system.md](docs/design-system.md).
 - **Audio without assets.** Metronome ticks, the 3-chime 10-second warning, and the
   cycle-expiry klaxon are synthesised with the Web Audio API.
 - **The screen never sleeps during a code.** `navigator.wakeLock` is held from Start Code
@@ -77,6 +79,25 @@ Blue teams, Emergency Departments, ICUs, and rapid-response resuscitation leader
 
 ---
 
+## Skills lab (instructor console)
+
+The Skills lab is an instructor-led training console for BLS, ACLS and PALS megacodes. It is
+separate from a real code: it uses its own storage keys and never reads or writes the code
+session, history or upload.
+
+- The instructor writes the cases. The app ships no scenarios. Case text is the instructor's
+  standard; the debrief judges nothing clinically.
+- A case has a course, a stem, an optional PALS weight and one or more stages. Each stage has a
+  cue, a rhythm, vitals, expected actions (label, critical, optional target seconds) and debrief
+  points.
+- Run: step through the stages and tick what happened. The debrief lists done, late and missed
+  actions with missed critical actions first; copy it or download a `.txt`.
+- Cases and the active run stay on this device (`resuscode.lab.cases.v1`,
+  `resuscode.lab.run.v1`). Cases export and import as `.json`.
+- The Skills lab button appears only on the idle HUD. Do not enter patient identifiers.
+
+---
+
 ## Optional code upload
 
 ResusCode keeps a compact **History** of finished codes on the device (statistics only — no
@@ -117,13 +138,14 @@ Gregorian, and drug names stay Latin inside Arabic text.
 |---|---|
 | Runtime | React 19 |
 | Build | Vite 8 + TypeScript 7 |
-| Styling | Tailwind CSS v4 (`@theme` tokens, dark-only) |
+| Styling | Tailwind CSS v4 (`@theme` tokens, dark + light) |
 | State | Zustand 5 (single event-driven store) |
 | Icons | lucide-react |
 | Offline | vite-plugin-pwa 2 (Workbox `generateSW`) |
 | Tests | Vitest 5 (store, timing, clock, algorithm, calculators, SBAR, migration) |
 
-No router, no UI kit, no external fonts, no analytics, no telemetry.
+No router, no external component library (a small in-repo kit lives in `src/shared/ui`), no
+external fonts, no analytics, no telemetry.
 
 ---
 
@@ -164,13 +186,16 @@ is ever hosted under a sub-path, set `VITE_BASE` for both Vite and the PWA.
 
 ```
 src/
-  engine/     types, Zustand store, clock (hybrid monotonic), timing math, audio,
-              wake lock, haptics, persistence (+ v1 migration), SBAR formatter
-  content/    clinical data: ACLS algorithm, causes, POCUS, post-ROSC bundle, doses
-  hooks/      useTicker (app-wide render tick), useMetronome, useWakeLock
-  components/ ui/ hud/ causes/ log/
-  screens/    HudScreen · CausesScreen · LogScreen
+  app/       entry, shell, error boundary
+  domain/    clinical data, timing, i18n catalogue
+  features/  code · causes · log · records · settings · lab
+  shared/    platform adapters (storage, clock, audio, wake lock) · ui kit
+  testing/   test doubles and golden fixtures
+  admin/     Apps Script upload core
 ```
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the layer rules, the feature graph and the
+`resuscode.*` storage keys.
 
 **State machine:** `idle → active ⇄ paused → rosc | terminated`, with `reArrest` returning to
 `active`. The store auto-saves a PHI-free snapshot to `localStorage`
@@ -202,7 +227,7 @@ tabs cannot drift.
 
 See [docs/clinical-benchmark.md](docs/clinical-benchmark.md) for the value-by-value mapping.
 
-All figures live in `src/content/` and are unit-tested — review and adjust them to match
+All figures live in `src/domain/content/` and are unit-tested — review and adjust them to match
 your institution's protocol.
 
 ## Arrest clock
