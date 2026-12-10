@@ -11,7 +11,7 @@ import { roscBannerSubKey } from './populationText';
 import { useT } from '../../shared/ui/useT';
 
 /** Screen 1 — the ACLS command HUD. */
-export function HudScreen({ onEnd, onOpenCauses }: { onEnd: () => void; onOpenCauses: () => void }) {
+export function HudScreen({ onEnd, onOpenCauses, onOpenLab }: { onEnd: () => void; onOpenCauses: () => void; onOpenLab: () => void }) {
   const { t } = useT();
   const status = useCodeStore((s) => s.status);
   const population = useCodeStore((s) => s.population);
@@ -21,7 +21,7 @@ export function HudScreen({ onEnd, onOpenCauses }: { onEnd: () => void; onOpenCa
       <div className="surface-card rounded-2xl border border-line/90 p-3.5 backdrop-blur-sm">
         <MasterClock />
         <div className="mt-3">
-          <Controls onEnd={onEnd} />
+          <Controls onEnd={onEnd} onOpenLab={onOpenLab} />
         </div>
       </div>
 
