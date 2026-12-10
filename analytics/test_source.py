@@ -28,9 +28,12 @@ def test_sheet_read_is_read_only_on_the_codes_tab_with_valid_gspread_arguments(m
     seen = {}
 
     class Ws:
-        def get_all_records(self, **kw):
-            seen["kw"] = kw
-            return [{"record_id": "x"}]
+        def row_values(self, row):
+            return ["record_id", "unit", "sbar"]
+
+        def batch_get(self, ranges, **kw):
+            seen["ranges"], seen["kw"] = ranges, kw
+            return [[["x"]], [["ICU"]]]
 
     class Book:
         def worksheet(self, name):
@@ -52,4 +55,27 @@ def test_sheet_read_is_read_only_on_the_codes_tab_with_valid_gspread_arguments(m
     assert len(source.load_codes()) == 1
     assert seen["scopes"] == ["https://www.googleapis.com/auth/spreadsheets.readonly"]
     assert (seen["key"], seen["tab"]) == ("SHEET123", "Codes")
-    inspect.signature(gspread.Worksheet.get_all_records).bind(None, **seen["kw"])  # raises if gspread would reject them
+    inspect.signature(gspread.Worksheet.batch_get).bind(None, seen["ranges"], **seen["kw"])  # raises if gspread would reject them
+    assert seen["ranges"] == ["A2:A", "B2:B"]  # the sbar column (C) is never requested
+
+
+def test_sheet_columns_are_padded_to_the_same_length_and_unknown_headers_are_skipped():
+    class Ws:
+        def row_values(self, row):
+            return ["debrief_note", "record_id", "exclude"]
+
+        def batch_get(self, ranges, **kw):
+            assert ranges == ["B2:B", "C2:C"]  # Sheets drops trailing blanks: record_id is shorter than exclude
+            return [[["a"]], [[False], [False], [True]]]
+
+    df = source.read_columns(Ws())
+    assert list(df.columns) == ["record_id", "exclude"]
+    assert df.record_id.tolist() == ["a", "", ""] and df.exclude.tolist() == [False, False, True]
+
+
+def test_a_sheet_with_none_of_the_wanted_columns_reads_as_empty():
+    class Ws:
+        def row_values(self, row):
+            return ["foo"]
+
+    assert source.read_columns(Ws()).empty

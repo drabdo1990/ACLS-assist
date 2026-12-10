@@ -9,7 +9,24 @@ vi.mock('../engine/audio', () => ({
 }));
 vi.mock('../engine/clock', () => ({ clockNow: () => Date.now(), resyncClock: () => {} }));
 
-import { catchUpNext } from './useMetronome';
+import { catchUpNext, startSilentTicker } from './useMetronome';
+
+describe('startSilentTicker', () => {
+  it('beats every 60000/bpm ms until disposed', () => {
+    vi.useFakeTimers();
+    try {
+      const onBeat = vi.fn();
+      const stop = startSilentTicker(120, onBeat); // 500 ms
+      vi.advanceTimersByTime(1600);
+      expect(onBeat).toHaveBeenCalledTimes(3);
+      stop();
+      vi.advanceTimersByTime(2000);
+      expect(onBeat).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
 
 describe('catchUpNext', () => {
   it('leaves an on-schedule beat untouched', () => {
