@@ -5,7 +5,9 @@ import os
 
 import gspread
 import pandas as pd
-from gspread.utils import ValueRenderOption
+from gspread.utils import ValueRenderOption, rowcol_to_a1
+
+from metrics import WANTED
 
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
 DEFAULT_KEY = os.path.join(os.path.dirname(__file__), "service-account.json")
@@ -36,6 +38,19 @@ def load_codes() -> pd.DataFrame:
         raise RuntimeError("Set RESUSCODE_SHEET_ID to the id in the sheet's URL (see analytics/README.md).")
     gc = gspread.service_account(filename=os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", DEFAULT_KEY), scopes=SCOPES)
     ws = gc.open_by_key(sheet_id).worksheet("Codes")
-    # unformatted: real numbers and booleans instead of display strings; numericise off so ids stay text
-    rows = ws.get_all_records(value_render_option=ValueRenderOption.unformatted, numericise_ignore=["all"])
-    return pd.DataFrame(rows)
+    return read_columns(ws)
+
+
+def read_columns(ws) -> pd.DataFrame:
+    """Only the columns the analysis uses (metrics.WANTED), one column per range: the SBAR text (up to 50 000
+    characters a row) and the debrief notes are never downloaded. Unformatted: real numbers and booleans instead
+    of display strings, and no numericising, so ids stay text. Sheets drops trailing blanks, so columns are padded."""
+    header = ws.row_values(1)
+    names = [h for h in header if h in WANTED]
+    if not names:
+        return pd.DataFrame()
+    ranges = [f"{(c := rowcol_to_a1(1, header.index(n) + 1).rstrip('0123456789'))}2:{c}" for n in names]
+    cols = ws.batch_get(ranges, value_render_option=ValueRenderOption.unformatted)
+    values = [[r[0] if r else "" for r in col] for col in cols]
+    height = max(len(v) for v in values)
+    return pd.DataFrame({n: v + [""] * (height - len(v)) for n, v in zip(names, values)})
