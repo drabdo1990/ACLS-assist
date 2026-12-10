@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildPayload, buildTestPayload } from '../engine/upload';
-import { DEVICE, T0, mkRecord } from '../engine/testing/fixtures';
+import { buildPayload, buildTestPayload } from '../features/records/upload';
+import { DEVICE, T0, mkRecord } from '../testing/fixtures';
 import {
   ADMIN_COLUMNS,
   DEVICE_COLUMNS,
