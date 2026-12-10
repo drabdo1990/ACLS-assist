@@ -3,14 +3,17 @@ import { Sheet } from '../../shared/ui/Sheet';
 import { useT } from '../../shared/ui/useT';
 import { CaseEditor } from './CaseEditor';
 import { CaseList } from './CaseList';
+import { DebriefView } from './DebriefView';
+import { Runner } from './Runner';
 import type { Course, LabCase } from './domain/case';
 import { useLabStore } from './store';
 
-/** Skills lab sheet: case list, editor, and (next task) the runner. Idle-screen only. */
+/** Skills lab sheet: case list, editor, live runner and debrief. Idle-screen only. */
 export function LabSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useT();
   const [editing, setEditing] = useState<LabCase | null>(null);
   const createCase = useLabStore((s) => s.createCase);
+  const run = useLabStore((s) => s.run);
 
   const close = () => {
     setEditing(null);
@@ -30,10 +33,16 @@ export function LabSheet({ open, onClose }: { open: boolean; onClose: () => void
   };
 
   return (
-    <Sheet open={open} title={t('lab.title')} onClose={close} closeLabel={t('settings.close')}>
+    <Sheet open={open} title={t('lab.title')} onClose={close} closeLabel={t('lab.close')}>
       <div className="mx-auto w-full max-w-3xl px-3 pt-3 pb-appbar">
         {editing ? (
           <CaseEditor draft={editing} onCancel={() => setEditing(null)} onSaved={() => setEditing(null)} />
+        ) : run ? (
+          run.endedAt != null ? (
+            <DebriefView />
+          ) : (
+            <Runner />
+          )
         ) : (
           <>
             <p className="mb-3 text-xs leading-snug text-mute">{t('lab.intro')}</p>

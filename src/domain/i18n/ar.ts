@@ -552,13 +552,13 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'lab.debrief.points': 'نقاط المناقشة', // draft — clinician review required
   'lab.debrief.point': '- {point}', // draft — clinician review required
   'lab.title': 'مختبر المهارات', // draft — clinician review required
+  'lab.close': 'إغلاق مختبر المهارات', // draft — clinician review required
   'lab.intro': 'تدريب بإشراف مدرّب. لا تُدخل أي معرّفات مرضى، ولا يؤثر هذا المختبر على نداء حقيقي.', // draft — clinician review required
   'lab.newCase': 'حالة جديدة', // draft — clinician review required
   'lab.newHint': 'اختر المسار ثم املأ المراحل', // draft — clinician review required
   'lab.import': 'استيراد ‎.json', // draft — clinician review required
   'lab.empty': 'لا توجد حالات بعد.', // draft — clinician review required
   'lab.run': 'تشغيل', // draft — clinician review required
-  'lab.runSoon': 'غير متاح بعد', // draft — clinician review required
   'lab.edit': 'تعديل', // draft — clinician review required
   'lab.duplicate': 'نسخ', // draft — clinician review required
   'lab.export': 'تصدير', // draft — clinician review required
@@ -611,6 +611,20 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'lab.editor.save': 'حفظ الحالة', // draft — clinician review required
   'lab.editor.cancel': 'إلغاء', // draft — clinician review required
   'lab.editor.invalid': 'لم يتم الحفظ — تحقق من حدود الحالة والأرقام.', // draft — clinician review required
+  'lab.runner.stageOf': 'المرحلة {n} من {total}', // draft — clinician review required
+  'lab.runner.vital': '{label}: {value}', // draft — clinician review required
+  'lab.runner.tapToMark': 'اضغط للتسجيل', // draft — clinician review required
+  'lab.runner.doneAt': 'سُجّل {time}', // draft — clinician review required
+  'lab.runner.back': 'السابق', // draft — clinician review required
+  'lab.runner.next': 'المرحلة التالية', // draft — clinician review required
+  'lab.runner.end': 'إنهاء الجلسة', // draft — clinician review required
+  'lab.runner.endHold': 'استمر بالضغط للإنهاء', // draft — clinician review required
+  'lab.debrief.heading': 'المناقشة', // draft — clinician review required
+  'lab.debrief.copy': 'نسخ النص', // draft — clinician review required
+  'lab.debrief.copied': 'تم النسخ', // draft — clinician review required
+  'lab.debrief.copyFailed': 'فشل النسخ — حدّد النص بدلًا من ذلك.', // draft — clinician review required
+  'lab.debrief.download': 'تنزيل ‎.txt', // draft — clinician review required
+  'lab.debrief.close': 'إغلاق', // draft — clinician review required
 
   // ---- Settings sheet ----
   'settings.title': 'الإعدادات',
