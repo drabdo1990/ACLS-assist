@@ -6,6 +6,7 @@ import {
   DEVICE_COLUMNS,
   MAX_CELL_CHARS,
   MAX_UPLOADS_PER_HOUR,
+  checkUpload,
   handleUpload,
   missingDeviceColumns,
   neutralise,
@@ -56,6 +57,25 @@ const P = (over: Record<string, unknown> = {}) => ({
   ...over,
 });
 const send = (sheet: SheetAdapter, p: unknown, now = T0) => handleUpload(typeof p === 'string' ? p : JSON.stringify(p), sheet, now);
+
+describe('checkUpload (runs before the script lock)', () => {
+  it('rejects bad size, schema and key without any write or rate-count', () => {
+    const s = memorySheet();
+    let touched = 0;
+    s.countUpload = () => ++touched;
+    s.appendRow = () => void touched++;
+    s.addHeaders = () => void touched++;
+    expect(checkUpload('x'.repeat(100_001), s)).toEqual({ ok: false, error: 'size' });
+    expect(checkUpload('not json', s)).toEqual({ ok: false, error: 'schema' });
+    expect(checkUpload(JSON.stringify(P({ enrollmentKey: 'unit-nope-2026' })), s)).toEqual({ ok: false, error: 'key' });
+    expect(touched).toBe(0);
+  });
+
+  it('returns the payload and unit for a good request', () => {
+    const c = checkUpload(JSON.stringify(P()), memorySheet());
+    expect(c).toMatchObject({ ok: true, unit: { name: 'ICU' } });
+  });
+});
 
 describe('per-unit upload cap', () => {
   it('answers busy above the hourly cap, per unit, and resets in the next hour', () => {
