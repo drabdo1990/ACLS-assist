@@ -3,7 +3,7 @@ import { Link2 } from 'lucide-react';
 import { MAX_UNIT_LEN, makeEnrollmentLink } from '../records';
 import type { MessageKey } from '../../domain/i18n/en';
 import { useT } from '../../shared/ui/useT';
-import { BigButton } from '../../shared/ui/BigButton';
+import { Button } from '../../shared/ui/Button';
 import { Panel } from '../../shared/ui/Panel';
 import { TextField } from '../../shared/ui/TextField';
 
@@ -68,7 +68,7 @@ export function EnrollmentLinkMaker() {
           maxLength={MAX_UNIT_LEN}
           error={err('unit')}
         />
-        <BigButton variant="neutral" label={t('settings.admin.make')} disabled={!form.url.trim() || !form.key.trim()} onClick={make} />
+        <Button variant="neutral" label={t('settings.admin.make')} disabled={!form.url.trim() || !form.key.trim()} onClick={make} />
       </div>
       {link ? (
         <div className="mt-3 rounded-xl border border-cyber/60 bg-cyber/10 p-3">
@@ -78,7 +78,7 @@ export function EnrollmentLinkMaker() {
           </p>
           <p className="mt-2 text-[11px] font-semibold text-warn">{t('settings.admin.warn')}</p>
           <div className="mt-2">
-            <BigButton
+            <Button
               variant={copy === 'copied' ? 'good' : 'cyber'}
               label={copy === 'copied' ? t('settings.admin.copied') : t('settings.admin.copy')}
               onClick={() => void copyLink()}

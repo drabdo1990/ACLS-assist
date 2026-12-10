@@ -12,7 +12,7 @@ import {
 import type { StepFocus } from '../../domain/content/algorithm';
 import type { WaveformType } from '../../domain/types';
 import { profileFor } from '../../domain/content/profiles';
-import { BigButton } from '../../shared/ui/BigButton';
+import { Button } from '../../shared/ui/Button';
 import { Chip } from '../../shared/ui/Chip';
 import { Panel } from '../../shared/ui/Panel';
 import { WeightControl } from './WeightControl';
@@ -175,7 +175,7 @@ export function InterventionGrid() {
 
       <div className="grid grid-cols-2 gap-2">
         {/* Epinephrine */}
-        <BigButton
+        <Button
           variant="crit"
           icon={Syringe}
           label={
@@ -198,7 +198,7 @@ export function InterventionGrid() {
         />
 
         {/* Defibrillation */}
-        <BigButton
+        <Button
           variant="cyber"
           icon={Zap}
           label={
@@ -270,7 +270,7 @@ export function InterventionGrid() {
               ))}
             </div>
             <p className="mt-1.5 text-[11px] text-mute">{t('peds.grid.energyNote')}</p>
-            <BigButton
+            <Button
               className="mt-2"
               variant="crit"
               icon={Zap}
@@ -300,7 +300,7 @@ export function InterventionGrid() {
               ))}
             </div>
             <p className="mt-1.5 text-[11px] text-mute">{t('peds.grid.shock.manualNote')}</p>
-            <BigButton
+            <Button
               className="mt-2"
               variant="crit"
               icon={Zap}
@@ -358,7 +358,7 @@ export function InterventionGrid() {
                 </div>
               </div>
             ) : null}
-            <BigButton
+            <Button
               className="mt-2"
               variant="crit"
               icon={Zap}
@@ -384,12 +384,11 @@ export function InterventionGrid() {
             Lidocaine{lido.length ? ` ×${lido.length}` : ''}
           </Chip>
         </div>
-        <BigButton
-          variant="warn"
+        <Button
+          variant={aa.exceeds ? 'crit' : 'warn'}
           icon={Pill}
           label={`${aa.label}${aaCount && !(peds && noWeight) ? ` · ×${aaCount}` : ''}`}
           sub={aa.sub}
-          className={aa.exceeds ? 'border-crit text-crit' : ''}
           disabled={!canLog}
           onClick={peds && noWeight ? openWeight : administerAntiarrhythmic}
         />
@@ -413,7 +412,7 @@ export function InterventionGrid() {
       {/* Advanced airway */}
       <div className="mt-2">
         {airwayPlaced ? (
-          <BigButton
+          <Button
             variant="good"
             icon={Check}
             label={t('hud.grid.airwayPlaced', { type: airwayType === 'SGA' ? 'SGA' : 'ETT' })}
@@ -423,7 +422,7 @@ export function InterventionGrid() {
           />
         ) : (
           <div className="grid grid-cols-2 gap-2">
-            <BigButton
+            <Button
               variant="neutral"
               icon={Wind}
               label={t('hud.grid.ett')}
@@ -431,7 +430,7 @@ export function InterventionGrid() {
               disabled={!canLog}
               onClick={() => markAirwayPlaced('ETT')}
             />
-            <BigButton
+            <Button
               variant="neutral"
               icon={Wind}
               label={t('hud.grid.sga')}
