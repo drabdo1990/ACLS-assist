@@ -551,6 +551,10 @@ const UI = {
   // ---- Settings sheet ----
   'settings.title': 'Settings',
   'settings.close': 'Close settings',
+  'settings.appearance.title': 'Appearance',
+  'settings.appearance.dark': 'Dark',
+  'settings.appearance.light': 'Light',
+  'settings.appearance.system': 'System',
   'settings.identity.title': 'Clinician identification',
   'settings.identity.save': 'Save identification',
   'identity.title': 'Identify yourself',
