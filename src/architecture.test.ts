@@ -12,24 +12,20 @@ export const LAYERS: Array<[string, string]> = [
   ['testing/', 'test'],
   ['shared/platform/', 'platform'],
   ['domain/', 'domain'],
-  ['i18n/useT.ts', 'view'],
-  ['engine/', 'core'],
+  ['shared/ui/', 'ui'],
+  ['features/', 'features'],
+  ['app/', 'app'],
   ['admin/', 'admin'],
-  ['hooks/', 'view'],
-  ['components/', 'view'],
-  ['screens/', 'view'],
-  ['App.tsx', 'app'],
-  ['main.tsx', 'app'],
   ['vite-env.d.ts', 'app'],
 ];
 export const MAY_IMPORT: Record<string, string[]> = {
   platform: [],
   domain: ['platform'],
-  core: ['platform', 'domain'],
+  ui: ['domain', 'platform'],
+  features: ['ui', 'domain', 'platform'],
+  app: ['features', 'ui', 'domain', 'platform'],
   admin: [],
-  view: ['core', 'platform', 'domain'],
-  app: ['core', 'view', 'platform', 'domain'],
-  test: ['core', 'view', 'app', 'admin', 'platform', 'domain'],
+  test: ['features', 'ui', 'domain', 'platform', 'app', 'admin'],
 };
 /** Layers that must not import React or React-only packages. */
 export const REACT_FREE = ['platform', 'domain', 'admin'];
@@ -103,11 +99,11 @@ describe('architecture checker', () => {
   it('flags an upward import and React in a React-free layer', () => {
     expect(
       violations([
-        { rel: 'domain/a.ts', code: "import x from '../components/B';" },
+        { rel: 'domain/a.ts', code: "import x from '../features/code/store';" },
         { rel: 'domain/b.ts', code: "import { useState } from 'react';" },
-        { rel: 'components/B.tsx', code: "import { a } from '../domain/a';" },
+        { rel: 'features/code/C.ts', code: "import { a } from '../../domain/a';" },
       ]),
-    ).toEqual(["domain/a.ts: domain may not import components/B (view)", "domain/b.ts: domain may not import 'react'"]);
+    ).toEqual(["domain/a.ts: domain may not import features/code/store (features)", "domain/b.ts: domain may not import 'react'"]);
   });
 });
 

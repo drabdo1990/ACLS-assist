@@ -82,7 +82,7 @@ const PENDING = new Set<string>([]);
 
 /** Exempt files with justified standalone fallback */
 const EXEMPT = new Set([
-  'src/components/ErrorBoundary.tsx', // Self-contained bilingual crash screen without external dependencies
+  'src/app/ErrorBoundary.tsx', // Self-contained bilingual crash screen without external dependencies
 ]);
 
 const TARGET_ATTRS = new Set([
