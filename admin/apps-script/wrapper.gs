@@ -17,20 +17,28 @@ function doGet() {
 }
 
 function doPost(e) {
-  const lock = LockService.getScriptLock();
   let result;
-  if (!lock.tryLock(25000)) {
-    result = { ok: false, error: 'busy' };
-  } else {
-    try {
-      const body = e && e.postData ? e.postData.contents : '';
-      result = handleUpload(body, makeAdapter_(SpreadsheetApp.getActiveSpreadsheet()), Date.now());
-    } catch (err) {
-      console.error(err);
-      result = { ok: false, error: 'server' };
-    } finally {
-      lock.releaseLock();
+  try {
+    const sheet = makeAdapter_(SpreadsheetApp.getActiveSpreadsheet());
+    // Bad requests are answered before the lock is taken, so a flood of them cannot queue real uploads behind it.
+    const checked = checkUpload(e && e.postData ? e.postData.contents : '', sheet);
+    if (!checked.ok) {
+      result = checked;
+    } else {
+      const lock = LockService.getScriptLock();
+      if (!lock.tryLock(25000)) {
+        result = { ok: false, error: 'busy' };
+      } else {
+        try {
+          result = applyUpload(checked.payload, checked.unit, sheet, Date.now());
+        } finally {
+          lock.releaseLock();
+        }
+      }
     }
+  } catch (err) {
+    console.error(err);
+    result = { ok: false, error: 'server' };
   }
   return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
 }

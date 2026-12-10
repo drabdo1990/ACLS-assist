@@ -171,10 +171,11 @@ function flattenPayload(p, unitName, nowIso) {
 }
 
 /**
- * Validate and apply one upload. The caller (doPost) holds the script lock around this call.
- * Never returns sheet data: only { ok: true } or { ok: false, error }.
+ * Step 1 of an upload: size, schema and enrollment key. Read-only, so doPost runs it BEFORE taking the
+ * script lock: a flood of bad requests must not queue real uploads behind the lock.
+ * Returns { ok: true, payload, unit } or { ok: false, error }.
  */
-function handleUpload(body, sheet, nowMs) {
+function checkUpload(body, sheet) {
   if (typeof body !== 'string' || body.length > MAX_BODY_CHARS) return { ok: false, error: 'size' };
   let p;
   try {
@@ -186,6 +187,20 @@ function handleUpload(body, sheet, nowMs) {
   if (bad) return { ok: false, error: bad };
   const unit = findActiveUnit(sheet.readUnits(), p.enrollmentKey);
   if (!unit) return { ok: false, error: 'key' };
+  return { ok: true, payload: p, unit: unit };
+}
+
+/** Both steps, for tests and callers that hold no lock of their own. */
+function handleUpload(body, sheet, nowMs) {
+  const c = checkUpload(body, sheet);
+  return c.ok ? applyUpload(c.payload, c.unit, sheet, nowMs) : c;
+}
+
+/**
+ * Step 2: rate cap and write. The caller (doPost) holds the script lock around this call.
+ * Never returns sheet data: only { ok: true } or { ok: false, error }.
+ */
+function applyUpload(p, unit, sheet, nowMs) {
   // The endpoint is anonymous and the key travels in enrollment links, so cap what one unit can write per hour.
   // 'busy' is retried by the app with backoff, so a legitimate backlog just drains over a few hours.
   if (sheet.countUpload(unit.name, Math.floor(nowMs / 3600000)) > MAX_UPLOADS_PER_HOUR) return { ok: false, error: 'busy' };
@@ -233,20 +248,28 @@ function doGet() {
 }
 
 function doPost(e) {
-  const lock = LockService.getScriptLock();
   let result;
-  if (!lock.tryLock(25000)) {
-    result = { ok: false, error: 'busy' };
-  } else {
-    try {
-      const body = e && e.postData ? e.postData.contents : '';
-      result = handleUpload(body, makeAdapter_(SpreadsheetApp.getActiveSpreadsheet()), Date.now());
-    } catch (err) {
-      console.error(err);
-      result = { ok: false, error: 'server' };
-    } finally {
-      lock.releaseLock();
+  try {
+    const sheet = makeAdapter_(SpreadsheetApp.getActiveSpreadsheet());
+    // Bad requests are answered before the lock is taken, so a flood of them cannot queue real uploads behind it.
+    const checked = checkUpload(e && e.postData ? e.postData.contents : '', sheet);
+    if (!checked.ok) {
+      result = checked;
+    } else {
+      const lock = LockService.getScriptLock();
+      if (!lock.tryLock(25000)) {
+        result = { ok: false, error: 'busy' };
+      } else {
+        try {
+          result = applyUpload(checked.payload, checked.unit, sheet, Date.now());
+        } finally {
+          lock.releaseLock();
+        }
+      }
     }
+  } catch (err) {
+    console.error(err);
+    result = { ok: false, error: 'server' };
   }
   return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
 }
