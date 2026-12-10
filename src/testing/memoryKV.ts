@@ -24,8 +24,16 @@ export function memoryKV(seed: Record<string, string> = {}): MemoryKV {
   return kv;
 }
 
-/** A KV whose every call throws — for "history must never break the app" tests. */
-export function throwingKV(): KV {
+/**
+ * A KV whose every call throws — for "history must never break the app" tests.
+ * Pass `base` for a read-only store instead: `get` reads `base` and `set` returns false (full disk).
+ */
+export function throwingKV(): KV;
+export function throwingKV(base: KV): KV;
+export function throwingKV(base?: KV): KV {
+  if (base) {
+    return { get: (k) => base.get(k), set: () => false, remove: (k) => base.remove(k) };
+  }
   const boom = (): never => {
     throw new Error('storage exploded');
   };
