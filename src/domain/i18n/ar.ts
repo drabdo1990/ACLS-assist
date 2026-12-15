@@ -650,7 +650,17 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'lab.editor.save': 'حفظ الحالة', // draft — clinician review required
   'lab.editor.cancel': 'إلغاء', // draft — clinician review required
   'lab.editor.invalid': 'لم يتم الحفظ — تحقق من حدود الحالة والأرقام.', // draft — clinician review required
+  'lab.prebrief.heading': 'التمهيد قبل المحاكاة', // draft — clinician review required
+  'lab.prebrief.unreviewedWarn': 'لم تتم المراجعة مقابل البروتوكول المحلي — تحقق من جميع الخطوات قبل التشغيل.', // draft — clinician review required
+  'lab.prebrief.objectives': 'أهداف التعلم', // draft — clinician review required
+  'lab.prebrief.checklist': 'قائمة التمهيد قبل المحاكاة', // draft — clinician review required
+  'lab.prebrief.checklistHint': 'قائمة تحقق محلية اختيارية قبل بدء الساعة.', // draft — clinician review required
+  'lab.prebrief.tapToCheck': 'اضغط للتحقق', // draft — clinician review required
+  'lab.prebrief.checked': 'تم التحقق', // draft — clinician review required
+  'lab.prebrief.begin': 'بدء السيناريو', // draft — clinician review required
+  'lab.prebrief.back': 'رجوع', // draft — clinician review required
   'lab.runner.stageOf': 'المرحلة {n} من {total}', // draft — clinician review required
+  'lab.runner.teamHeading': 'الفريق', // draft — clinician review required
   'lab.runner.vital': '{label}: {value}', // draft — clinician review required
   'lab.runner.tapToMark': 'اضغط للتسجيل', // draft — clinician review required
   'lab.runner.doneAt': 'سُجّل {time}', // draft — clinician review required

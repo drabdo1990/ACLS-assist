@@ -14,7 +14,15 @@ import { filterCases, isUnreviewed, type CourseFilter } from './domain/caseView'
 import { useLabStore } from './store';
 
 /** Grouped case list with course filter, New / Import, and Run / Edit / Duplicate / Export / Delete per case. */
-export function CaseList({ onNew, onEdit }: { onNew: (course: Course) => void; onEdit: (id: string) => void }) {
+export function CaseList({
+  onNew,
+  onEdit,
+  onRun,
+}: {
+  onNew: (course: Course) => void;
+  onEdit: (id: string) => void;
+  onRun: (id: string) => void;
+}) {
   const { t } = useT();
   const cases = useLabStore((s) => s.cases);
   const duplicateCase = useLabStore((s) => s.duplicateCase);
@@ -22,7 +30,6 @@ export function CaseList({ onNew, onEdit }: { onNew: (course: Course) => void; o
   const importFile = useLabStore((s) => s.importFile);
   const importError = useLabStore((s) => s.importError);
   const saveFailed = useLabStore((s) => s.saveFailed);
-  const start = useLabStore((s) => s.start);
   const [filter, setFilter] = useState<CourseFilter>('ALL');
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -110,7 +117,7 @@ export function CaseList({ onNew, onEdit }: { onNew: (course: Course) => void; o
                 </div>
                 <p className="text-[11px] text-mute">{t('lab.stagesCount', { n: item.stages.length })}</p>
                 <div className="mt-2 grid grid-cols-2 gap-2">
-                  <Button size="compact" variant="good" icon={Play} label={t('lab.run')} onClick={() => start(item.id)} />
+                  <Button size="compact" variant="good" icon={Play} label={t('lab.run')} onClick={() => onRun(item.id)} />
                   <Button size="compact" variant="ghost" icon={Pencil} label={t('lab.edit')} onClick={() => onEdit(item.id)} />
                   <Button
                     size="compact"
