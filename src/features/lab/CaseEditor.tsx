@@ -62,7 +62,7 @@ export function CaseEditor({ draft, onCancel, onSaved }: { draft: LabCase; onCan
       ...x,
       stages: x.stages.map((s, j) =>
         j === i && s.actions.length < LIMITS.actions
-          ? { ...s, actions: [...s.actions, { id: randomId(), label: '', critical: false, targetSec: null }] }
+          ? { ...s, actions: [...s.actions, { id: randomId(), label: '', critical: false, targetSec: null, kind: 'clinical' }] }
           : s,
       ),
     }));

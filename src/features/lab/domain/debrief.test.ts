@@ -12,9 +12,9 @@ function megacode(): LabCase {
   c.title = 'VF to ROSC';
   c.stages = [
     { ...c.stages[0], id: 'a', cue: 'Monitor shows VF', rhythm: 'VF', debrief: ['Time to first shock'],
-      actions: [{ id: 'shock1', label: 'First shock', critical: true, targetSec: 60 }, { id: 'cpr', label: 'Resume CPR', critical: true, targetSec: 10 }] },
+      actions: [{ id: 'shock1', label: 'First shock', critical: true, targetSec: 60, kind: 'clinical' }, { id: 'cpr', label: 'Resume CPR', critical: true, targetSec: 10, kind: 'clinical' }] },
     { ...c.stages[0], id: 'b', cue: 'VF persists', rhythm: 'VF', debrief: [],
-      actions: [{ id: 'epi', label: 'Epinephrine', critical: true, targetSec: 120 }, { id: 'causes', label: "Review H's and T's", critical: false, targetSec: null }] },
+      actions: [{ id: 'epi', label: 'Epinephrine', critical: true, targetSec: 120, kind: 'clinical' }, { id: 'causes', label: "Review H's and T's", critical: false, targetSec: null, kind: 'clinical' }] },
   ];
   return c;
 }

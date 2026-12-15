@@ -9,8 +9,8 @@ function twoStage(): LabCase {
   const c = newCase('ACLS', T, () => `s${++n}`);
   c.title = 'Two stage';
   c.stages = [
-    { ...c.stages[0], id: 'st1', cue: 'VF', actions: [{ id: 'shock', label: 'Shock', critical: true, targetSec: 60 }] },
-    { ...c.stages[0], id: 'st2', cue: 'ROSC', actions: [{ id: 'rosc', label: 'Declare ROSC', critical: false, targetSec: null }] },
+    { ...c.stages[0], id: 'st1', cue: 'VF', actions: [{ id: 'shock', label: 'Shock', critical: true, targetSec: 60, kind: 'clinical' }] },
+    { ...c.stages[0], id: 'st2', cue: 'ROSC', actions: [{ id: 'rosc', label: 'Declare ROSC', critical: false, targetSec: null, kind: 'clinical' }] },
   ];
   return c;
 }
