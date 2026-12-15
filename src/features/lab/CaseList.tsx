@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Copy, Download, Pencil, Play, Plus, Upload } from 'lucide-react';
+import { AlertTriangle, Copy, Download, Pencil, Play, Plus, Upload } from 'lucide-react';
 import { Banner } from '../../shared/ui/Banner';
 import { Button } from '../../shared/ui/Button';
 import { Chip } from '../../shared/ui/Chip';
@@ -10,9 +10,10 @@ import { downloadText } from '../../shared/platform/download';
 import type { MessageKey } from '../../domain/i18n/en';
 import { COURSES, type Course } from './domain/case';
 import { caseFileName, exportCaseJson } from './domain/caseStore';
+import { filterCases, isUnreviewed, type CourseFilter } from './domain/caseView';
 import { useLabStore } from './store';
 
-/** Grouped case list with New / Import on top and Run / Edit / Duplicate / Export / Delete per case. */
+/** Grouped case list with course filter, New / Import, and Run / Edit / Duplicate / Export / Delete per case. */
 export function CaseList({ onNew, onEdit }: { onNew: (course: Course) => void; onEdit: (id: string) => void }) {
   const { t } = useT();
   const cases = useLabStore((s) => s.cases);
@@ -22,10 +23,12 @@ export function CaseList({ onNew, onEdit }: { onNew: (course: Course) => void; o
   const importError = useLabStore((s) => s.importError);
   const saveFailed = useLabStore((s) => s.saveFailed);
   const start = useLabStore((s) => s.start);
-  const [course, setCourse] = useState<Course>('ACLS');
+  const [filter, setFilter] = useState<CourseFilter>('ALL');
   const fileRef = useRef<HTMLInputElement>(null);
 
   const importMessage = importError ? t(`lab.importErrors.${importError}` as MessageKey) : null;
+  const visibleCases = filterCases(cases, filter);
+  const newCourse: Course = filter === 'ALL' ? 'ACLS' : filter;
 
   return (
     <div className="flex flex-col gap-3">
@@ -41,15 +44,31 @@ export function CaseList({ onNew, onEdit }: { onNew: (course: Course) => void; o
         </Banner>
       ) : null}
 
-      <div className="grid grid-cols-3 gap-2">
-        {COURSES.map((c) => (
-          <Chip key={c} selected={course === c} onClick={() => setCourse(c)}>
-            {t(`lab.course.${c}` as MessageKey)}
+      <div>
+        <p className="mb-1 text-xs font-bold text-mute">{t('lab.list.filter')}</p>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <Chip
+            selected={filter === 'ALL'}
+            onClick={() => setFilter('ALL')}
+            className="px-2 text-center text-sm leading-tight"
+          >
+            {t('lab.list.all')}
           </Chip>
-        ))}
+          {COURSES.map((c) => (
+            <Chip
+              key={c}
+              selected={filter === c}
+              onClick={() => setFilter(c)}
+              className="px-2 text-center text-sm leading-tight"
+            >
+              {t(`lab.course.${c}` as MessageKey)}
+            </Chip>
+          ))}
+        </div>
       </div>
+
       <div className="grid grid-cols-2 gap-2">
-        <Button variant="primary" icon={Plus} label={t('lab.newCase')} sub={t('lab.newHint')} onClick={() => onNew(course)} />
+        <Button variant="primary" icon={Plus} label={t('lab.newCase')} sub={t('lab.newHint')} onClick={() => onNew(newCourse)} />
         <Button variant="ghost" icon={Upload} label={t('lab.import')} onClick={() => fileRef.current?.click()} />
       </div>
       <input
@@ -64,19 +83,31 @@ export function CaseList({ onNew, onEdit }: { onNew: (course: Course) => void; o
         }}
       />
 
-      {cases.length === 0 ? <p className="text-sm text-mute">{t('lab.empty')}</p> : null}
+      {cases.length === 0 ? (
+        <p className="text-sm text-mute">{t('lab.empty')}</p>
+      ) : visibleCases.length === 0 ? (
+        <p className="text-sm text-mute">{t('lab.list.emptyCourse')}</p>
+      ) : null}
 
       {COURSES.map((group) => {
-        const list = cases.filter((x) => x.course === group);
+        const list = visibleCases.filter((x) => x.course === group);
         if (list.length === 0) return null;
         return (
           <section key={group} className="flex flex-col gap-2">
             <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-mute">{t(`lab.course.${group}` as MessageKey)}</h3>
             {list.map((item) => (
               <Panel key={item.id}>
-                <p dir="auto" className="break-words text-base font-bold text-ink">
-                  {item.title || t('lab.editor.newTitle')}
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p dir="auto" className="min-w-0 break-words text-base font-bold text-ink">
+                    {item.title || t('lab.editor.newTitle')}
+                  </p>
+                  {isUnreviewed(item) ? (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-warn/60 bg-warn/15 px-2.5 py-0.5 text-xs font-bold text-warn">
+                      <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                      {t('lab.list.notReviewed')}
+                    </span>
+                  ) : null}
+                </div>
                 <p className="text-[11px] text-mute">{t('lab.stagesCount', { n: item.stages.length })}</p>
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   <Button size="compact" variant="good" icon={Play} label={t('lab.run')} onClick={() => start(item.id)} />

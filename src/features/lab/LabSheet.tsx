@@ -36,7 +36,7 @@ export function LabSheet({ open, onClose }: { open: boolean; onClose: () => void
     <Sheet open={open} title={t('lab.title')} onClose={close} closeLabel={t('lab.close')}>
       <div className="mx-auto w-full max-w-3xl px-3 pt-3 pb-appbar">
         {editing ? (
-          <CaseEditor draft={editing} onCancel={() => setEditing(null)} onSaved={() => setEditing(null)} />
+          <CaseEditor key={editing.id} draft={editing} onCancel={() => setEditing(null)} onSaved={() => setEditing(null)} />
         ) : run ? (
           run.endedAt != null ? (
             <DebriefView />
