@@ -1,10 +1,12 @@
 /** View model for the runner: everything the screen needs, derived purely from a run. */
+import type { ActionKind } from './domain/case';
 import type { LabRun } from './domain/run';
 
 export interface RunViewAction {
   id: string;
   label: string;
   critical: boolean;
+  kind: ActionKind;
   /** Seconds from stage entry when ticked; null while un-ticked. */
   doneSec: number | null;
 }
@@ -32,7 +34,7 @@ export function runView(r: LabRun, now: number): RunView {
     actions: stage.actions.map((a) => {
       const doneAt = r.done[a.id];
       const doneSec = doneAt == null || entered == null ? null : Math.max(0, Math.round((doneAt - entered) / 1000));
-      return { id: a.id, label: a.label, critical: a.critical, doneSec };
+      return { id: a.id, label: a.label, critical: a.critical, kind: a.kind, doneSec };
     }),
     canBack: r.stageIndex > 0,
     canNext: r.stageIndex < stageCount - 1,

@@ -40,7 +40,7 @@ describe('runView', () => {
     r = nextStage(r, T + 10_000);
     r = toggleAction(r, 'b', T + 34_000);
     const v = runView(r, T + 40_000);
-    expect(v.actions[0]).toEqual({ id: 'b', label: 'B', critical: false, doneSec: 24 });
+    expect(v.actions[0]).toEqual({ id: 'b', label: 'B', critical: false, kind: 'clinical', doneSec: 24 });
   });
 
   it('an ended run freezes elapsed and keeps the tick times', () => {
@@ -48,5 +48,18 @@ describe('runView', () => {
     const v = runView(r, T + 999_999);
     expect(v.elapsedSec).toBe(30);
     expect(v.actions[0].doneSec).toBe(4);
+  });
+
+  it('carries action kind through for both clinical and team actions', () => {
+    const c = threeStage();
+    c.stages[0].actions = [
+      { id: 'c1', label: 'Defibrillate', critical: true, targetSec: 60, kind: 'clinical' },
+      { id: 't1', label: 'Name leader', critical: false, targetSec: 30, kind: 'team' },
+    ];
+    const v = runView(startRun(c, T), T + 1000);
+    expect(v.actions.map((a) => ({ id: a.id, kind: a.kind }))).toEqual([
+      { id: 'c1', kind: 'clinical' },
+      { id: 't1', kind: 'team' },
+    ]);
   });
 });

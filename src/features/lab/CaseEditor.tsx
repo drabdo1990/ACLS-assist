@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { AlertTriangle, Check, Plus } from 'lucide-react';
 import { Banner } from '../../shared/ui/Banner';
 import { Button } from '../../shared/ui/Button';
 import { Chip } from '../../shared/ui/Chip';
@@ -16,8 +16,10 @@ import {
   sanitizeCase,
   type LabAction,
   type LabCase,
+  type LabResource,
   type LabStage,
 } from './domain/case';
+import { dropBlankItems, isResourceUrlInvalid, isUnreviewed } from './domain/caseView';
 import { useLabStore } from './store';
 
 const numOrNull = (v: string): number | null => {
@@ -27,12 +29,50 @@ const numOrNull = (v: string): number | null => {
   return Number.isFinite(n) ? n : null;
 };
 
+function StringListSection({
+  title,
+  items,
+  maxCount,
+  itemLabel,
+  addLabel,
+  removeLabel,
+  onAdd,
+  onChange,
+  onRemove,
+}: {
+  title: string;
+  items: string[];
+  maxCount: number;
+  itemLabel: (index: number) => string;
+  addLabel: string;
+  removeLabel: string;
+  onAdd: () => void;
+  onChange: (index: number, value: string) => void;
+  onRemove: (index: number) => void;
+}) {
+  return (
+    <Panel title={title}>
+      <div className="flex flex-col gap-2">
+        {items.map((item, k) => (
+          <div key={k} className="flex flex-col gap-2">
+            <TextField label={itemLabel(k)} value={item} onChange={(v) => onChange(k, v)} maxLength={LIMITS.listItem} dir="auto" />
+            <Button size="compact" variant="ghost" label={removeLabel} onClick={() => onRemove(k)} />
+          </div>
+        ))}
+        <Button size="compact" variant="ghost" icon={Plus} label={addLabel} onClick={onAdd} disabled={items.length >= maxCount} />
+      </div>
+    </Panel>
+  );
+}
+
 /** Case editor: everything here is instructor text, so inputs and displays use dir="auto". */
 export function CaseEditor({ draft, onCancel, onSaved }: { draft: LabCase; onCancel: () => void; onSaved: () => void }) {
   const { t } = useT();
   const updateCase = useLabStore((s) => s.updateCase);
+  const setReviewed = useLabStore((s) => s.setReviewed);
   const [c, setC] = useState<LabCase>(() => JSON.parse(JSON.stringify(draft)) as LabCase);
   const [error, setError] = useState<'invalid' | 'storage' | null>(null);
+  const [saveAttempted, setSaveAttempted] = useState(false);
 
   const patch = (p: Partial<LabCase>) => setC((x) => ({ ...x, ...p }));
   const patchStage = (i: number, p: Partial<LabStage>) =>
@@ -44,6 +84,27 @@ export function CaseEditor({ draft, onCancel, onSaved }: { draft: LabCase; onCan
         j === i ? { ...s, actions: s.actions.map((a, m) => (m === k ? { ...a, ...p } : a)) } : s,
       ),
     }));
+
+  const addListItem = (key: 'objectives' | 'prebrief' | 'debriefQuestions', max: number) =>
+    setC((x) => (x[key].length >= max ? x : { ...x, [key]: [...x[key], ''] }));
+  const patchListItem = (key: 'objectives' | 'prebrief' | 'debriefQuestions', k: number, value: string) =>
+    setC((x) => ({ ...x, [key]: x[key].map((item, m) => (m === k ? value : item)) }));
+  const removeListItem = (key: 'objectives' | 'prebrief' | 'debriefQuestions', k: number) =>
+    setC((x) => ({ ...x, [key]: x[key].filter((_, m) => m !== k) }));
+
+  const addResource = () =>
+    setC((x) =>
+      x.resources.length >= LIMITS.resources
+        ? x
+        : {
+            ...x,
+            resources: [...x.resources, { id: randomId(), title: '', source: '', url: '', note: '' }],
+          },
+    );
+  const patchResource = (k: number, p: Partial<LabResource>) =>
+    setC((x) => ({ ...x, resources: x.resources.map((r, m) => (m === k ? { ...r, ...p } : r)) }));
+  const removeResource = (k: number) =>
+    setC((x) => ({ ...x, resources: x.resources.filter((_, m) => m !== k) }));
 
   const addStage = () =>
     setC((x) => (x.stages.length >= LIMITS.stages ? x : { ...x, stages: [...x.stages, emptyStage(randomId)] }));
@@ -91,17 +152,43 @@ export function CaseEditor({ draft, onCancel, onSaved }: { draft: LabCase; onCan
       stages: x.stages.map((s, j) => (j === i ? { ...s, debrief: s.debrief.filter((_, m) => m !== k) } : s)),
     }));
 
+  const urlError = (url: string): string | null => {
+    if (!url.trim() && !saveAttempted) return null;
+    return isResourceUrlInvalid(url) ? t('lab.editor.resourceUrlInvalid') : null;
+  };
+
+  const toggleReviewed = () => {
+    const nextOn = isUnreviewed(c);
+    if (!setReviewed(c.id, nextOn)) {
+      setError('storage');
+      return;
+    }
+    const updated = useLabStore.getState().cases.find((x) => x.id === c.id);
+    // Keep the local draft in sync so a subsequent Save preserves the review state.
+    patch({ reviewedAt: updated ? updated.reviewedAt : null });
+    setError(null);
+  };
+
   const save = () => {
-    if (!sanitizeCase(c)) {
+    setSaveAttempted(true);
+    const cleaned: LabCase = {
+      ...c,
+      objectives: dropBlankItems(c.objectives),
+      prebrief: dropBlankItems(c.prebrief),
+      debriefQuestions: dropBlankItems(c.debriefQuestions),
+    };
+    if (c.resources.some((r) => isResourceUrlInvalid(r.url)) || !sanitizeCase(cleaned)) {
       setError('invalid');
       return;
     }
-    if (!updateCase(c)) {
+    if (!updateCase(cleaned)) {
       setError('storage');
       return;
     }
     onSaved();
   };
+
+  const unreviewed = isUnreviewed(c);
 
   return (
     <div className="flex flex-col gap-3">
@@ -110,6 +197,19 @@ export function CaseEditor({ draft, onCancel, onSaved }: { draft: LabCase; onCan
         <Banner tone="crit" role="alert">
           {t(error === 'invalid' ? 'lab.editor.invalid' : 'lab.saveFailed')}
         </Banner>
+      ) : null}
+
+      {c.templateId !== null ? (
+        <Panel accent={unreviewed ? 'warn' : 'good'}>
+          <Button
+            variant={unreviewed ? 'neutral' : 'good'}
+            pressed={!unreviewed}
+            icon={unreviewed ? AlertTriangle : Check}
+            label={t('lab.editor.reviewed')}
+            sub={t(unreviewed ? 'lab.editor.reviewedOff' : 'lab.editor.reviewedOn')}
+            onClick={toggleReviewed}
+          />
+        </Panel>
       ) : null}
 
       <TextField
@@ -129,6 +229,7 @@ export function CaseEditor({ draft, onCancel, onSaved }: { draft: LabCase; onCan
               key={course}
               selected={c.course === course}
               onClick={() => patch({ course, ...(course === 'PALS' ? {} : { weightKg: null }) })}
+              className="px-2 text-center text-sm leading-tight"
             >
               {t(`lab.course.${course}` as MessageKey)}
             </Chip>
@@ -149,6 +250,30 @@ export function CaseEditor({ draft, onCancel, onSaved }: { draft: LabCase; onCan
         </>
       ) : null}
 
+      <StringListSection
+        title={t('lab.editor.objectives')}
+        items={c.objectives}
+        maxCount={LIMITS.objectives}
+        itemLabel={(k) => t('lab.editor.objectiveN', { n: k + 1 })}
+        addLabel={t('lab.editor.addObjective')}
+        removeLabel={t('lab.editor.remove')}
+        onAdd={() => addListItem('objectives', LIMITS.objectives)}
+        onChange={(k, v) => patchListItem('objectives', k, v)}
+        onRemove={(k) => removeListItem('objectives', k)}
+      />
+
+      <StringListSection
+        title={t('lab.editor.prebrief')}
+        items={c.prebrief}
+        maxCount={LIMITS.prebrief}
+        itemLabel={(k) => t('lab.editor.prebriefN', { n: k + 1 })}
+        addLabel={t('lab.editor.addPrebrief')}
+        removeLabel={t('lab.editor.remove')}
+        onAdd={() => addListItem('prebrief', LIMITS.prebrief)}
+        onChange={(k, v) => patchListItem('prebrief', k, v)}
+        onRemove={(k) => removeListItem('prebrief', k)}
+      />
+
       <p className="text-xs font-bold uppercase tracking-[0.18em] text-mute">{t('lab.editor.stages')}</p>
 
       {c.stages.map((stage, i) => (
@@ -158,12 +283,21 @@ export function CaseEditor({ draft, onCancel, onSaved }: { draft: LabCase; onCan
 
             <div>
               <p className="mb-1 text-xs font-bold text-mute">{t('lab.editor.rhythm')}</p>
-              <div className="grid grid-cols-3 gap-2">
-                <Chip selected={stage.rhythm === null} onClick={() => patchStage(i, { rhythm: null })}>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                <Chip
+                  selected={stage.rhythm === null}
+                  onClick={() => patchStage(i, { rhythm: null })}
+                  className="px-2 text-center text-sm leading-tight"
+                >
                   {t('lab.rhythm.none')}
                 </Chip>
                 {LAB_RHYTHMS.map((r) => (
-                  <Chip key={r} selected={stage.rhythm === r} onClick={() => patchStage(i, { rhythm: r })}>
+                  <Chip
+                    key={r}
+                    selected={stage.rhythm === r}
+                    onClick={() => patchStage(i, { rhythm: r })}
+                    className="px-2 text-center text-sm leading-tight"
+                  >
                     {t(`lab.rhythm.${r}` as MessageKey)}
                   </Chip>
                 ))}
@@ -189,6 +323,17 @@ export function CaseEditor({ draft, onCancel, onSaved }: { draft: LabCase; onCan
             {stage.actions.map((action, k) => (
               <div key={action.id} className="flex flex-col gap-2 rounded-xl border border-line bg-panel2 p-2">
                 <TextField label={t('lab.editor.actionLabel')} value={action.label} onChange={(v) => patchAction(i, k, { label: v })} maxLength={LIMITS.label} dir="auto" />
+                <div>
+                  <p className="mb-1 text-xs font-bold text-mute">{t('lab.editor.actionKind')}</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Chip selected={action.kind === 'clinical'} onClick={() => patchAction(i, k, { kind: 'clinical' })}>
+                      {t('lab.editor.kindClinical')}
+                    </Chip>
+                    <Chip selected={action.kind === 'team'} onClick={() => patchAction(i, k, { kind: 'team' })}>
+                      {t('lab.editor.kindTeam')}
+                    </Chip>
+                  </div>
+                </div>
                 <div className="grid grid-cols-2 gap-2">
                   <TextField
                     label={t('lab.editor.target')}
@@ -213,10 +358,8 @@ export function CaseEditor({ draft, onCancel, onSaved }: { draft: LabCase; onCan
 
             <p className="text-xs font-bold text-mute">{t('lab.editor.debrief')}</p>
             {stage.debrief.map((point, k) => (
-              <div key={k} className="flex items-end gap-2">
-                <div className="min-w-0 flex-1">
-                  <TextField label={t('lab.editor.pointN', { n: k + 1 })} value={point} onChange={(v) => patchPoint(i, k, v)} maxLength={LIMITS.point} dir="auto" />
-                </div>
+              <div key={k} className="flex flex-col gap-2">
+                <TextField label={t('lab.editor.pointN', { n: k + 1 })} value={point} onChange={(v) => patchPoint(i, k, v)} maxLength={LIMITS.point} dir="auto" />
                 <Button size="compact" variant="ghost" label={t('lab.editor.remove')} onClick={() => removePoint(i, k)} />
               </div>
             ))}
@@ -232,6 +375,67 @@ export function CaseEditor({ draft, onCancel, onSaved }: { draft: LabCase; onCan
       ))}
 
       <Button variant="ghost" icon={Plus} label={t('lab.editor.addStage')} onClick={addStage} disabled={c.stages.length >= LIMITS.stages} />
+
+      <StringListSection
+        title={t('lab.editor.debriefQuestions')}
+        items={c.debriefQuestions}
+        maxCount={LIMITS.debriefQuestions}
+        itemLabel={(k) => t('lab.editor.questionN', { n: k + 1 })}
+        addLabel={t('lab.editor.addQuestion')}
+        removeLabel={t('lab.editor.remove')}
+        onAdd={() => addListItem('debriefQuestions', LIMITS.debriefQuestions)}
+        onChange={(k, v) => patchListItem('debriefQuestions', k, v)}
+        onRemove={(k) => removeListItem('debriefQuestions', k)}
+      />
+
+      <Panel title={t('lab.editor.resources')}>
+        <div className="flex flex-col gap-2">
+          {c.resources.map((res, k) => (
+            <div key={res.id} className="flex flex-col gap-2 rounded-xl border border-line bg-panel2 p-2.5">
+              <TextField
+                label={t('lab.editor.resourceTitle')}
+                value={res.title}
+                onChange={(v) => patchResource(k, { title: v })}
+                maxLength={LIMITS.resourceTitle}
+                dir="auto"
+              />
+              <TextField
+                label={t('lab.editor.resourceSource')}
+                value={res.source}
+                onChange={(v) => patchResource(k, { source: v })}
+                maxLength={LIMITS.resourceSource}
+                dir="auto"
+              />
+              <TextField
+                label={t('lab.editor.resourceUrl')}
+                value={res.url}
+                onChange={(v) => patchResource(k, { url: v })}
+                placeholder={t('lab.editor.resourceUrlPlaceholder')}
+                maxLength={LIMITS.resourceUrl}
+                dir="ltr"
+                mono
+                error={urlError(res.url)}
+              />
+              <TextField
+                label={t('lab.editor.resourceNote')}
+                value={res.note}
+                onChange={(v) => patchResource(k, { note: v })}
+                maxLength={LIMITS.resourceNote}
+                dir="auto"
+              />
+              <Button size="compact" variant="ghost" label={t('lab.editor.remove')} onClick={() => removeResource(k)} />
+            </div>
+          ))}
+          <Button
+            size="compact"
+            variant="ghost"
+            icon={Plus}
+            label={t('lab.editor.addResource')}
+            onClick={addResource}
+            disabled={c.resources.length >= LIMITS.resources}
+          />
+        </div>
+      </Panel>
 
       <div className="grid grid-cols-2 gap-2">
         <Button variant="primary" label={t('lab.editor.save')} onClick={save} />

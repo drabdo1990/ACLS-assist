@@ -557,6 +557,7 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'lab.debrief.questions': 'أسئلة المناقشة', // draft — clinician review required
   'lab.debrief.resources': 'المصادر', // draft — clinician review required
   'lab.debrief.resourceLine': '- {title} ({source}) {url}', // draft — clinician review required
+  'lab.resource.needsInternet': 'يتطلب إنترنت', // draft — clinician review required
   'lab.title': 'مختبر المهارات', // draft — clinician review required
   'lab.close': 'إغلاق مختبر المهارات', // draft — clinician review required
   'lab.intro': 'تدريب بإشراف مدرّب. لا تُدخل أي معرّفات مرضى، ولا يؤثر هذا المختبر على نداء حقيقي.', // draft — clinician review required
@@ -584,8 +585,18 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'lab.rhythm.PEA': 'نشاط كهربائي بلا نبض', // draft — clinician review required
   'lab.rhythm.Asystole': 'توقف قلبي', // draft — clinician review required
   'lab.rhythm.Sinus': 'نظم جيبي', // draft — clinician review required
+  'lab.rhythm.SinusBrady': 'بطء قلب جيبي', // draft — clinician review required
+  'lab.rhythm.AVBlock': 'إحصار أذيني بطيني', // draft — clinician review required
+  'lab.rhythm.SVT': 'تسرع فوق بطيني', // draft — clinician review required
+  'lab.rhythm.AF': 'رجفان أذيني', // draft — clinician review required
+  'lab.rhythm.VTPulse': 'تسرع بطيني مع نبض', // draft — clinician review required
+  'lab.rhythm.SinusTach': 'تسرع جيبي', // draft — clinician review required
   'lab.rhythm.Other': 'أخرى', // draft — clinician review required
   'lab.rhythm.none': 'غير محدد', // draft — clinician review required
+  'lab.list.filter': 'تصفية حسب المسار', // draft — clinician review required
+  'lab.list.all': 'الكل', // draft — clinician review required
+  'lab.list.notReviewed': 'غير مراجَع', // draft — clinician review required
+  'lab.list.emptyCourse': 'لا توجد حالات في هذا المسار بعد.', // draft — clinician review required
   'lab.editor.newTitle': 'حالة جديدة', // draft — clinician review required
   'lab.editor.titleLabel': 'عنوان الحالة', // draft — clinician review required
   'lab.editor.course': 'المسار', // draft — clinician review required
@@ -593,6 +604,15 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'lab.editor.weight': 'الوزن (كغ)', // draft — clinician review required
   'lab.editor.weightHint': 'لمسار PALS فقط؛ اتركه فارغًا لعدم تعيين وزن افتراضي.', // draft — clinician review required
   'lab.editor.noIdentifiers': 'لا تُدخل أي معرّفات مرضى.', // draft — clinician review required
+  'lab.editor.reviewed': 'تمت المراجعة مقابل البروتوكول المحلي', // draft — clinician review required
+  'lab.editor.reviewedOff': 'لم تتم المراجعة بعد — اضغط للتأكيد', // draft — clinician review required
+  'lab.editor.reviewedOn': 'تمت المراجعة — اضغط للإلغاء', // draft — clinician review required
+  'lab.editor.objectives': 'أهداف التعلم', // draft — clinician review required
+  'lab.editor.objectiveN': 'الهدف {n}', // draft — clinician review required
+  'lab.editor.addObjective': 'إضافة هدف', // draft — clinician review required
+  'lab.editor.prebrief': 'قائمة التمهيد قبل المحاكاة', // draft — clinician review required
+  'lab.editor.prebriefN': 'بند التمهيد {n}', // draft — clinician review required
+  'lab.editor.addPrebrief': 'إضافة بند تمهيد', // draft — clinician review required
   'lab.editor.stages': 'المراحل', // draft — clinician review required
   'lab.editor.stageN': 'المرحلة {n}', // draft — clinician review required
   'lab.editor.cue': 'المثير', // draft — clinician review required
@@ -604,6 +624,9 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'lab.editor.vitalOther': 'أخرى', // draft — clinician review required
   'lab.editor.actions': 'الإجراءات المتوقعة', // draft — clinician review required
   'lab.editor.actionLabel': 'الإجراء', // draft — clinician review required
+  'lab.editor.actionKind': 'نوع الإجراء', // draft — clinician review required
+  'lab.editor.kindClinical': 'سريري', // draft — clinician review required
+  'lab.editor.kindTeam': 'فريق', // draft — clinician review required
   'lab.editor.critical': 'حرج', // draft — clinician review required
   'lab.editor.target': 'الهدف (ث)', // draft — clinician review required
   'lab.editor.debrief': 'نقاط المناقشة', // draft — clinician review required
@@ -611,13 +634,34 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'lab.editor.addStage': 'إضافة مرحلة', // draft — clinician review required
   'lab.editor.addAction': 'إضافة إجراء', // draft — clinician review required
   'lab.editor.addPoint': 'إضافة نقطة', // draft — clinician review required
+  'lab.editor.debriefQuestions': 'أسئلة المناقشة', // draft — clinician review required
+  'lab.editor.questionN': 'السؤال {n}', // draft — clinician review required
+  'lab.editor.addQuestion': 'إضافة سؤال', // draft — clinician review required
+  'lab.editor.resources': 'المصادر', // draft — clinician review required
+  'lab.editor.addResource': 'إضافة مصدر', // draft — clinician review required
+  'lab.editor.resourceTitle': 'العنوان', // draft — clinician review required
+  'lab.editor.resourceSource': 'الناشر', // draft — clinician review required
+  'lab.editor.resourceUrl': 'رابط HTTPS', // draft — clinician review required
+  'lab.editor.resourceUrlPlaceholder': 'https://…', // draft — clinician review required
+  'lab.editor.resourceUrlInvalid': 'أدخل رابط https:// صالحًا دون بيانات دخول أو مسافات.', // draft — clinician review required
+  'lab.editor.resourceNote': 'ملاحظة', // draft — clinician review required
   'lab.editor.up': 'أعلى', // draft — clinician review required
   'lab.editor.down': 'أسفل', // draft — clinician review required
   'lab.editor.remove': 'إزالة', // draft — clinician review required
   'lab.editor.save': 'حفظ الحالة', // draft — clinician review required
   'lab.editor.cancel': 'إلغاء', // draft — clinician review required
   'lab.editor.invalid': 'لم يتم الحفظ — تحقق من حدود الحالة والأرقام.', // draft — clinician review required
+  'lab.prebrief.heading': 'التمهيد قبل المحاكاة', // draft — clinician review required
+  'lab.prebrief.unreviewedWarn': 'لم تتم المراجعة مقابل البروتوكول المحلي — تحقق من جميع الخطوات قبل التشغيل.', // draft — clinician review required
+  'lab.prebrief.objectives': 'أهداف التعلم', // draft — clinician review required
+  'lab.prebrief.checklist': 'قائمة التمهيد قبل المحاكاة', // draft — clinician review required
+  'lab.prebrief.checklistHint': 'قائمة تحقق محلية اختيارية قبل بدء الساعة.', // draft — clinician review required
+  'lab.prebrief.tapToCheck': 'اضغط للتحقق', // draft — clinician review required
+  'lab.prebrief.checked': 'تم التحقق', // draft — clinician review required
+  'lab.prebrief.begin': 'بدء السيناريو', // draft — clinician review required
+  'lab.prebrief.back': 'رجوع', // draft — clinician review required
   'lab.runner.stageOf': 'المرحلة {n} من {total}', // draft — clinician review required
+  'lab.runner.teamHeading': 'الفريق', // draft — clinician review required
   'lab.runner.vital': '{label}: {value}', // draft — clinician review required
   'lab.runner.tapToMark': 'اضغط للتسجيل', // draft — clinician review required
   'lab.runner.doneAt': 'سُجّل {time}', // draft — clinician review required
