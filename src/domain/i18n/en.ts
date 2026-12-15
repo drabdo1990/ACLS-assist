@@ -565,6 +565,7 @@ const UI = {
   'lab.debrief.questions': 'Debrief questions',
   'lab.debrief.resources': 'Resources',
   'lab.debrief.resourceLine': '- {title} ({source}) {url}',
+  'lab.resource.needsInternet': 'Needs internet',
   'lab.title': 'Skills lab',
   'lab.close': 'Close skills lab',
   'lab.intro': 'Instructor-led practice. No patient identifiers, and nothing here touches a real code.',

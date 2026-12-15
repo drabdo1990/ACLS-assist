@@ -9,6 +9,7 @@ import type { MessageKey } from '../../domain/i18n/en';
 import { formatClock } from '../../domain/timing';
 import { caseFileName } from './domain/caseStore';
 import { buildDebrief, debriefText, type DebriefAction } from './domain/debrief';
+import { ResourceLinks } from './ResourceLinks';
 import { useLabStore } from './store';
 
 function actionLine(t: TFn, a: DebriefAction): string {
@@ -20,7 +21,7 @@ function actionLine(t: TFn, a: DebriefAction): string {
   return t('lab.debrief.actionDone', { time, label: a.label });
 }
 
-/** Post-run debrief: missed critical first, then every stage. Copy / download / close. */
+/** Post-run debrief: missed critical first, then every stage, questions and resources. */
 export function DebriefView() {
   const { t, lang } = useT();
   const run = useLabStore((s) => s.run);
@@ -44,6 +45,12 @@ export function DebriefView() {
     <div className="flex flex-col gap-3">
       <h3 className="text-xl font-bold text-ink">{t('lab.debrief.heading')}</h3>
 
+      {d.unreviewed ? (
+        <Banner tone="warn" role="status">
+          {t('lab.debrief.unreviewed')}
+        </Banner>
+      ) : null}
+
       <Panel>
         <p dir="auto" className="break-words text-lg font-bold text-ink">
           {d.title || t('lab.editor.newTitle')}
@@ -52,6 +59,18 @@ export function DebriefView() {
           {t('lab.debrief.summary', { course: t(`lab.course.${d.course}` as MessageKey), time: formatClock(d.totalSec * 1000) })}
         </p>
         <p className="mt-1 text-sm text-mute">{t('lab.debrief.counts', { ...d.counts })}</p>
+        {d.hasTeam ? (
+          <p className="mt-1 text-sm text-ink">
+            {t('lab.debrief.split', {
+              cDone: d.kinds.clinical.done,
+              cLate: d.kinds.clinical.late,
+              cMissed: d.kinds.clinical.missed,
+              tDone: d.kinds.team.done,
+              tLate: d.kinds.team.late,
+              tMissed: d.kinds.team.missed,
+            })}
+          </p>
+        ) : null}
       </Panel>
 
       {d.criticalMissed.length > 0 ? (
@@ -86,6 +105,24 @@ export function DebriefView() {
           ) : null}
         </Panel>
       ))}
+
+      {d.questions.length > 0 ? (
+        <Panel title={t('lab.debrief.questions')}>
+          <ul className="list-disc space-y-1.5 ps-5 text-sm text-ink">
+            {d.questions.map((question, i) => (
+              <li key={i} className="break-words">
+                <span dir="auto">{question}</span>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      ) : null}
+
+      {d.resources.length > 0 ? (
+        <Panel title={t('lab.debrief.resources')}>
+          <ResourceLinks resources={d.resources} />
+        </Panel>
+      ) : null}
 
       {copyState !== 'idle' ? (
         <Banner tone={copyState === 'copied' ? 'good' : 'crit'} role="status">

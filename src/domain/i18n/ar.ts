@@ -557,6 +557,7 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'lab.debrief.questions': 'أسئلة المناقشة', // draft — clinician review required
   'lab.debrief.resources': 'المصادر', // draft — clinician review required
   'lab.debrief.resourceLine': '- {title} ({source}) {url}', // draft — clinician review required
+  'lab.resource.needsInternet': 'يتطلب إنترنت', // draft — clinician review required
   'lab.title': 'مختبر المهارات', // draft — clinician review required
   'lab.close': 'إغلاق مختبر المهارات', // draft — clinician review required
   'lab.intro': 'تدريب بإشراف مدرّب. لا تُدخل أي معرّفات مرضى، ولا يؤثر هذا المختبر على نداء حقيقي.', // draft — clinician review required
