@@ -3,7 +3,7 @@ import { EN, type MessageKey } from '../../../domain/i18n/en';
 import { AR } from '../../../domain/i18n/ar';
 import { LAB_RHYTHMS, newCase, sanitizeCase } from './case';
 import { fromTemplate } from './caseStore';
-import { filterCases, isResourceUrlInvalid, isUnreviewed } from './caseView';
+import { dropBlankItems, filterCases, isResourceUrlInvalid, isUnreviewed } from './caseView';
 
 let n = 0;
 const id = () => `id${++n}`;
@@ -63,6 +63,14 @@ describe('filterCases', () => {
     expect(filterCases(all, 'BLS')).toEqual([bls]);
     expect(filterCases(all, 'ACLS')).toEqual([acls]);
     expect(filterCases(all, 'PALS')).toEqual([pals]);
+  });
+});
+
+describe('dropBlankItems', () => {
+  it('drops empty and whitespace-only rows and keeps non-blank text in order', () => {
+    const input = ['', '  ', 'First', '\t\n', 'Second'];
+    expect(dropBlankItems(input)).toEqual(['First', 'Second']);
+    expect(input).toEqual(['', '  ', 'First', '\t\n', 'Second']);
   });
 });
 

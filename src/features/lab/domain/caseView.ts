@@ -16,6 +16,11 @@ export function filterCases(cases: readonly LabCase[], filter: CourseFilter): La
   return cases.filter((c) => c.course === filter);
 }
 
+/** Drops blank list rows so the editor never saves empty objectives, prebrief items or questions. */
+export function dropBlankItems(items: readonly string[]): string[] {
+  return items.filter((item) => item.trim() !== '');
+}
+
 /** True when a resource row's URL fails the https-only link rule. */
 export function isResourceUrlInvalid(url: string): boolean {
   return safeHttpsUrl(url) === null;

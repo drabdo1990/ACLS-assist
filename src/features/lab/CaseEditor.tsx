@@ -19,7 +19,7 @@ import {
   type LabResource,
   type LabStage,
 } from './domain/case';
-import { isResourceUrlInvalid, isUnreviewed } from './domain/caseView';
+import { dropBlankItems, isResourceUrlInvalid, isUnreviewed } from './domain/caseView';
 import { useLabStore } from './store';
 
 const numOrNull = (v: string): number | null => {
@@ -54,10 +54,8 @@ function StringListSection({
     <Panel title={title}>
       <div className="flex flex-col gap-2">
         {items.map((item, k) => (
-          <div key={k} className="flex items-end gap-2">
-            <div className="min-w-0 flex-1">
-              <TextField label={itemLabel(k)} value={item} onChange={(v) => onChange(k, v)} maxLength={LIMITS.listItem} dir="auto" />
-            </div>
+          <div key={k} className="flex flex-col gap-2">
+            <TextField label={itemLabel(k)} value={item} onChange={(v) => onChange(k, v)} maxLength={LIMITS.listItem} dir="auto" />
             <Button size="compact" variant="ghost" label={removeLabel} onClick={() => onRemove(k)} />
           </div>
         ))}
@@ -173,11 +171,17 @@ export function CaseEditor({ draft, onCancel, onSaved }: { draft: LabCase; onCan
 
   const save = () => {
     setSaveAttempted(true);
-    if (c.resources.some((r) => isResourceUrlInvalid(r.url)) || !sanitizeCase(c)) {
+    const cleaned: LabCase = {
+      ...c,
+      objectives: dropBlankItems(c.objectives),
+      prebrief: dropBlankItems(c.prebrief),
+      debriefQuestions: dropBlankItems(c.debriefQuestions),
+    };
+    if (c.resources.some((r) => isResourceUrlInvalid(r.url)) || !sanitizeCase(cleaned)) {
       setError('invalid');
       return;
     }
-    if (!updateCase(c)) {
+    if (!updateCase(cleaned)) {
       setError('storage');
       return;
     }
@@ -354,10 +358,8 @@ export function CaseEditor({ draft, onCancel, onSaved }: { draft: LabCase; onCan
 
             <p className="text-xs font-bold text-mute">{t('lab.editor.debrief')}</p>
             {stage.debrief.map((point, k) => (
-              <div key={k} className="flex items-end gap-2">
-                <div className="min-w-0 flex-1">
-                  <TextField label={t('lab.editor.pointN', { n: k + 1 })} value={point} onChange={(v) => patchPoint(i, k, v)} maxLength={LIMITS.point} dir="auto" />
-                </div>
+              <div key={k} className="flex flex-col gap-2">
+                <TextField label={t('lab.editor.pointN', { n: k + 1 })} value={point} onChange={(v) => patchPoint(i, k, v)} maxLength={LIMITS.point} dir="auto" />
                 <Button size="compact" variant="ghost" label={t('lab.editor.remove')} onClick={() => removePoint(i, k)} />
               </div>
             ))}
