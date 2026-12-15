@@ -9,8 +9,8 @@ function threeStage(): LabCase {
   const c = newCase('ACLS', T, () => `rv${++n}`);
   c.title = 'Three stage';
   c.stages = [
-    { ...c.stages[0], id: 's1', cue: 'One', actions: [{ id: 'a', label: 'A', critical: true, targetSec: 30 }] },
-    { ...c.stages[0], id: 's2', cue: 'Two', actions: [{ id: 'b', label: 'B', critical: false, targetSec: null }] },
+    { ...c.stages[0], id: 's1', cue: 'One', actions: [{ id: 'a', label: 'A', critical: true, targetSec: 30, kind: 'clinical' }] },
+    { ...c.stages[0], id: 's2', cue: 'Two', actions: [{ id: 'b', label: 'B', critical: false, targetSec: null, kind: 'clinical' }] },
     { ...c.stages[0], id: 's3', cue: 'Three', actions: [] },
   ];
   return c;

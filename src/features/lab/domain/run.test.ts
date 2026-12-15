@@ -9,8 +9,8 @@ function twoStage(): LabCase {
   const c = newCase('ACLS', T, () => `s${++n}`);
   c.title = 'Two stage';
   c.stages = [
-    { ...c.stages[0], id: 'st1', cue: 'VF', actions: [{ id: 'shock', label: 'Shock', critical: true, targetSec: 60 }] },
-    { ...c.stages[0], id: 'st2', cue: 'ROSC', actions: [{ id: 'rosc', label: 'Declare ROSC', critical: false, targetSec: null }] },
+    { ...c.stages[0], id: 'st1', cue: 'VF', actions: [{ id: 'shock', label: 'Shock', critical: true, targetSec: 60, kind: 'clinical' }] },
+    { ...c.stages[0], id: 'st2', cue: 'ROSC', actions: [{ id: 'rosc', label: 'Declare ROSC', critical: false, targetSec: null, kind: 'clinical' }] },
   ];
   return c;
 }
@@ -60,5 +60,50 @@ describe('run storage', () => {
     kv.set(RUN_KEY, '{"bad":1}');
     expect(loadRun(kv)).toBeNull();
     expect(kv.get(RUN_KEY)).toBeNull();
+  });
+  it('loads a run saved with a v1 caseSnapshot and allows toggling actions', () => {
+    const kv = memoryKV();
+    const rawV1Run = {
+      caseSnapshot: {
+        id: 'legacy1',
+        version: 1,
+        title: 'Old VF',
+        course: 'ACLS',
+        stem: 'Ward arrest',
+        weightKg: null,
+        stages: [
+          {
+            id: 'st1',
+            cue: 'VF',
+            rhythm: 'VF',
+            rhythmText: '',
+            vitals: { hr: '0', bp: '0/0', spo2: '—', other: '' },
+            actions: [
+              { id: 'shock', label: 'Shock', critical: true, targetSec: 60 },
+              { id: 'epi', label: 'Epinephrine', critical: false, targetSec: 180 },
+            ],
+            debrief: [],
+          },
+        ],
+        updatedAt: T - 1000,
+      },
+      startedAt: T,
+      stageIndex: 0,
+      stageEnteredAt: [T],
+      done: { shock: T + 3000 },
+      endedAt: null,
+    };
+    kv.set(RUN_KEY, JSON.stringify(rawV1Run));
+
+    const loaded = loadRun(kv);
+    expect(loaded).not.toBeNull();
+    expect(loaded!.caseSnapshot.version).toBe(2);
+    expect(loaded!.caseSnapshot.templateId).toBeNull();
+    expect(loaded!.caseSnapshot.reviewedAt).toBeNull();
+    expect(loaded!.caseSnapshot.stages[0].actions.map((a) => a.kind)).toEqual(['clinical', 'clinical']);
+    expect(loaded!.done).toEqual({ shock: T + 3000 });
+
+    const next = toggleAction(loaded!, 'epi', T + 9000);
+    expect(next.done).toEqual({ shock: T + 3000, epi: T + 9000 });
   });
 });

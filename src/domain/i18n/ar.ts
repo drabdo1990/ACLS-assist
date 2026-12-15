@@ -542,7 +542,10 @@ export const AR: Readonly<Record<MessageKey, string>> = {
 
   // ---- Skills lab ----
   'lab.debrief.summary': '{course} · {time}', // draft — clinician review required
+  'lab.debrief.unreviewed': 'لم تتم المراجعة مقابل البروتوكول المحلي', // draft — clinician review required
   'lab.debrief.counts': 'منجز {done} · متأخر {late} · فائت {missed}', // draft — clinician review required
+  'lab.debrief.split':
+    'سريري: منجز {cDone} · متأخر {cLate} · فائت {cMissed} · فريق: منجز {tDone} · متأخر {tLate} · فائت {tMissed}', // draft — clinician review required
   'lab.debrief.missedCritical': 'إجراءات حرجة فائتة', // draft — clinician review required
   'lab.debrief.criticalLine': '- المرحلة {stage}: {label}', // draft — clinician review required
   'lab.debrief.stage': 'المرحلة {n} — {cue}', // draft — clinician review required
@@ -551,6 +554,9 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'lab.debrief.actionMissed': '- فائت: {label}', // draft — clinician review required
   'lab.debrief.points': 'نقاط المناقشة', // draft — clinician review required
   'lab.debrief.point': '- {point}', // draft — clinician review required
+  'lab.debrief.questions': 'أسئلة المناقشة', // draft — clinician review required
+  'lab.debrief.resources': 'المصادر', // draft — clinician review required
+  'lab.debrief.resourceLine': '- {title} ({source}) {url}', // draft — clinician review required
   'lab.title': 'مختبر المهارات', // draft — clinician review required
   'lab.close': 'إغلاق مختبر المهارات', // draft — clinician review required
   'lab.intro': 'تدريب بإشراف مدرّب. لا تُدخل أي معرّفات مرضى، ولا يؤثر هذا المختبر على نداء حقيقي.', // draft — clinician review required

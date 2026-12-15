@@ -550,7 +550,10 @@ const UI = {
 
   // ---- Skills lab ----
   'lab.debrief.summary': '{course} · {time}',
+  'lab.debrief.unreviewed': 'Not reviewed against local protocol',
   'lab.debrief.counts': 'Done {done} · Late {late} · Missed {missed}',
+  'lab.debrief.split':
+    'Clinical: Done {cDone} · Late {cLate} · Missed {cMissed} · Team: Done {tDone} · Late {tLate} · Missed {tMissed}',
   'lab.debrief.missedCritical': 'Missed critical',
   'lab.debrief.criticalLine': '- Stage {stage}: {label}',
   'lab.debrief.stage': 'Stage {n} — {cue}',
@@ -559,6 +562,9 @@ const UI = {
   'lab.debrief.actionMissed': '- missed: {label}',
   'lab.debrief.points': 'Debrief points',
   'lab.debrief.point': '- {point}',
+  'lab.debrief.questions': 'Debrief questions',
+  'lab.debrief.resources': 'Resources',
+  'lab.debrief.resourceLine': '- {title} ({source}) {url}',
   'lab.title': 'Skills lab',
   'lab.close': 'Close skills lab',
   'lab.intro': 'Instructor-led practice. No patient identifiers, and nothing here touches a real code.',

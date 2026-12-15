@@ -7,7 +7,7 @@ import type { StoreApi, UseBoundStore } from 'zustand';
 import { clockNow } from '../../shared/platform/clock';
 import { browserKV, type KV } from '../../shared/platform/kv';
 import { newCase, randomId, sanitizeCase, type Course, type LabCase, type MakeId } from './domain/case';
-import { importCaseJson, loadCases, saveCases, type ImportResult } from './domain/caseStore';
+import { fromTemplate, importCaseJson, loadCases, saveCases, type ImportResult } from './domain/caseStore';
 import { clearRun, endRun, loadRun, nextStage, prevStage, saveRun, startRun, toggleAction } from './domain/run';
 import type { LabRun } from './domain/run';
 
@@ -20,8 +20,10 @@ export interface LabState {
   importError: ImportError | null;
   /** Creates and persists an empty case; returns its id. */
   createCase(course: Course): string;
+  createFromTemplate(template: LabCase): string;
   /** Sanitizes first; false (and saveFailed) when invalid or not saved. */
   updateCase(c: LabCase): boolean;
+  setReviewed(id: string, on: boolean): boolean;
   duplicateCase(id: string): string | null;
   deleteCase(id: string): void;
   importFile(text: string): boolean;
@@ -59,6 +61,13 @@ export function createLabStore(
         return c.id;
       },
 
+      createFromTemplate: (template) => {
+        const c = fromTemplate(template, now(), makeId);
+        const next = [c, ...get().cases];
+        set({ cases: next, saveFailed: !persist(next) });
+        return c.id;
+      },
+
       updateCase: (c) => {
         const clean = sanitizeCase(c);
         if (!clean) {
@@ -71,10 +80,26 @@ export function createLabStore(
         return ok;
       },
 
+      setReviewed: (id, on) => {
+        const current = get().cases;
+        if (!current.some((x) => x.id === id)) return false;
+        const t = now();
+        const next = current.map((x) => (x.id === id ? { ...x, reviewedAt: on ? t : null, updatedAt: t } : x));
+        const ok = persist(next);
+        set({ cases: ok ? next : current, saveFailed: !ok });
+        return ok;
+      },
+
       duplicateCase: (id) => {
         const src = get().cases.find((c) => c.id === id);
         if (!src) return null;
-        const copy: LabCase = { ...clone(src), id: makeId(), updatedAt: now() };
+        const copy: LabCase = {
+          ...clone(src),
+          id: makeId(),
+          // Review never copies on template-derived cases so each copy is verified independently.
+          reviewedAt: src.templateId !== null ? null : src.reviewedAt,
+          updatedAt: now(),
+        };
         const next = [copy, ...get().cases];
         set({ cases: next, saveFailed: !persist(next) });
         return copy.id;
