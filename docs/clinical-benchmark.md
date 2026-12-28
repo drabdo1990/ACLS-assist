@@ -56,6 +56,18 @@ SHA lists **six H's** — Hypoxia, Hypovolaemia, Hypothermia, Hydrogen ion, Hype
 
 The cardiac-arrest algorithm (Algorithm 10.3) and post-resuscitation algorithm (Algorithm 11.1) are figures, so the step sequence in `domain/content/algorithm.ts` follows the manual's narrative (Ch. 10 "Cardiac Arrest Management": immediate defibrillation for VF/pVT with treatment based on the number of shocks; CPR plus medication for asystole/PEA) and the AHA algorithm it is aligned with. POCUS findings follow AHA/ERC.
 
+## Post-ROSC targets: both sources shown
+
+The checklist item text (and so the logged label) follows SHA ACLS 2024. Where the 2025 AHA Guidelines Part 11 (post-cardiac arrest care) give a different target, a display-only note under the item and the SBAR recommendation line show both values, each with its source.
+
+| Target | SHA ACLS 2024 | AHA 2025 (Part 11) | Code |
+|---|---|---|---|
+| SpO₂ | 92–98% | 90–98% | `POST_ROSC_BUNDLE` `airway` note; `sbar.rec.rosc1`; `hud.roscBanner.sub` |
+| Temperature control, unresponsive | 32–37.5 °C for 12–24 h | 32–37.5 °C for at least 36 h | `POST_ROSC_BUNDLE` `neuro` note; `sbar.rec.rosc3` |
+| MAP | ≥ 65 | ≥ 65 | unchanged |
+
+Pending instructor sign-off of the AHA values against the guideline text.
+
 ---
 
 # Part 2 — Pediatric PALS (SHA PALS Provider Course)

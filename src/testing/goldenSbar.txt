@@ -58,9 +58,9 @@ Not yet recorded:
   [ ] Transfer stable & transfer-ready to ICU / CCU; complete resuscitation record; debrief
 
 === RECOMMENDATIONS ===
-- Post-ROSC bundle: secure airway (ETT), SpO₂ 92–98%, avoid hyperventilation.
+- Post-ROSC bundle: secure airway (ETT), SpO₂ 92–98% (SHA ACLS 2024) / 90–98% (AHA 2025), avoid hyperventilation.
 - Hypotension: IV fluid up to 2 L, then dopamine 5–10 mcg/kg/min (or norepinephrine/epinephrine); MAP ≥ 65 mmHg.
-- 12-lead ECG — Cath Lab for STEMI; if unresponsive, temperature control 32–37.5 °C for 12–24 h.
+- 12-lead ECG — Cath Lab for STEMI; if unresponsive, temperature control 32–37.5 °C for 12–24 h (SHA ACLS 2024) / at least 36 h (AHA 2025).
 - Correct glucose > 10 mmol/L, electrolytes and acidosis; transfer to ICU/CCU; team debrief.
 
 === TIMELINE ===

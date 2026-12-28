@@ -252,9 +252,9 @@ const UI = {
   'sbar.postRosc.pending': 'Not yet recorded:',
   'sbar.postRosc.noneRecorded': '  (none recorded)',
   'sbar.postRosc.none': '  (none)',
-  'sbar.rec.rosc1': '- Post-ROSC bundle: secure airway (ETT), SpO₂ 92–98%, avoid hyperventilation.',
+  'sbar.rec.rosc1': '- Post-ROSC bundle: secure airway (ETT), SpO₂ 92–98% (SHA ACLS 2024) / 90–98% (AHA 2025), avoid hyperventilation.',
   'sbar.rec.rosc2': '- Hypotension: IV fluid up to 2 L, then dopamine 5–10 mcg/kg/min (or norepinephrine/epinephrine); MAP ≥ 65 mmHg.',
-  'sbar.rec.rosc3': '- 12-lead ECG — Cath Lab for STEMI; if unresponsive, temperature control 32–37.5 °C for 12–24 h.',
+  'sbar.rec.rosc3': '- 12-lead ECG — Cath Lab for STEMI; if unresponsive, temperature control 32–37.5 °C for 12–24 h (SHA ACLS 2024) / at least 36 h (AHA 2025).',
   'sbar.rec.rosc4': '- Correct glucose > 10 mmol/L, electrolytes and acidosis; transfer to ICU/CCU; team debrief.',
   'sbar.rec.terminated': '- Document time of termination / handover; family communication; team debrief.',
   'sbar.peds.situation': 'Pediatric in-hospital cardiac arrest — PALS (SHA).',
@@ -388,7 +388,7 @@ const UI = {
 
   // ---- HUD Screen & Master Clock ----
   'hud.roscBanner.title': 'Post-ROSC bundle',
-  'hud.roscBanner.sub': 'MAP ≥ 65 · SpO₂ 92–98% · 12-lead · TTM — open checklist',
+  'hud.roscBanner.sub': 'MAP ≥ 65 · SpO₂ 92–98% (SHA) / 90–98% (AHA) · 12-lead · TTM — open checklist',
   'hud.clock.status.standby': 'STANDBY',
   'hud.clock.status.active': 'ACTIVE ARREST',
   'hud.clock.status.paused': 'ACTIVE ARREST · PAUSED',
@@ -775,7 +775,8 @@ const UI = {
 type CauseKey = `cause.${CauseId}.${'label' | 'clue' | 'action'}`;
 type PocusKey = `pocus.${PocusId}.${'view' | 'label' | 'meaning'}`;
 type PostRoscKey = `postRosc.${PostRoscId}`;
-type ContentKey = CauseKey | PocusKey | PostRoscKey;
+type PostRoscNoteKey = 'postRosc.note.airway' | 'postRosc.note.neuro';
+type ContentKey = CauseKey | PocusKey | PostRoscKey | PostRoscNoteKey;
 
 export type MessageKey = keyof typeof UI | ContentKey;
 
@@ -791,7 +792,10 @@ function contentMessages(): Record<ContentKey, string> {
     out[`pocus.${p.id}.label`] = p.label;
     out[`pocus.${p.id}.meaning`] = p.meaning;
   }
-  for (const i of POST_ROSC_BUNDLE) out[`postRosc.${i.id}`] = i.text;
+  for (const i of POST_ROSC_BUNDLE) {
+    out[`postRosc.${i.id}`] = i.text;
+    if (i.note) out[`postRosc.note.${i.id}`] = i.note;
+  }
   return out as Record<ContentKey, string>;
 }
 

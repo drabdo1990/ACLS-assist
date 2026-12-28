@@ -48,7 +48,7 @@ describe('population-specific HUD text keys', () => {
   it('adult strings are unchanged', () => {
     expect(EN['app.title']).toBe('Adult ACLS Command');
     expect(EN['hud.grid.epi.flush']).toBe('IV/IO + 20 mL NS flush');
-    expect(EN['hud.roscBanner.sub']).toBe('MAP ≥ 65 · SpO₂ 92–98% · 12-lead · TTM — open checklist');
+    expect(EN['hud.roscBanner.sub']).toBe('MAP ≥ 65 · SpO₂ 92–98% (SHA) / 90–98% (AHA) · 12-lead · TTM — open checklist');
   });
 });
 

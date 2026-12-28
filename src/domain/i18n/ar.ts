@@ -242,9 +242,9 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'sbar.postRosc.pending': 'لم تُسجَّل بعد:', // draft — clinician review required
   'sbar.postRosc.noneRecorded': '  (لم يُسجَّل شيء)', // draft — clinician review required
   'sbar.postRosc.none': '  (لا يوجد)', // draft — clinician review required
-  'sbar.rec.rosc1': '- حزمة ما بعد ROSC: تأمين مجرى الهواء (ETT)، SpO₂ 92–98%، تجنب فرط التهوية.', // draft — clinician review required
+  'sbar.rec.rosc1': '- حزمة ما بعد ROSC: تأمين مجرى الهواء (ETT)، SpO₂ 92–98% (SHA ACLS 2024) / 90–98% (AHA 2025)، تجنب فرط التهوية.', // draft — clinician review required
   'sbar.rec.rosc2': '- انخفاض الضغط: سوائل IV حتى 2 L، ثم dopamine 5–10 mcg/kg/min (أو norepinephrine/epinephrine)؛ الهدف MAP ≥ 65 mmHg.', // draft — clinician review required
-  'sbar.rec.rosc3': '- تخطيط قلب 12-lead — مختبر القسطرة عند STEMI؛ في حال عدم الاستجابة، ضبط الحرارة 32–37.5 °C لمدة 12–24 h.', // draft — clinician review required
+  'sbar.rec.rosc3': '- تخطيط قلب 12-lead — مختبر القسطرة عند STEMI؛ في حال عدم الاستجابة، ضبط الحرارة 32–37.5 °C لمدة 12–24 h (SHA ACLS 2024) / 36 h على الأقل (AHA 2025).', // draft — clinician review required
   'sbar.rec.rosc4': '- تصحيح الغلوكوز > 10 mmol/L، الشوارد والحماض؛ النقل إلى ICU/CCU؛ جلسة استخلاص الفريق (debrief).', // draft — clinician review required
   'sbar.rec.terminated': '- توثيق وقت إنهاء الإنعاش / التسليم؛ التواصل مع العائلة؛ جلسة استخلاص الفريق (debrief).', // draft — clinician review required
   'sbar.peds.situation': 'توقف قلبي داخل المستشفى لدى طفل — وفق بروتوكول PALS (SHA).', // draft — clinician review required
@@ -379,7 +379,7 @@ export const AR: Readonly<Record<MessageKey, string>> = {
 
   // ---- HUD Screen & Master Clock ----
   'hud.roscBanner.title': 'حزمة رعاية ما بعد ROSC', // draft — clinician review required
-  'hud.roscBanner.sub': 'MAP ≥ 65 · SpO₂ 92–98% · تخطيط 12-lead · TTM — فتح القائمة', // draft — clinician review required
+  'hud.roscBanner.sub': 'MAP ≥ 65 · SpO₂ 92–98% (SHA) / 90–98% (AHA) · تخطيط 12-lead · TTM — فتح القائمة', // draft — clinician review required
   'hud.clock.status.standby': 'جاهزية', // draft — clinician review required
   'hud.clock.status.active': 'توقف قلبي نشط', // draft — clinician review required
   'hud.clock.status.paused': 'توقف قلبي نشط · موقوف مؤقتاً', // draft — clinician review required
@@ -825,6 +825,9 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   // ---- Post-ROSC bundle ----
   'postRosc.airway':
     'تحسين التهوية والأكسجة — ETT إن لم يوضع بعد؛ SpO₂ 92–98%؛ تجنب فرط التهوية', // draft — clinician review required
+  'postRosc.note.airway': 'SpO₂ 92–98% (SHA ACLS 2024) · 90–98% (AHA 2025)', // draft — clinician review required
+  'postRosc.note.neuro':
+    'ضبط الحرارة 32–37.5 °C لمدة 12–24 h (SHA ACLS 2024) · 36 h على الأقل (AHA 2025)', // draft — clinician review required
   'postRosc.bp':
     'انخفاض الضغط (SBP < 90): سوائل IV حتى 2 L، ثم Dopamine 5–10 mcg/kg/min (أو تسريب norepinephrine / epinephrine)؛ الهدف MAP ≥ 65', // draft — clinician review required
   'postRosc.ecg': 'تخطيط قلب 12-lead — STEMI ← مختبر القسطرة؛ يحدد ICU أو CCU', // draft — clinician review required
