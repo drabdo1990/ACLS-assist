@@ -40,18 +40,32 @@ const round2 = (v: number) => Math.round(v * 100) / 100;
 
 export type PediatricPostRoscId = 'spo2' | 'co2' | 'bp' | 'temp' | 'glucose' | 'ecg' | 'seizure' | 'picu';
 
+/**
+ * `text` is the logged label (`Post-ROSC: <text>`): never reword it. `note` is display-only and
+ * names the 2025 AHA Guidelines Part 8 (pediatric advanced life support) beside the SHA PALS text.
+ */
 export const PEDIATRIC_POST_ROSC_BUNDLE: ChecklistItem<PediatricPostRoscId>[] = [
-  { id: 'spo2', text: 'SpO₂ 94–99% — avoid hyperoxia', critical: true },
-  { id: 'co2', text: 'Normal CO₂ — check capnography / blood gas', critical: true },
+  { id: 'spo2', text: 'SpO₂ 94–99% — avoid hyperoxia', critical: true, note: 'Same target in AHA 2025 Part 8' },
+  {
+    id: 'co2',
+    text: 'Normal CO₂ — check capnography / blood gas',
+    critical: true,
+    note: 'Same target in AHA 2025 Part 8',
+  },
   {
     id: 'bp',
     text: 'Avoid hypotension — SBP < 60 neonate, < 70 infant, < 70 + 2 × age (yr) child, < 90 adolescent — fluids or vasoactives per local protocol',
     critical: true,
+    note: 'AHA 2025 Part 8: keep systolic and mean pressure above the 10th percentile for age',
   },
-  { id: 'temp', text: 'Treat fever; temperature control per local protocol' },
+  {
+    id: 'temp',
+    text: 'Treat fever; temperature control per local protocol',
+    note: 'AHA 2025 Part 8: continuous central temperature; avoid above 37.5 °C; TTM 36–37.5 °C for 5 days, or 32–34 °C first',
+  },
   { id: 'glucose', text: 'Check glucose and correct it' },
   { id: 'ecg', text: '12-lead ECG / echo as indicated' },
-  { id: 'seizure', text: 'Monitor and treat seizures' },
+  { id: 'seizure', text: 'Monitor and treat seizures', note: 'Same recommendation in AHA 2025 Part 8' },
   { id: 'picu', text: 'Transfer to PICU; complete the record; team debrief' },
 ];
 

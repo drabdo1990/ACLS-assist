@@ -18,6 +18,7 @@ export interface ChecklistItemLike {
   id: string;
   text: string;
   critical?: boolean;
+  note?: string;
 }
 
 /**
@@ -97,10 +98,17 @@ export function Checklist({
               >
                 {on ? <Check className="h-4 w-4" strokeWidth={3} /> : Icon ? <Icon className="h-4 w-4 text-mute" /> : null}
               </span>
-              <span
-                className={`text-sm leading-tight ${on ? 'text-good' : item.critical ? 'font-bold text-ink' : 'text-ink'}`}
-              >
-                {itemLabel}
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span
+                  className={`text-sm leading-tight ${on ? 'text-good' : item.critical ? 'font-bold text-ink' : 'text-ink'}`}
+                >
+                  {itemLabel}
+                </span>
+                {item.note && itemKeyPrefix ? (
+                  <span className="text-xs leading-tight text-mute">
+                    {t(`${itemKeyPrefix}.note.${item.id}` as MessageKey)}
+                  </span>
+                ) : null}
               </span>
             </button>
           </li>

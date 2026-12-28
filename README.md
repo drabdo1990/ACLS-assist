@@ -69,7 +69,8 @@ Blue teams, Emergency Departments, ICUs, and rapid-response resuscitation leader
 - **Post-ROSC bundle** — opens automatically when ROSC is declared: ETT if not placed,
   SpO₂ 92–98 %, hypotension → IV fluid up to 2 L then dopamine 5–10 mcg/kg/min, 12-lead ECG →
   Cath Lab, temperature control 32–37.5 °C for 12–24 h if unresponsive, glucose > 10 mmol/L
-  corrected.
+  corrected. Where the 2025 AHA Guidelines differ (SpO₂ 90–98 %, temperature control for at least
+  36 h), both values are shown, each labelled with its source.
 
 ### 3. Timestamped log & SBAR export
 - Filterable timeline of every action with elapsed `[MM:SS]` and wall-clock time.
