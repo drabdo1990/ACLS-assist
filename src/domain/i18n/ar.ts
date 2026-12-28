@@ -169,6 +169,12 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'pPostRosc.ecg': 'تخطيط قلب 12-lead / إيكو حسب الحاجة', // draft — clinician review required
   'pPostRosc.seizure': 'مراقبة التشنجات ومعالجتها', // draft — clinician review required
   'pPostRosc.picu': 'النقل إلى العناية المركزة للأطفال (PICU)؛ إكمال السجل؛ مناقشة الفريق (debrief)', // draft — clinician review required
+  'pPostRosc.note.spo2': 'الهدف نفسه في AHA 2025 Part 8', // draft — clinician review required
+  'pPostRosc.note.co2': 'الهدف نفسه في AHA 2025 Part 8', // draft — clinician review required
+  'pPostRosc.note.bp': 'AHA 2025 Part 8: إبقاء الضغط الانقباضي والمتوسط فوق المئين العاشر للعمر', // draft — clinician review required
+  'pPostRosc.note.temp':
+    'AHA 2025 Part 8: قياس مستمر للحرارة المركزية؛ تجنب ما فوق 37.5 °C؛ TTM بين 36 و37.5 °C لمدة 5 أيام، أو 32–34 °C أولاً', // draft — clinician review required
+  'pPostRosc.note.seizure': 'التوصية نفسها في AHA 2025 Part 8', // draft — clinician review required
 
   // ---- Algorithm (prompts and steps) ----
   'algo.title.none': 'اختيار مسار النظم', // draft — clinician review required

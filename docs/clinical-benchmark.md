@@ -131,3 +131,17 @@ SHA PALS lists:
 | `ecg`: 12-lead ECG / echo as indicated | Module 4, Ch. 6 Table 4.6.3 (p. 105) & Module 1 Table 1.3 (p. 19) |
 | `seizure`: Monitor and treat seizures | Module 4, Ch. 6 "Disability" & Tables 4.6.1 / 4.6.3 (pp. 104–105): EEG monitoring and anticonvulsants |
 | `picu`: Transfer to PICU; complete the record; team debrief | Module 1 "Practicing and Debriefing" (pp. 20–21) & Module 4 Ch. 6 (pp. 102–105) |
+
+### AHA 2025 Part 8 beside the SHA PALS text
+
+The item text (and so the logged label) follows SHA PALS. A display-only note under the item names the 2025 AHA Guidelines Part 8 where it speaks to the same target. The SHA blood pressure thresholds stay in the item text; the AHA note gives no threshold number.
+
+| Item | SHA PALS (item text) | AHA 2025 Part 8 (note) |
+|---|---|---|
+| `spo2` | 94–99% | Same target |
+| `co2` | Normal CO₂ | Same target |
+| `bp` | SBP thresholds by age (see above) | Keep systolic and mean pressure above the 10th percentile for age |
+| `temp` | Treat fever; control per local protocol | Continuous central temperature; avoid above 37.5 °C; TTM 36–37.5 °C for 5 days, or 32–34 °C first |
+| `seizure` | Monitor and treat | Same recommendation |
+
+Pending instructor sign-off of the AHA wording against the guideline text. The pediatric banner and SBAR recommendation lines are unchanged, because the SHA text gives no value that the AHA text contradicts.

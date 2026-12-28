@@ -181,6 +181,11 @@ const UI = {
   'pPostRosc.ecg': '12-lead ECG / echo as indicated',
   'pPostRosc.seizure': 'Monitor and treat seizures',
   'pPostRosc.picu': 'Transfer to PICU; complete the record; team debrief',
+  'pPostRosc.note.spo2': 'Same target in AHA 2025 Part 8',
+  'pPostRosc.note.co2': 'Same target in AHA 2025 Part 8',
+  'pPostRosc.note.bp': 'AHA 2025 Part 8: keep systolic and mean pressure above the 10th percentile for age',
+  'pPostRosc.note.temp': 'AHA 2025 Part 8: continuous central temperature; avoid above 37.5 °C; TTM 36–37.5 °C for 5 days, or 32–34 °C first',
+  'pPostRosc.note.seizure': 'Same recommendation in AHA 2025 Part 8',
 
   // ---- Algorithm (prompts and steps) ----
   'algo.title.none': 'Select rhythm branch',
