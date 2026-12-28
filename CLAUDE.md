@@ -16,6 +16,7 @@ one check; report failures verbatim instead of re-reading passing output.
 | `npm run build` | production build |
 | `npm run build:apps-script` | regenerate `admin/apps-script/Code.gs` |
 | `python -m pytest analytics -q` | Python analytics tests in `analytics/` |
+| `npm run e2e` | Playwright browser tests in `e2e/` against the production build (375×812); run for UI changes, not part of "Done" |
 
 Commit on the task branch; don't push unless asked.
 
