@@ -564,6 +564,15 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'lab.debrief.resources': 'المصادر', // draft — clinician review required
   'lab.debrief.resourceLine': '- {title} ({source}) {url}', // draft — clinician review required
   'lab.resource.needsInternet': 'يتطلب إنترنت', // draft — clinician review required
+  'lab.guide.bls.assess1': 'على مانيكان بتغذية راجعة، سجّل جودة الضغطات والتوقفات واستخدام جهاز AED التدريبي.', // draft — clinician review required
+  'lab.guide.bls.assess2': 'قيّم تقنية الرضيع بشكل منفصل عن الطفل والبالغ. أزالت إرشادات AHA 2025 لإنعاش الأطفال الأساسي الضغط بإصبعين للرضيع؛ الخيارات هي تقنية الإبهامين الملتفين أو كعب اليد الواحدة.', // draft — clinician review required
+  'lab.guide.acls.assess1': 'شغّل حالتين متباينتين: VF/pVT وPEA/asystole.', // draft — clinician review required
+  'lab.guide.acls.assess2': 'في المناقشة، راجع قرار الصدمة أو عدمها، والتوقفات في الضغطات، وتوزيع الأدوار، والتواصل ذي الحلقة المغلقة.', // draft — clinician review required
+  'lab.guide.pals.assess1': 'ابدأ بضيق تنفس يتفاقم، ثم شغّل حالة توقف قلب منفصلة.', // draft — clinician review required
+  'lab.guide.pals.assess2': 'راجع التعرف على التدهور، وطلب المساعدة، وقول وزن الطفل ووحدات الجرعة بصوت عالٍ.', // draft — clinician review required
+  'lab.guide.run.before': 'قبل: عرّف الفريق بالمعدات وبأدوارهم.', // draft — clinician review required
+  'lab.guide.run.during': 'أثناء: يسجّل مراقب سلوكيات محددة.', // draft — clinician review required
+  'lab.guide.run.after': 'بعد: اسأل الفريق عمّا لاحظه، ولماذا اتخذ كل قرار، وما الذي سيغيّره في المرة القادمة.', // draft — clinician review required
   'lab.title': 'مختبر المهارات', // draft — clinician review required
   'lab.close': 'إغلاق مختبر المهارات', // draft — clinician review required
   'lab.intro': 'تدريب بإشراف مدرّب. لا تُدخل أي معرّفات مرضى، ولا يؤثر هذا المختبر على نداء حقيقي.', // draft — clinician review required
