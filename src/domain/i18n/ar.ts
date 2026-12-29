@@ -564,6 +564,14 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'lab.debrief.resources': 'المصادر', // draft — clinician review required
   'lab.debrief.resourceLine': '- {title} ({source}) {url}', // draft — clinician review required
   'lab.resource.needsInternet': 'يتطلب إنترنت', // draft — clinician review required
+  'lab.guide.button': 'دليل المسار', // draft — clinician review required
+  'lab.guide.title': 'دليل مسار {course}', // draft — clinician review required
+  'lab.guide.back': 'رجوع', // draft — clinician review required
+  'lab.guide.assess': 'ما الذي يُقيَّم', // draft — clinician review required
+  'lab.guide.run': 'كيفية إدارة المعمل', // draft — clinician review required
+  'lab.guide.references': 'مراجع الإرشادات', // draft — clinician review required
+  'lab.guide.videos': 'مقاطع الفيديو', // draft — clinician review required
+  'lab.guide.checked': 'تم فحص الروابط {date}', // draft — clinician review required
   'lab.guide.bls.assess1': 'على مانيكان بتغذية راجعة، سجّل جودة الضغطات والتوقفات واستخدام جهاز AED التدريبي.', // draft — clinician review required
   'lab.guide.bls.assess2': 'قيّم تقنية الرضيع بشكل منفصل عن الطفل والبالغ. أزالت إرشادات AHA 2025 لإنعاش الأطفال الأساسي الضغط بإصبعين للرضيع؛ الخيارات هي تقنية الإبهامين الملتفين أو كعب اليد الواحدة.', // draft — clinician review required
   'lab.guide.acls.assess1': 'شغّل حالتين متباينتين: VF/pVT وPEA/asystole.', // draft — clinician review required

@@ -18,10 +18,12 @@ export function CaseList({
   onNew,
   onEdit,
   onRun,
+  onGuide,
 }: {
   onNew: (course: Course) => void;
   onEdit: (id: string) => void;
   onRun: (id: string) => void;
+  onGuide: (course: Course) => void;
 }) {
   const { t } = useT();
   const cases = useLabStore((s) => s.cases);
@@ -72,6 +74,19 @@ export function CaseList({
             </Chip>
           ))}
         </div>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2">
+        {COURSES.map((c) => (
+          <Button
+            key={c}
+            size="compact"
+            variant="ghost"
+            label={t('lab.guide.button')}
+            sub={t(`lab.course.${c}` as MessageKey)}
+            onClick={() => onGuide(c)}
+          />
+        ))}
       </div>
 
       <div className="grid grid-cols-2 gap-2">
