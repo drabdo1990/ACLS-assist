@@ -8,7 +8,8 @@ import { Panel } from '../../shared/ui/Panel';
 import { useT } from '../../shared/ui/useT';
 import { downloadText } from '../../shared/platform/download';
 import type { MessageKey } from '../../domain/i18n/en';
-import { COURSES, type Course } from './domain/case';
+import { COURSES, type Course, type LabCase } from './domain/case';
+import { STARTER_CASES } from './content/starterCases';
 import { caseFileName, exportCaseJson } from './domain/caseStore';
 import { filterCases, isUnreviewed, type CourseFilter } from './domain/caseView';
 import { useLabStore } from './store';
@@ -19,11 +20,13 @@ export function CaseList({
   onEdit,
   onRun,
   onGuide,
+  onFromTemplate,
 }: {
   onNew: (course: Course) => void;
   onEdit: (id: string) => void;
   onRun: (id: string) => void;
   onGuide: (course: Course) => void;
+  onFromTemplate: (template: LabCase) => void;
 }) {
   const { t } = useT();
   const cases = useLabStore((s) => s.cases);
@@ -33,11 +36,13 @@ export function CaseList({
   const importError = useLabStore((s) => s.importError);
   const saveFailed = useLabStore((s) => s.saveFailed);
   const [filter, setFilter] = useState<CourseFilter>('ALL');
+  const [picking, setPicking] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const importMessage = importError ? t(`lab.importErrors.${importError}` as MessageKey) : null;
   const visibleCases = filterCases(cases, filter);
   const newCourse: Course = filter === 'ALL' ? 'ACLS' : filter;
+  const starters = STARTER_CASES.filter((s) => filter === 'ALL' || s.course === filter);
 
   return (
     <div className="flex flex-col gap-3">
@@ -93,6 +98,33 @@ export function CaseList({
         <Button variant="primary" icon={Plus} label={t('lab.newCase')} sub={t('lab.newHint')} onClick={() => onNew(newCourse)} />
         <Button variant="ghost" icon={Upload} label={t('lab.import')} onClick={() => fileRef.current?.click()} />
       </div>
+      <Button variant="ghost" label={t('lab.starter.button')} pressed={picking} onClick={() => setPicking((p) => !p)} />
+      {picking ? (
+        <Panel title={t('lab.starter.heading')}>
+          <p className="mb-2 text-xs text-mute">{t('lab.starter.hint')}</p>
+          {starters.length === 0 ? <p className="text-sm text-mute">{t('lab.starter.empty')}</p> : null}
+          <div className="flex flex-col gap-2">
+            {starters.map((s) => (
+              <div key={s.id} className="flex flex-col gap-2 rounded-2xl border border-line bg-panel2 p-3">
+                <p dir="auto" className="break-words text-base font-bold text-ink">
+                  {s.title}
+                </p>
+                <p className="text-[11px] text-mute">
+                  {t(`lab.course.${s.course}` as MessageKey)} · {t('lab.stagesCount', { n: s.stages.length })}
+                </p>
+                <Button
+                  variant="primary"
+                  label={t('lab.starter.use')}
+                  onClick={() => {
+                    setPicking(false);
+                    onFromTemplate(s);
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        </Panel>
+      ) : null}
       <input
         ref={fileRef}
         type="file"

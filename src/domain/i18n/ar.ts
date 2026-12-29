@@ -564,6 +564,12 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'lab.debrief.resources': 'المصادر', // draft — clinician review required
   'lab.debrief.resourceLine': '- {title} ({source}) {url}', // draft — clinician review required
   'lab.resource.needsInternet': 'يتطلب إنترنت', // draft — clinician review required
+  'lab.starter.button': 'حالة جديدة من نموذج جاهز', // draft — clinician review required
+  'lab.starter.heading': 'الحالات الجاهزة', // draft — clinician review required
+  'lab.starter.hint': 'تُفتح النسخة في المحرر وعليها علامة «لم تُراجع». راجع كل خطوة مع بروتوكولك المحلي.', // draft — clinician review required
+  'lab.starter.use': 'استخدم هذه الحالة', // draft — clinician review required
+  'lab.starter.empty': 'لا توجد حالات جاهزة لهذا المسار بعد.', // draft — clinician review required
+  'lab.starter.close': 'إغلاق', // draft — clinician review required
   'lab.guide.button': 'دليل المسار', // draft — clinician review required
   'lab.guide.title': 'دليل مسار {course}', // draft — clinician review required
   'lab.guide.back': 'رجوع', // draft — clinician review required

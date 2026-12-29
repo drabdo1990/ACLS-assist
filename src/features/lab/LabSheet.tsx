@@ -18,6 +18,7 @@ export function LabSheet({ open, onClose }: { open: boolean; onClose: () => void
   const [preparing, setPreparing] = useState<string | null>(null);
   const [guide, setGuide] = useState<Course | null>(null);
   const createCase = useLabStore((s) => s.createCase);
+  const createFromTemplate = useLabStore((s) => s.createFromTemplate);
   const start = useLabStore((s) => s.start);
   const cases = useLabStore((s) => s.cases);
   const run = useLabStore((s) => s.run);
@@ -33,6 +34,12 @@ export function LabSheet({ open, onClose }: { open: boolean; onClose: () => void
     const id = createCase(course);
     const created = useLabStore.getState().cases.find((c) => c.id === id);
     if (created) setEditing(created);
+  };
+
+  const fromTemplate = (template: LabCase) => {
+    const id = createFromTemplate(template);
+    const created = useLabStore.getState().cases.find((c) => c.id === id);
+    if (created) setEditing(JSON.parse(JSON.stringify(created)) as LabCase);
   };
 
   const edit = (id: string) => {
@@ -80,7 +87,7 @@ export function LabSheet({ open, onClose }: { open: boolean; onClose: () => void
         ) : (
           <>
             <p className="mb-3 text-xs leading-snug text-mute">{t('lab.intro')}</p>
-            <CaseList onNew={create} onEdit={edit} onRun={handleRun} onGuide={setGuide} />
+            <CaseList onNew={create} onEdit={edit} onRun={handleRun} onGuide={setGuide} onFromTemplate={fromTemplate} />
           </>
         )}
       </div>
