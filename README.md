@@ -86,15 +86,30 @@ The Skills lab is an instructor-led training console for BLS, ACLS and PALS mega
 separate from a real code: it uses its own storage keys and never reads or writes the code
 session, history or upload.
 
-- The instructor writes the cases. The app ships no scenarios. Case text is the instructor's
-  standard; the debrief judges nothing clinically.
-- A case has a course, a stem, an optional PALS weight and one or more stages. Each stage has a
-  cue, a rhythm, vitals, expected actions (label, critical, optional target seconds) and debrief
-  points.
-- Run: step through the stages and tick what happened. The debrief lists done, late and missed
-  actions with missed critical actions first; copy it or download a `.txt`.
+- The instructor's text is the standard. The app judges nothing clinically; the debrief reports
+  what was ticked.
+- A case has a course, a stem, an optional PALS weight, objectives, prebrief items, one or more
+  stages, debrief questions and resource links. Each stage has a cue, a rhythm, vitals, expected
+  actions and debrief points. An action is clinical or team (for example, closed-loop
+  communication), has a critical flag and an optional target time in seconds.
+- **Starter cases.** The app bundles eight cases as templates: VF/pVT, PEA, unstable
+  bradycardia, tachycardia, first hour after ROSC, hypovolaemic shock, respiratory distress to
+  arrest, and adult and infant BLS. **New from starter case** opens an editable copy marked
+  **Not reviewed**. Running it shows a warning and the debrief says so, until the instructor
+  ticks **Reviewed against local protocol**. The template itself never changes. Starter case text
+  has no doses, energies, intervals, pressures or saturations: take those from your local protocol.
+- **Track guides.** Each course has a read-only guide: what to assess, how to run the lab,
+  guideline references (AHA 2025 and the Saudi Heart Association courses) and teaching videos.
+  Links open in a new tab and need internet. The guides were last checked on 11 Dec 2026; the
+  videos are external pages and may change.
+- Run: an optional prebrief checklist comes first, then the run clock starts on **Begin**. Step
+  through the stages and tick what happened. The debrief splits clinical and team actions, lists
+  done, late and missed actions with missed critical actions first, then the case's debrief
+  questions and resource links. Copy it or download a `.txt`.
 - Cases and the active run stay on this device (`resuscode.lab.cases.v1`,
-  `resuscode.lab.run.v1`). Cases export and import as `.json`.
+  `resuscode.lab.run.v1`). Cases export and import as `.json`. Case files are now version 2: an
+  older copy of the app rejects a version 2 file as the wrong format, while version 1 files and
+  saved version 1 cases still open in this one.
 - The Skills lab button appears only on the idle HUD. Do not enter patient identifiers.
 
 ---
