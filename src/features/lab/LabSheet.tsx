@@ -6,6 +6,7 @@ import { CaseList } from './CaseList';
 import { DebriefView } from './DebriefView';
 import { Prebrief } from './Prebrief';
 import { Runner } from './Runner';
+import { TrackGuide } from './TrackGuide';
 import type { Course, LabCase } from './domain/case';
 import { isUnreviewed } from './domain/caseView';
 import { useLabStore } from './store';
@@ -15,6 +16,7 @@ export function LabSheet({ open, onClose }: { open: boolean; onClose: () => void
   const { t } = useT();
   const [editing, setEditing] = useState<LabCase | null>(null);
   const [preparing, setPreparing] = useState<string | null>(null);
+  const [guide, setGuide] = useState<Course | null>(null);
   const createCase = useLabStore((s) => s.createCase);
   const start = useLabStore((s) => s.start);
   const cases = useLabStore((s) => s.cases);
@@ -23,6 +25,7 @@ export function LabSheet({ open, onClose }: { open: boolean; onClose: () => void
   const close = () => {
     setEditing(null);
     setPreparing(null);
+    setGuide(null);
     onClose();
   };
 
@@ -72,10 +75,12 @@ export function LabSheet({ open, onClose }: { open: boolean; onClose: () => void
               start(id);
             }}
           />
+        ) : guide ? (
+          <TrackGuide course={guide} onBack={() => setGuide(null)} />
         ) : (
           <>
             <p className="mb-3 text-xs leading-snug text-mute">{t('lab.intro')}</p>
-            <CaseList onNew={create} onEdit={edit} onRun={handleRun} />
+            <CaseList onNew={create} onEdit={edit} onRun={handleRun} onGuide={setGuide} />
           </>
         )}
       </div>

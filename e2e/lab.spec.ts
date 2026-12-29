@@ -66,3 +66,26 @@ test('prebrief shows first, nothing is stored until Begin, then team actions app
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test('each course has a read-only track guide with labelled external links, and Back returns to the list', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Skills lab/i }).click();
+
+  for (const course of ['BLS', 'ACLS', 'PALS']) {
+    await page.getByRole('button', { name: new RegExp(`Track guide\\s*${course}`) }).click();
+    await expect(page.getByRole('heading', { name: `${course} track guide` })).toBeVisible();
+    await expect(page.getByText('Links checked 11 Dec 2026')).toBeVisible();
+
+    // Every link opens in a new tab, safely, and says it needs internet.
+    const links = page.locator('a[target="_blank"]');
+    expect(await links.count()).toBeGreaterThan(3);
+    for (const rel of await links.evaluateAll((els) => els.map((e) => e.getAttribute('rel')))) {
+      expect(rel).toBe('noopener noreferrer');
+    }
+    await expect(page.getByText('Needs internet').first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeVisible();
+  }
+});
