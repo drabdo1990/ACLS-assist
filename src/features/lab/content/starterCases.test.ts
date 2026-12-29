@@ -35,6 +35,32 @@ describe('starter cases', () => {
     expect(STARTER_CASES.map((c) => c.title)).toEqual(expect.arrayContaining(['VF/pVT to ROSC', 'PEA to ROSC']));
   });
 
+  it('ship the ACLS rhythm and post-ROSC cases with the rhythms the spec names', () => {
+    const by = (title: string) => STARTER_CASES.find((c) => c.title === title);
+    const rhythms = (title: string) => new Set(by(title)?.stages.map((s) => s.rhythm));
+    expect(by('Unstable bradycardia')?.course).toBe('ACLS');
+    expect(by('Tachycardia')?.course).toBe('ACLS');
+    expect(by('First hour after ROSC')?.course).toBe('ACLS');
+    expect(rhythms('Unstable bradycardia')).toContain('SinusBrady');
+    expect(rhythms('Tachycardia').has('SVT') && rhythms('Tachycardia').has('VTPulse')).toBe(true);
+    expect(rhythms('First hour after ROSC')).toContain('Sinus');
+  });
+
+  it('the post-ROSC case points to the local protocol or the app checklist, with no targets', () => {
+    const c = STARTER_CASES.find((x) => x.title === 'First hour after ROSC')!;
+    expect(allText(c).join(' ')).toMatch(/local protocol/i);
+    expect(allText(c).join(' ')).toMatch(/post-ROSC checklist/i);
+  });
+
+  it('the team actions the spec names are present', () => {
+    const text = (title: string) => allText(STARTER_CASES.find((c) => c.title === title)!).join(' | ');
+    expect(text('Unstable bradycardia')).toMatch(/signs of instability/i);
+    expect(text('Unstable bradycardia')).toMatch(/pacing pads/i);
+    expect(text('Tachycardia')).toMatch(/stable or unstable/i);
+    expect(text('Tachycardia')).toMatch(/sync mode confirmed/i);
+    expect(text('First hour after ROSC')).toMatch(/closed-loop/i);
+  });
+
   it('every case passes sanitizeCase unchanged', () => {
     for (const c of STARTER_CASES) expect(sanitizeCase(c), c.id).toEqual(c);
   });
