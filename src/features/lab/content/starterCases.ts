@@ -424,4 +424,166 @@ const POST_ROSC: LabCase = {
   ]),
 };
 
-export const STARTER_CASES: readonly LabCase[] = [VF_PVT, PEA, BRADY, TACHY, POST_ROSC];
+const SHOCK: LabCase = {
+  ...base,
+  id: 'tpl-hypovolaemic-shock',
+  title: 'Hypovolaemic shock',
+  course: 'PALS',
+  weightKg: 20,
+  stem: 'A child arrives with a history of vomiting and poor intake. They are fast, cool and quiet. An example weight is set on this case; use your own scale or length tape in practice. Lead the team through recognition and fluid resuscitation.',
+  objectives: [
+    'Recognise shock from the assessment.',
+    'Say the weight and dose units aloud before every dose.',
+    'Reassess after each fluid bolus.',
+    'Decide when the child is improving.',
+  ],
+  prebrief: [
+    'Pediatric equipment and a weight or length tape in reach',
+    'Roles assigned: leader, airway, medication, recorder',
+    'Say what is simulated and what is real',
+  ],
+  stages: [
+    stage(
+      'shock-s1',
+      'The child is fast, cool and quiet, with slow capillary refill.',
+      'SinusTach',
+      { hr: 'Fast', bp: 'Low normal', spo2: 'Adequate', other: 'Cool hands and feet' },
+      [
+        clinical('shock-s1-a1', 'Assess airway, breathing and circulation', true),
+        clinical('shock-s1-a2', 'Give oxygen and attach the monitor'),
+        clinical('shock-s1-a3', 'Obtain IV or IO access', true),
+        clinical('shock-s1-a4', 'Give a fluid bolus per local protocol', true),
+        team('shock-s1-t1', 'Weight and dose units said aloud'),
+      ],
+      ['How did the team confirm the weight?', 'Which signs showed shock?'],
+    ),
+    stage(
+      'shock-s2',
+      'After the first bolus the child is still fast and cool.',
+      'SinusTach',
+      { hr: 'Still fast', bp: 'Low normal', spo2: 'Adequate', other: 'Little change' },
+      [
+        clinical('shock-s2-a1', 'Reassess perfusion and look for the cause', true),
+        clinical('shock-s2-a2', 'Give a second fluid bolus per local protocol', true),
+        team('shock-s2-t1', 'Weight and dose units said aloud'),
+        team('shock-s2-t2', 'Reassessment called out after the bolus'),
+      ],
+      ['What did the team look for when they reassessed?'],
+    ),
+    stage(
+      'shock-s3',
+      'The child is warmer and more alert.',
+      'Sinus',
+      { hr: 'Settling', bp: 'Improving', spo2: 'Adequate', other: 'Warmer, awake' },
+      [
+        clinical('shock-s3-a1', 'Reassess and decide that the child is improving', true),
+        clinical('shock-s3-a2', 'Plan monitoring and look for the cause'),
+        team('shock-s3-t1', 'Reassessment called out after the bolus'),
+        team('shock-s3-t2', 'Handover given with closed-loop checks'),
+      ],
+      ['How did the team decide the child was improving?'],
+    ),
+  ],
+  debriefQuestions: [
+    'What did the team notice during the case?',
+    'Why did you give a second bolus?',
+    'What would you change next time?',
+  ],
+  resources: resources('PALS', [
+    'pals-aha-p8',
+    'pals-sha',
+    'pals-ill-injured-child-approach',
+    'pals-what-is-shock',
+  ]),
+};
+
+const RESP: LabCase = {
+  ...base,
+  id: 'tpl-respiratory-distress-to-arrest',
+  title: 'Respiratory distress to arrest',
+  course: 'PALS',
+  weightKg: 15,
+  stem: 'A child is brought in breathing hard. Their condition worsens despite treatment and they go on to arrest. An example weight is set on this case. Lead the team from recognition to CPR.',
+  objectives: [
+    'Recognise the child who is getting worse.',
+    'Call for help early.',
+    'Move from respiratory support to CPR without delay.',
+    'Say the weight and dose units aloud.',
+  ],
+  prebrief: [
+    'Pediatric airway and oxygen equipment, monitor and defibrillator in reach',
+    'Roles assigned: leader, airway, medication, recorder',
+    'Say what is simulated and what is real',
+  ],
+  stages: [
+    stage(
+      'resp-s1',
+      'The child is breathing fast with effort, using extra muscles, and is anxious.',
+      'SinusTach',
+      { hr: 'Fast', bp: 'Adequate', spo2: 'Low', other: 'Working hard to breathe' },
+      [
+        clinical('resp-s1-a1', 'Position the child and give oxygen', true),
+        clinical('resp-s1-a2', 'Attach the monitor and assess breathing effort', true),
+        clinical('resp-s1-a3', 'Treat the likely cause per local protocol'),
+        team('resp-s1-t1', 'Help called early'),
+      ],
+      ['When was help called?', 'Which signs showed distress?'],
+    ),
+    stage(
+      'resp-s2',
+      'The child is tiring. Breathing is weak and the child is drowsy.',
+      'SinusTach',
+      { hr: 'Fast', bp: 'Falling', spo2: 'Falling', other: 'Tiring, drowsy' },
+      [
+        clinical('resp-s2-a1', 'Recognise respiratory failure', true),
+        clinical('resp-s2-a2', 'Support ventilation with a bag and mask', true),
+        clinical('resp-s2-a3', 'Prepare for an advanced airway'),
+        team('resp-s2-t1', 'Deterioration recognised and said aloud'),
+      ],
+      ['What told the team the child was getting worse?'],
+    ),
+    stage(
+      'resp-s3',
+      'The heart rate falls despite ventilation. The child is limp.',
+      'SinusBrady',
+      { hr: 'Slow', bp: 'Low', spo2: 'Low', other: 'Limp' },
+      [
+        clinical('resp-s3-a1', 'Check the pulse and start compressions if there is no good pulse', true),
+        clinical('resp-s3-a2', 'Continue ventilation with oxygen', true),
+        team('resp-s3-t1', 'Weight and dose units said aloud'),
+        team('resp-s3-t2', 'Deterioration recognised and said aloud'),
+      ],
+      ['How quickly did the team respond to the slow heart rate?'],
+    ),
+    stage(
+      'resp-s4',
+      'There is no pulse. The monitor shows no organised electrical activity that produces a pulse.',
+      'PEA',
+      { hr: 'No pulse', bp: 'No pulse', spo2: 'No reading' },
+      [
+        clinical('resp-s4-a1', 'Start high-quality CPR', true),
+        clinical('resp-s4-a2', 'Give epinephrine per local protocol', true),
+        clinical('resp-s4-a3', 'Review reversible causes'),
+        team('resp-s4-t1', 'Help called early'),
+        team('resp-s4-t2', 'Weight and dose units said aloud'),
+        team('resp-s4-t3', 'Compressor switched at the rhythm check'),
+      ],
+      ['Did the team start CPR without delay?', 'Which reversible causes did they name?'],
+    ),
+  ],
+  debriefQuestions: [
+    'What did the team notice during the case?',
+    'Why did you act as you did at each change?',
+    'What would you change next time?',
+  ],
+  resources: resources('PALS', [
+    'pals-aha-p8',
+    'pals-sha',
+    'pals-ill-injured-child-approach',
+    'pals-respiratory-distress-upper-airway',
+    'pals-respiratory-distress-lower-airway',
+    'pals-pediatric-bradycardia',
+  ]),
+};
+
+export const STARTER_CASES: readonly LabCase[] = [VF_PVT, PEA, BRADY, TACHY, POST_ROSC, SHOCK, RESP];

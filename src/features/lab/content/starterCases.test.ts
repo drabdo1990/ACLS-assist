@@ -61,6 +61,35 @@ describe('starter cases', () => {
     expect(text('First hour after ROSC')).toMatch(/closed-loop/i);
   });
 
+  it('ship the PALS cases, each with a round example weight', () => {
+    const pals = STARTER_CASES.filter((c) => c.course === 'PALS');
+    expect(pals.map((c) => c.title)).toEqual(
+      expect.arrayContaining(['Hypovolaemic shock', 'Respiratory distress to arrest']),
+    );
+    for (const c of pals) {
+      expect(c.weightKg, c.id).not.toBeNull();
+      expect(Number.isInteger(c.weightKg), c.id).toBe(true);
+    }
+    for (const c of STARTER_CASES.filter((x) => x.course !== 'PALS')) expect(c.weightKg, c.id).toBeNull();
+  });
+
+  it('the shock case has weight and dose units said aloud, and a reassessment after each bolus', () => {
+    const c = STARTER_CASES.find((x) => x.title === 'Hypovolaemic shock')!;
+    const text = allText(c).join(' | ');
+    expect(text).toMatch(/weight and dose units said aloud/i);
+    expect(text).toMatch(/reassess/i);
+    expect(c.stages.flatMap((s) => s.actions).filter((a) => a.kind === 'team' && /reassess/i.test(a.label)).length).toBeGreaterThan(1);
+  });
+
+  it('the respiratory case goes from distress through bradycardia to arrest and names early help', () => {
+    const c = STARTER_CASES.find((x) => x.title === 'Respiratory distress to arrest')!;
+    const rhythms = c.stages.map((s) => s.rhythm);
+    expect(rhythms).toContain('SinusBrady');
+    expect(rhythms.some((r) => r === 'PEA' || r === 'Asystole')).toBe(true);
+    expect(allText(c).join(' | ')).toMatch(/deterioration recognised/i);
+    expect(allText(c).join(' | ')).toMatch(/help called early/i);
+  });
+
   it('every case passes sanitizeCase unchanged', () => {
     for (const c of STARTER_CASES) expect(sanitizeCase(c), c.id).toEqual(c);
   });

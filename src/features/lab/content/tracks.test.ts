@@ -47,6 +47,10 @@ describe('track guide data', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it('link ids fit the case-model id limit, so a case can reuse any of them as a resource id', () => {
+    for (const l of allLinks) expect(l.id, l.id).toMatch(/^[A-Za-z0-9_-]{1,40}$/);
+  });
+
   it('every link names its publisher, and every video says what to use it for', () => {
     for (const l of allLinks) expect(l.source.trim(), l.id).not.toBe('');
     for (const v of allVideos) expect(v.note.trim(), v.id).not.toBe('');
