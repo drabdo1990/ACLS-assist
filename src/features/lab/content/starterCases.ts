@@ -22,7 +22,7 @@ const team = (id: string, label: string): LabAction => ({ id, label, critical: f
 function stage(
   id: string,
   cue: string,
-  rhythm: LabRhythm,
+  rhythm: LabRhythm | null,
   vitals: Partial<typeof NO_VITALS>,
   actions: LabAction[],
   debrief: string[],
@@ -586,4 +586,70 @@ const RESP: LabCase = {
   ]),
 };
 
-export const STARTER_CASES: readonly LabCase[] = [VF_PVT, PEA, BRADY, TACHY, POST_ROSC, SHOCK, RESP];
+const BLS_CASE: LabCase = {
+  ...base,
+  id: 'tpl-adult-and-infant-bls',
+  title: 'Adult and infant BLS',
+  course: 'BLS',
+  stem: 'Two stations. At the first, an adult collapses and is unresponsive; the team uses a training AED. At the second, a rescuer finds an unresponsive infant. Use a feedback manikin so compression quality can be recorded.',
+  objectives: [
+    'Call out compression quality as it is given.',
+    'Use the AED safely and say "clear" before the shock.',
+    'Switch rescuers without a long pause.',
+    'Use the right technique for the infant.',
+  ],
+  prebrief: [
+    'Adult and infant feedback manikins and a training AED ready',
+    'Roles assigned: rescuer, second rescuer, observer',
+    'Observer knows what to record: compression quality, pauses and AED use',
+    'Say what is simulated and what is real',
+  ],
+  stages: [
+    stage(
+      'bls-s1',
+      'Adult station: an adult is unresponsive and not breathing normally. The training AED is nearby.',
+      null,
+      {},
+      [
+        clinical('bls-s1-a1', 'Check the scene, check for a response and call for help', true),
+        clinical('bls-s1-a2', 'Start high-quality compressions straight away', true),
+        clinical('bls-s1-a3', 'Attach the AED pads and follow its prompts', true),
+        clinical('bls-s1-a4', 'Deliver the shock when the AED advises it', true),
+        clinical('bls-s1-a5', 'Restart compressions straight away after the shock', true),
+        team('bls-s1-t1', 'Compression quality called out'),
+        team('bls-s1-t2', 'AED "clear" said aloud before the shock'),
+        team('bls-s1-t3', 'Rescuer switch done with a short pause'),
+      ],
+      ['What did the feedback manikin show about compression quality?', 'How long were compressions paused for the AED?'],
+    ),
+    stage(
+      'bls-s2',
+      'Infant station: an infant is unresponsive and not breathing normally. Use the infant manikin.',
+      null,
+      {},
+      [
+        clinical('bls-s2-a1', 'Check the scene, check for a response and call for help', true),
+        clinical('bls-s2-a2', 'Give breaths and start compressions with two-thumb encircling or the heel of one hand', true),
+        clinical('bls-s2-a3', 'Use the AED with pediatric pads or a dose attenuator if the training device has one'),
+        team('bls-s2-t1', 'Compression quality called out'),
+        team('bls-s2-t2', 'Rescuer switch done with a short pause'),
+      ],
+      ['Which infant technique did the rescuer choose, and why?', 'How did the infant station differ from the adult station?'],
+    ),
+  ],
+  debriefQuestions: [
+    'What did the team notice during the stations?',
+    'Why did you choose each technique?',
+    'What would you change next time?',
+  ],
+  resources: resources('BLS', [
+    'bls-aha-p7',
+    'bls-aha-p6',
+    'bls-sha',
+    'bls-adult-cpr',
+    'bls-adult-aed',
+    'bls-infant-cpr',
+  ]),
+};
+
+export const STARTER_CASES: readonly LabCase[] = [VF_PVT, PEA, BRADY, TACHY, POST_ROSC, SHOCK, RESP, BLS_CASE];

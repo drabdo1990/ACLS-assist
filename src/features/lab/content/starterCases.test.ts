@@ -90,6 +90,26 @@ describe('starter cases', () => {
     expect(allText(c).join(' | ')).toMatch(/help called early/i);
   });
 
+  it('ship the BLS case with an adult station and a separate infant station', () => {
+    const c = STARTER_CASES.find((x) => x.title === 'Adult and infant BLS')!;
+    expect(c.course).toBe('BLS');
+    expect(c.stages).toHaveLength(2);
+    const text = (i: number) => [c.stages[i].cue, ...c.stages[i].actions.map((a) => a.label)].join(' | ');
+    expect(text(0)).toMatch(/AED/);
+    expect(text(1)).toMatch(/infant/i);
+    // 2025 pediatric BLS: two-thumb encircling or the heel of one hand.
+    expect(text(1)).toMatch(/two-thumb encircling/i);
+    expect(text(1)).toMatch(/heel of one hand/i);
+  });
+
+  it('the BLS team actions are compression quality called out, AED clear and rescuer switch', () => {
+    const c = STARTER_CASES.find((x) => x.title === 'Adult and infant BLS')!;
+    const team = c.stages.flatMap((s) => s.actions).filter((a) => a.kind === 'team').map((a) => a.label).join(' | ');
+    expect(team).toMatch(/compression quality called out/i);
+    expect(team).toMatch(/"clear"/);
+    expect(team).toMatch(/rescuer switch/i);
+  });
+
   it('every case passes sanitizeCase unchanged', () => {
     for (const c of STARTER_CASES) expect(sanitizeCase(c), c.id).toEqual(c);
   });
