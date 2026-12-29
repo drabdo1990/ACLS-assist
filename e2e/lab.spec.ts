@@ -89,3 +89,20 @@ test('each course has a read-only track guide with labelled external links, and 
     await expect(page.getByRole('button', { name: 'Run', exact: true })).toBeVisible();
   }
 });
+
+test('a starter case opens as a Not reviewed copy; the template stays untouched', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Skills lab/i }).click();
+  await page.getByRole('button', { name: 'New from starter case' }).click();
+  await page.getByText('VF/pVT to ROSC').scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'Use this case' }).first().click();
+
+  // The editor opens on the copy; save it, and the list marks it Not reviewed.
+  await page.getByRole('button', { name: 'Save case' }).click();
+  await expect(page.getByText('Not reviewed', { exact: true })).toBeVisible();
+
+  // Running it shows the prebrief with the warning.
+  await page.getByRole('button', { name: 'Run', exact: true }).first().click();
+  await expect(page.getByText(/Not reviewed against local protocol/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});

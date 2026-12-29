@@ -90,7 +90,7 @@ export const TRACK_GUIDES: Record<Course, TrackGuide> = {
     ref('pals-sha', 'SHA life support courses', 'Saudi Heart Association (SHA)', 'https://shacpr.org.sa/Course/Index', 'Lists the SHA BLS, ACLS and PALS provider courses; names no guideline edition'),
     ],
     videos: [
-    video('pals-ill-or-injured-child-systematic-approach', 'Ill or injured child, systematic approach', 'ProTrainings', 'https://www.protrainings.com/courses/pals/certification/videos/ill-or-injured-child-systematic-approach', 'Before the respiratory distress case'),
+    video('pals-ill-injured-child-approach', 'Ill or injured child, systematic approach', 'ProTrainings', 'https://www.protrainings.com/courses/pals/certification/videos/ill-or-injured-child-systematic-approach', 'Before the respiratory distress case'),
     video('pals-respiratory-distress-upper-airway', 'Respiratory distress, upper airway', 'ProTrainings', 'https://www.protrainings.com/courses/pals/certification/videos/what-is-respiratory-distress-upper-airway-pals', 'Respiratory distress case'),
     video('pals-respiratory-distress-lower-airway', 'Respiratory distress, lower airway', 'ProTrainings', 'https://www.protrainings.com/courses/pals/certification/videos/what-is-respiratory-distress-lower-airway', 'Respiratory distress case'),
     video('pals-what-is-shock', 'What is shock?', 'ProTrainings', 'https://www.protrainings.com/courses/pals/certification/videos/what-is-shock-pals', 'Hypovolaemic shock case'),
