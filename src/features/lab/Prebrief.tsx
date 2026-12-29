@@ -6,7 +6,7 @@ import { Panel } from '../../shared/ui/Panel';
 import { useT } from '../../shared/ui/useT';
 import type { MessageKey } from '../../domain/i18n/en';
 import type { LabCase } from './domain/case';
-import { isUnreviewed } from './domain/caseView';
+import { caseWeight, isUnreviewed } from './domain/caseView';
 
 /**
  * Prebrief screen shown before the run clock starts. Checklist state stays local and is never
@@ -46,6 +46,9 @@ export function Prebrief({
         <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.12em] text-mute">
           {t(`lab.course.${labCase.course}` as MessageKey)}
         </p>
+        {caseWeight(labCase) !== null ? (
+          <p className="mt-1 text-sm font-bold text-ink">{t('lab.weight', { kg: caseWeight(labCase)! })}</p>
+        ) : null}
         {labCase.stem.trim() ? (
           <p dir="auto" className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-ink">
             {labCase.stem}

@@ -106,3 +106,19 @@ test('a starter case opens as a Not reviewed copy; the template stays untouched'
   await expect(page.getByText(/Not reviewed against local protocol/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
+
+test('a PALS starter case shows its weight in the prebrief and in the runner', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Skills lab/i }).click();
+  await page.getByRole('button', { name: 'New from starter case' }).click();
+  // Starter order: VF/pVT, PEA, bradycardia, tachycardia, post-ROSC, then Hypovolaemic shock (PALS).
+  await page.getByRole('button', { name: 'Use this case' }).nth(5).click();
+  await expect(page.locator('input').first()).toHaveValue('Hypovolaemic shock');
+  await page.getByRole('button', { name: 'Save case' }).click();
+  await page.locator('section').filter({ hasText: 'Hypovolaemic shock' }).getByRole('button', { name: 'Run', exact: true }).click();
+  await expect(page.getByText('Case weight: 20 kg')).toBeVisible();
+
+  await page.getByRole('button', { name: /Begin scenario/i }).click();
+  await expect(page.getByText('Case weight: 20 kg')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});

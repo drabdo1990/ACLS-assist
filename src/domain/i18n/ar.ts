@@ -601,6 +601,7 @@ export const AR: Readonly<Record<MessageKey, string>> = {
   'lab.delete': 'حذف', // draft — clinician review required
   'lab.deleteHold': 'استمر بالضغط للحذف', // draft — clinician review required
   'lab.stagesCount': 'المراحل: {n}', // draft — clinician review required
+  'lab.weight': 'وزن الحالة: {kg} كجم', // draft — clinician review required
   'lab.saveFailed': 'لم يتم الحفظ — ذاكرة الجهاز ممتلئة. بقيت القائمة السابقة كما هي.', // draft — clinician review required
   'lab.importErrors.too_big': 'الملف كبير جدًا.', // draft — clinician review required
   'lab.importErrors.not_json': 'الملف ليس JSON صالحًا.', // draft — clinician review required
