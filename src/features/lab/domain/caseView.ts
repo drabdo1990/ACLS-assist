@@ -16,6 +16,11 @@ export function filterCases(cases: readonly LabCase[], filter: CourseFilter): La
   return cases.filter((c) => c.course === filter);
 }
 
+/** The instructor's weight for a PALS case, or null. Shown in the prebrief and runner; never in the debrief text. */
+export function caseWeight(c: Pick<LabCase, 'course' | 'weightKg'>): number | null {
+  return c.course === 'PALS' ? c.weightKg : null;
+}
+
 /** Drops blank list rows so the editor never saves empty objectives, prebrief items or questions. */
 export function dropBlankItems(items: readonly string[]): string[] {
   return items.filter((item) => item.trim() !== '');

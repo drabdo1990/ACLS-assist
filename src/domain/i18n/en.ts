@@ -608,6 +608,7 @@ const UI = {
   'lab.delete': 'Delete',
   'lab.deleteHold': 'Hold to delete',
   'lab.stagesCount': 'Stages: {n}',
+  'lab.weight': 'Case weight: {kg} kg',
   'lab.saveFailed': 'Not saved — storage is full. The previous list is unchanged.',
   'lab.importErrors.too_big': 'That file is too large.',
   'lab.importErrors.not_json': 'That file is not valid JSON.',

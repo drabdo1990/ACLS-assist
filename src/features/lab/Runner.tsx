@@ -6,6 +6,7 @@ import { useT } from '../../shared/ui/useT';
 import type { MessageKey } from '../../domain/i18n/en';
 import { formatClock } from '../../domain/timing';
 import { releaseWakeLock, requestWakeLock } from '../../shared/platform/wakeLock';
+import { caseWeight } from './domain/caseView';
 import { runView, type RunViewAction } from './runView';
 import { useLabStore } from './store';
 import { useRunClock } from './useRunClock';
@@ -30,6 +31,7 @@ export function Runner() {
   if (!run) return null;
   const view = runView(run, now);
   const stage = run.caseSnapshot.stages[run.stageIndex];
+  const weight = caseWeight(run.caseSnapshot);
   const rhythm = stage.rhythm ? t(`lab.rhythm.${stage.rhythm}` as MessageKey) : t('lab.rhythm.none');
   const clinicalActions = view.actions.filter((a) => a.kind === 'clinical');
   const teamActions = view.actions.filter((a) => a.kind === 'team');
@@ -59,6 +61,7 @@ export function Runner() {
           {formatClock(view.elapsedSec * 1000)}
         </span>
       </div>
+      {weight !== null ? <p className="text-sm font-bold text-ink">{t('lab.weight', { kg: weight })}</p> : null}
       <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-mute">
         {t('lab.runner.stageOf', { n: view.stageNo, total: view.stageCount })}
       </p>

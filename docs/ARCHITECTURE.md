@@ -20,9 +20,11 @@ the test is the referee.
 \* through the other feature's `index.ts` only (rule 4).
 
 Current features: `code` (store, persistence, HUD, hooks), `causes`, `log`, `records` (history,
-outbox, upload, prefs, service), `settings`. A later phase adds `lab`, which depends on
-`shared/platform` and `domain/i18n` only — never on a clinical feature, the code session, history,
-the outbox or the upload.
+outbox, upload, prefs, service), `settings`, `lab`. `lab` depends on `shared/platform` and
+`domain/i18n` only — never on a clinical feature, the code session, history, the outbox or the
+upload. Inside `features/lab`, `domain/` holds the pure case, run, link and debrief logic, and
+`content/` holds the bundled data: `tracks.ts` (course guides, references and video links) and
+`starterCases.ts` (the starter case templates).
 
 ## Rules
 
@@ -79,8 +81,9 @@ enrolled device: nothing is queued, stored or sent before enrollment.
 | `resuscode.sbarLang`             | `features/log/SbarExport.tsx`           | SBAR copy language                             |
 | `resuscode.notice.arrestClockV3` | `features/code/ClockChangeNotice.tsx`   | clock-change notice dismissed                  |
 
-Planned: `resuscode.theme` (`shared/platform/theme.ts`), `resuscode.lab.cases.v1` (+`.corrupt`) and
-`resuscode.lab.run.v1` (`features/lab/domain`). The lab keys are the lab's only storage.
+Also: `resuscode.theme` (`shared/platform/theme.ts`), `resuscode.lab.cases.v1` (+`.corrupt`) and
+`resuscode.lab.run.v1` (`features/lab/domain`). The lab keys are the lab's only storage; the bundled
+guides and starter cases are code, not stored data.
 
 ## Generated files
 

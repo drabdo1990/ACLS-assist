@@ -8,9 +8,11 @@ education and as a convenience to trained resuscitation teams.
   diagnostic or treatment decision.
 - **Not a substitute for clinical judgement.** All decisions remain the responsibility of the
   treating clinicians. Use it only if you are trained in ACLS / PALS.
-- **Skills lab cases are instructor-written.** The app ships no scenarios. Case text and debrief
-  points are the instructor's standard, and the app does not validate or endorse their clinical
-  content. The debrief reports what was ticked; it makes no clinical judgement.
+- **Skills lab cases are the instructor's standard.** The app bundles starter cases as examples
+  only. A copy stays marked **Not reviewed** until the instructor ticks **Reviewed against local
+  protocol**, and the app does not validate or endorse any case's clinical content. Track guides
+  link to external guideline pages and videos that the app does not control. The debrief reports
+  what was ticked; it makes no clinical judgement.
 - **Verify before acting.** Doses, intervals, energy levels and algorithms are encoded from the
   sources listed in [docs/clinical-benchmark.md](docs/clinical-benchmark.md) and
   [docs/sha-pals-provider-course.md](docs/sha-pals-provider-course.md) (SHA ACLS Provider

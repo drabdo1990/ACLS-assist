@@ -3,7 +3,7 @@ import { EN, type MessageKey } from '../../../domain/i18n/en';
 import { AR } from '../../../domain/i18n/ar';
 import { LAB_RHYTHMS, newCase, sanitizeCase } from './case';
 import { fromTemplate } from './caseStore';
-import { dropBlankItems, filterCases, isResourceUrlInvalid, isUnreviewed } from './caseView';
+import { caseWeight, dropBlankItems, filterCases, isResourceUrlInvalid, isUnreviewed } from './caseView';
 
 let n = 0;
 const id = () => `id${++n}`;
@@ -91,5 +91,24 @@ describe('rhythm i18n coverage', () => {
       expect(EN[key], `missing EN ${key}`).toBeTruthy();
       expect(AR[key], `missing AR ${key}`).toBeTruthy();
     }
+  });
+});
+
+describe('caseWeight', () => {
+  it('returns the weight only for a PALS case that has one', () => {
+    expect(caseWeight({ course: 'PALS', weightKg: 20 })).toBe(20);
+    expect(caseWeight({ course: 'PALS', weightKg: null })).toBeNull();
+    expect(caseWeight({ course: 'ACLS', weightKg: null })).toBeNull();
+    expect(caseWeight({ course: 'BLS', weightKg: null })).toBeNull();
+  });
+
+  it('every bundled PALS starter case has a weight to show', async () => {
+    const { STARTER_CASES } = await import('../content/starterCases');
+    for (const c of STARTER_CASES.filter((x) => x.course === 'PALS')) expect(caseWeight(c), c.id).not.toBeNull();
+  });
+
+  it('has the weight label in English and Arabic', () => {
+    expect(EN['lab.weight' as MessageKey]).toContain('{kg}');
+    expect(AR['lab.weight' as MessageKey]).toContain('{kg}');
   });
 });

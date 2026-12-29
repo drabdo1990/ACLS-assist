@@ -36,6 +36,19 @@ cues and expected actions before the session, run the case, and export the debri
 cases and runs separately from the code session and keeps the same training-only safeguards. It
 does not replace the approved script or the observer timer — score from those records.
 
+When the Skills lab is used for teaching, run it in three parts:
+
+1. **Prebrief.** Orient the team to the equipment, the roles and what is simulated. A case can
+   carry a prebrief checklist that is shown before the run clock starts.
+2. **Run.** An observer records specific behaviours, not impressions. The Skills lab marks team
+   actions (such as closed-loop communication) separately from clinical actions so the observer
+   can score both.
+3. **Debrief.** Ask three questions: what did the team notice, why did they make each decision,
+   and what would they change next time. A case can carry its own debrief questions.
+
+Starter cases in the app are examples. Treat a starter-case copy as unverified until the
+instructor has checked it against the local protocol and ticked **Reviewed**.
+
 ## Measure definitions
 
 | Measure | Definition | Source |
